@@ -11,11 +11,27 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import fga_price_logger as logger  # noqa: E402
 
 
+def b32(n: int) -> str:
+    digits = "0123456789ABCDEFGHIJKLMNOPQRSTUV"
+    out = ""
+    while True:
+        n, r = divmod(n, 32)
+        out = digits[r] + out
+        if n == 0:
+            return out
+
+
+def tsm_row(row) -> str:
+    """{itemString,values...} as TSM writes it: a decimal id or quoted string, then base-32 values."""
+    item = str(row[0]) if isinstance(row[0], int) else json.dumps(row[0])
+    return "{" + ",".join([item] + [b32(v) for v in row[1:]]) + "}"
+
+
 def appdata(blocks):
     """An AppData.lua like the TSM Desktop App writes: one LoadData line per block."""
     lines = []
     for tag, realm, t, rows in blocks:
-        data = ",".join("{" + ",".join(json.dumps(v) for v in row) + "}" for row in rows)
+        data = ",".join(tsm_row(row) for row in rows)
         body = f'return {{downloadTime={t},fields={{"itemString","minBuyout","numAuctions","marketValueRecent"}},data={{{data}}}}}'
         lines.append(f'select(2, ...).LoadData("{tag}","{realm}",[[{body}]]) --<{tag},{realm},{t}>')
     lines.append('select(2, ...).LoadData("APP_INFO","Global",[[return {version=41200,lastSync=1}]])')
@@ -56,12 +72,42 @@ class ReadAppDataTest(unittest.TestCase):
         self.assertEqual((b["realm"], b["time"]), ("Whitemane-Horde", 1700000000))
         self.assertEqual(b["prices"], {13468: (900, 1000), 14047: (50, 100)})
 
-    def test_unknown_fields_reported(self):
+    def test_blocks_without_min_and_market_are_unused(self):
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d) / "AppData.lua"
-            p.write_text('select(2, ...).LoadData("AUCTIONDB_REALM_DATA","R",[[return {downloadTime=1,fields={"a","b"},data={}}]])')
+            p.write_text('select(2, ...).LoadData("AUCTIONDB_NON_COMMODITY_SCAN_STAT","R",[[return {downloadTime=1,fields={"itemString","marketValue"},data={{25,R5}}}]])')
+            blocks = logger.read_appdata(p)
+        self.assertTrue(blocks[0]["unused"])
+        self.assertNotIn("error", blocks[0])
+
+    def test_damaged_block_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "AppData.lua"
+            p.write_text('select(2, ...).LoadData("AUCTIONDB_NON_COMMODITY_DATA","R",[[return {downloadTime=,fields={"itemString"}}]])')
             blocks = logger.read_appdata(p)
         self.assertIn("error", blocks[0])
+
+    def test_reads_tsm_desktop_app_format(self):
+        """Copied in shape from a real WoW: Forever AppData.lua: base-32 values that look like
+        Lua names (R5) or exponents (1E270), quoted variant item strings, long values."""
+        body = ('return {downloadTime=1795901187,fields={"itemString","minBuyout","numAuctions","marketValueRecent"},'
+                'data={{12007,2N6,1G,2QQ},{8497,6QO,P,6QO},{"i:285282::i1",GJ8,C,GKN},{287040,1E270,1,1E270},'
+                '{4242,1234567,1,1234568},{9,0,0,R5}}}')
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "AppData.lua"
+            p.write_text(f'select(2, ...).LoadData("AUCTIONDB_NON_COMMODITY_DATA","Normal-Horde",[[{body}]]) '
+                         '--<AUCTIONDB_NON_COMMODITY_DATA,Normal-Horde,1795901187,99>\n')
+            blocks = logger.read_appdata(p)
+        self.assertEqual(len(blocks), 1)
+        b = blocks[0]
+        self.assertEqual((b["realm"], b["time"]), ("Normal-Horde", 1795901187))
+        self.assertEqual(b["prices"][12007], (int("2N6", 32), int("2QQ", 32)))
+        self.assertEqual(b["prices"][12007], (2790, 2906))
+        self.assertEqual(b["prices"][287040], (int("1E270", 32),) * 2)
+        # TSM splits values over 6 digits: lower 6 digits + upper * 2^30; the same number.
+        self.assertEqual(b["prices"][4242][0], int("1", 32) * 2 ** 30 + int("234567", 32))
+        self.assertNotIn(285282, b["prices"])  # variant item string
+        self.assertNotIn(9, b["prices"])  # no listing
 
 
 class HistoryTest(unittest.TestCase):

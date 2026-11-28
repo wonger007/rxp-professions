@@ -773,15 +773,37 @@ local function ReadableStore()
     return type(realms) == "table" and type(realms[RealmKey()]) == "table" and realms[RealmKey()] or nil
 end
 
--- The companion's history for this realm: TSM names realms "Realm-Faction" or "Realm".
+-- The realm name TSM's Desktop App uses. On WoW: Forever that is the realm's ruleset
+-- (as TSM's SessionInfo works it out), not GetRealmName(); elsewhere it is the realm.
+local function TsmRealmName()
+    local rules, enum = C_GameRules, Enum and Enum.GameRule
+    if rules and rules.IsGameRuleActive and enum and enum.HardcoreRuleset then
+        local isRP = rules.IsGameRuleActive(enum.RPRuleset)
+        local isPvP = rules.IsGameRuleActive(enum.PvPRuleset)
+        if rules.IsGameRuleActive(enum.HardcoreRuleset) then return "Hardcore" end
+        if isRP and isPvP then return "Roleplay PvP" end
+        if isRP then return "Roleplay" end
+        if isPvP then return "PvP" end
+        return "Normal"
+    end
+    return GetRealmName and GetRealmName() or "Unknown"
+end
+FGA.TsmRealmName = TsmRealmName
+
+-- The companion's history for this realm: TSM names realms "Realm-Faction" or "Realm",
+-- and matches them ignoring case.
 local function ImportedRealm()
     local imported = FGA.IMPORTED_HISTORY
     if type(imported) ~= "table" or type(imported.realms) ~= "table" then return nil end
-    local key, realm = RealmKey()
-    if imported.realms[key] then return imported.realms[key] end
-    if imported.realms[realm] then return imported.realms[realm] end
+    local realm = TsmRealmName()
+    local faction = UnitFactionGroup and UnitFactionGroup("player")
+    local key = faction and (realm .. "-" .. faction) or realm
+    local lowKey, lowRealm = key:lower(), realm:lower()
     for name, data in pairs(imported.realms) do
-        if name:sub(1, #realm + 1) == realm .. "-" then return data end
+        if type(name) == "string" and name:lower() == lowKey then return data end
+    end
+    for name, data in pairs(imported.realms) do
+        if type(name) == "string" and (name:lower() == lowRealm or name:lower():sub(1, #lowRealm + 1) == lowRealm .. "-") then return data end
     end
     return nil
 end

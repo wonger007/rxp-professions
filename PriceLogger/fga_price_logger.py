@@ -170,36 +170,62 @@ def item_id(item_string) -> int | None:
     return None
 
 
+DATA_ROW_RE = re.compile(r'\{"?([^,"]+)"?,([^}]+)\}')
+
+
+def tsm_value(text: str) -> int | None:
+    """A TSM AppHelper value: an integer written in base 32 (digits 0-9, letters A-V)."""
+    try:
+        return int(text.strip(), 32)
+    except ValueError:
+        return None
+
+
+def parse_block(body: str) -> tuple[dict, list[list]]:
+    """Split a LoadData block as TSM's AuctionDB does: a small Lua table before ',data={'
+    (downloadTime, fields), then rows of {itemString,value,...}. The item string is a
+    decimal id or a quoted string; every other value is base 32 (tsm_value)."""
+    cut = body.find(",data={")
+    if cut < 0:
+        raise LuaSyntaxError("no data={...} part")
+    meta = parse_lua_return(body[:cut] + "}")
+    if not isinstance(meta, dict):
+        raise LuaSyntaxError("no downloadTime/fields table")
+    rows = [[item] + [tsm_value(v) for v in rest.split(",")]
+            for item, rest in DATA_ROW_RE.findall(body, cut + len(",data={"))]
+    return meta, rows
+
+
 def read_appdata(path: pathlib.Path) -> list[dict]:
-    """Realm price blocks: [{tag, realm, time, prices: {itemId: (minBuyout, market)}}]."""
+    """Realm price blocks: [{tag, realm, time, fields, prices: {itemId: (minBuyout, market)}}].
+    A block without minBuyout and market value fields (TSM's SCAN_STAT and HISTORICAL)
+    is kept with "unused" set, so --inspect can list it."""
     text = path.read_text(encoding="utf-8", errors="replace")
     blocks = []
     for tag, realm, _, body in LOAD_DATA_RE.findall(text):
         if not tag.startswith("AUCTIONDB") or "REGION" in tag:
             continue  # region-wide data has no realm listings
         try:
-            data = parse_lua_return(body)
+            meta, rows = parse_block(body)
         except LuaSyntaxError as err:
             blocks.append({"tag": tag, "realm": realm, "error": f"could not read: {err}"})
             continue
-        if not isinstance(data, dict):
-            continue
-        fields = data.get("fields") or []
-        block = {"tag": tag, "realm": realm, "time": data.get("downloadTime"), "fields": fields, "prices": {}}
+        fields = meta.get("fields") or []
+        block = {"tag": tag, "realm": realm, "time": meta.get("downloadTime"), "fields": fields, "prices": {}}
         try:
             id_col = fields.index("itemString")
             min_col = next(fields.index(f) for f in MIN_FIELDS if f in fields)
             market_col = next(fields.index(f) for f in MARKET_FIELDS if f in fields)
         except (ValueError, StopIteration):
-            block["error"] = "no itemString/minBuyout/marketValue fields"
+            block["unused"] = True
             blocks.append(block)
             continue
-        for row in data.get("data") or []:
-            if not isinstance(row, list) or len(row) <= max(id_col, min_col, market_col):
+        for row in rows:
+            if len(row) <= max(id_col, min_col, market_col):
                 continue
             iid = item_id(row[id_col])
             low, market = row[min_col], row[market_col]
-            if iid and isinstance(low, (int, float)) and isinstance(market, (int, float)) and low > 0 and market > 0:
+            if iid and low and market and low > 0 and market > 0:
                 block["prices"][iid] = (low, market)
         blocks.append(block)
     return blocks
@@ -410,13 +436,19 @@ def run_once(wow: pathlib.Path, state_path: pathlib.Path, inspect: bool, export_
                 account = saved.parent.parent.name
                 keep_backup(saved, backup_dir(state_path), f"ingame-{flavor.name}-{account}")
         blocks = read_appdata(flavor / APPDATA_REL)
-        out(f"{flavor.name}: {len(blocks)} realm price blocks in AppData.lua")
+        usable = [b for b in blocks if not b.get("unused") and not b.get("error")]
+        out(f"{flavor.name}: {len(usable)} realm price blocks in AppData.lua"
+            + (f" ({len(blocks) - len(usable)} others not used)" if len(blocks) > len(usable) else ""))
+        if blocks and not usable and not any(b.get("error") for b in blocks):
+            out("  none of them has minBuyout and market values; run with --inspect to see what TSM sent")
+            status = 1
         added = 0
         for b in blocks:
             when = dt.datetime.fromtimestamp(b["time"]).strftime("%a %Y-%m-%d %H:%M") if isinstance(b.get("time"), (int, float)) else "no time"
             if inspect or b.get("error"):
+                note = " - not used: no minBuyout/market fields" if b.get("unused") else ""
                 out(f"  {b['tag']} {b['realm']!r}: {when}, {len(b.get('prices', {}))} items"
-                    + (f", fields {b.get('fields')}" if inspect else "") + (f" - {b['error']}" if b.get("error") else ""))
+                    + (f", fields {b.get('fields')}" if inspect else "") + note + (f" - {b['error']}" if b.get("error") else ""))
             if b.get("error"):
                 status = 1
             if not inspect and add_block(state, b):

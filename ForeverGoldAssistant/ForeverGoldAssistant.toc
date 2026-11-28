@@ -3,7 +3,7 @@
 ## Title: Forever Gold Assistant
 ## Notes: Live TradeSkillMaster advice: what to do next, cheapest skill-ups, craft profits, farms, deals and the best times to buy and sell (/fga, /fga help)
 ## Author: wonger007
-## Version: 1.2.0
+## Version: 1.2.1
 ## OptionalDeps: TradeSkillMaster, TradeSkillMaster_AppHelper
 ## SavedVariables: ForeverGoldAssistantDB
 
