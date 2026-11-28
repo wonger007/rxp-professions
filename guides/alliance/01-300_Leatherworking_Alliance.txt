@@ -79,25 +79,25 @@ step
     .goto Western Plaguelands,43.0,84.2
     >>Talk to |cRXP_FRIENDLY_Leonard Porter|r at Chillwind Camp in Western Plaguelands and buy |cRXP_LOOT_Pattern: Wicked Leather Gauntlets|r (BoP)
     .buy 15725,1 >>Buy Pattern: Wicked Leather Gauntlets
-    .collect 15725,1 >>Have Pattern: Wicked Leather Gauntlets
-    .use 15725
+    +Buy (or already know) Pattern: Wicked Leather Gauntlets
     .target Leonard Porter
     .skill leatherworking,265,1
 step
     .goto Western Plaguelands,43.0,84.2
     >>Craft 36x Wicked Leather Gauntlets (288 Rugged Leather, 36 Black Dye, 36 Rune Thread) from 235 to 265
     *Alt if you have the pattern: Blue Suede Shoes, Wicked Leather Headband (255-265), or Charged Scorpid Bracers (255-265)
+    .use 15725
     .skill leatherworking,265 >>Level Leatherworking to 265
 step
     .goto Eastern Plaguelands,81.5,59.8
     >>Talk to |cRXP_FRIENDLY_Jase Farlane|r at Light's Hope Chapel in Eastern Plaguelands and buy |cRXP_LOOT_Pattern: Runic Leather Headband|r (BoP)
     .buy 15756,1 >>Buy Pattern: Runic Leather Headband
-    .collect 15756,1 >>Have Pattern: Runic Leather Headband
-    .use 15756
+    +Buy (or already know) Pattern: Runic Leather Headband
     .target Jase Farlane
     .skill leatherworking,300,1
 step
     .goto Eastern Plaguelands,81.5,59.8
     >>Craft 49x Runic Leather Headband (686 Rugged Leather, 490 Runecloth, 49 Rune Thread) from 265 to 300
     *Cheaper AH pattern alternatives: Tooled Leather Bracers (270-300), Blue Suede Bracers (275-300), Blue Suede Shoulders (265-290), Wicked Leather Belt (295-300)
+    .use 15756
     .skill leatherworking,300 >>Level Leatherworking to 300

@@ -31,7 +31,7 @@ step
     *Journeyman Campfire Kit (Cooking 90, holds 5 items): Blueprint: Journeyman Campfire (273087) drops from Lord Serpentis in Wailing Caverns
     *Expert Campfire Kit (learn at Cooking 200, use at 220, holds 10 items): Blueprint: Expert Campfire (273101) drops from Slavecrusher Grox in Krol'dok Stronghold
     *How Camping works: place a campfire, place your profession's camp item (1h cooldown), and /sit for 1 minute to gain 1h Camp Benefits
-    .clicknext >>Click Next once you've reviewed Campfire Kit upgrades
+    +Click Next once you've reviewed Campfire Kit upgrades
 step
     .goto Orgrimmar,57.4,54.0
     >>Tier 1 Camp Items (learned from your profession trainer at skill 20):
@@ -39,7 +39,7 @@ step
     *Engineering: Reagent Bot (vendor) | Leatherworking: Camp Tent (5% rested XP/hr) | Tailoring: Faction Banner (Spirit)
     *Herbalism: Incense Candle (Int) | Mining: Lodestone (Melee AP) | Skinning: Camp Chair (+2% crit)
     *First Aid: First Aid Kit (Stamina) | Fishing: Fish Bowl (+8% all stats)
-    .clicknext >>Click Next for Tier 2 & Tier 3 Crafting Station blueprints
+    +Click Next for Tier 2 & Tier 3 Crafting Station blueprints
 step
     .goto Orgrimmar,57.4,54.0
     >>Key Crafting Station Blueprints (can also buy stations on the AH or use another player's camp):
@@ -50,7 +50,7 @@ step
     *Leatherworking: Tanning Rack (125, Razorclaw, SFK) / Sewing Machine (300, Vectus, Scholomance)
     *Tailoring: Spinning Wheel (140, Unstable Sentinel, Dalaran) / Loom (300, Baroness Anastari, Stratholme)
     *Mining: Molten Foundry (300, Ambassador Flamelash, BRD) | Cooking: Iron Oven (300, Quartermaster Zigris, LBRS)
-    .clicknext >>Finish Camping reference
+    +Finish Camping reference
 ]])
 
 -- Source: guides/horde/00_Library_Books_Horde.txt
@@ -76,59 +76,59 @@ RXPGuides.RegisterGuide([[
 step
     .goto Winterspring,60.7,37.7
     >>Loot |cRXP_LOOT_Ka-Boom!|r (228136) in Everlook, Winterspring
-    .clicknext >>Book 1/40: Ka-Boom!
+    +Book 1/40: Ka-Boom!
 step
     .goto Felwood,65.2,3.3
     >>Loot |cRXP_LOOT_Northern Kalimdor - A Comprehensive Guide|r (228134) inside the Timbermaw Hold tunnel (halfway through, at the north end of Felwood)
-    .clicknext >>Book 2/40: Northern Kalimdor - A Comprehensive Guide
+    +Book 2/40: Northern Kalimdor - A Comprehensive Guide
 step
     .goto Darkshore,59.6,22.2
     >>Loot |cRXP_LOOT_Nar'thalas Almanac, Vol. 74|r (Scrolls) in the Ruins of Mathystra, Darkshore — head down the stairs before reaching the flooded bottom floor
-    .clicknext >>Book 3/40: Nar'thalas Almanac, Vol. 74
+    +Book 3/40: Nar'thalas Almanac, Vol. 74
 step
     .goto Azshara,20.7,62.0
     >>Loot |cRXP_LOOT_Everyday Etiquette|r (Book) in Azshara — north of the flight path, just before the ruins
-    .clicknext >>Book 4/40: Everyday Etiquette
+    +Book 4/40: Everyday Etiquette
 step
     .goto Orgrimmar,38.7,78.4
     >>Loot |cRXP_LOOT_The Lessons of Ta'zo|r (207972) in the Cleft of Shadow / Valley of Spirits area in Orgrimmar
-    .clicknext >>Book 5/40: The Lessons of Ta'zo
+    +Book 5/40: The Lessons of Ta'zo
 step
     .goto The Barrens,56.3,8.8
     >>Loot |cRXP_LOOT_Arcanic Systems Manual|r (Manual) at the Sludge Fen Oil Rig in northern Barrens — in the control room at the very top of the rig
-    .clicknext >>Book 6/40: Arcanic Systems Manual
+    +Book 6/40: Arcanic Systems Manual
 step
     .goto The Barrens,62.7,36.3
     >>Loot |cRXP_LOOT_Baxtan: On Destructive Magics|r (Goblin Tome) in Ratchet — inside the Engineering building near Gazlowe, on the table behind the Flight Master
-    .clicknext >>Book 7/40: Baxtan: On Destructive Magics
+    +Book 7/40: Baxtan: On Destructive Magics
 step
     .goto The Barrens,46.0,36.5
     >>Enter the Cavern of Mists (Wailing Caverns cave, do NOT enter the dungeon portal) and loot |cRXP_LOOT_Secrets of the Dreamers|r (Scrolls) in the final room (cave coords 52.8, 54.7)
-    .clicknext >>Book 8/40: Secrets of the Dreamers
+    +Book 8/40: Secrets of the Dreamers
 step
     .goto Stonetalon Mountains,74.4,85.7
     >>Loot |cRXP_LOOT_Fury of the Land|r (Scrolls) at Grimtotem Post in Stonetalon Mountains — on a barrel inside a tent on the eastern side next to the large totem
-    .clicknext >>Book 9/40: Fury of the Land
+    +Book 9/40: Fury of the Land
 step
     .goto Desolace,55.1,26.2
     >>Loot |cRXP_LOOT_Demons and You|r (Mysterious Book) at Thunder Axe Fortress in Desolace — inside the large inner-ring building next to the escort quest
-    .clicknext >>Book 10/40: Demons and You
+    +Book 10/40: Demons and You
 step
     .goto Dustwallow Marsh,57.2,20.8
     >>Loot |cRXP_LOOT_RwlRwlRwlRwl!|r (Waterlogged Book) by the furnace in the middle of the murloc camp in northern Dustwallow Marsh
-    .clicknext >>Book 11/40: RwlRwlRwlRwl!
+    +Book 11/40: RwlRwlRwlRwl!
 step
     .goto Feralas,50.6,15.7
     >>Loot |cRXP_LOOT_The Liminal and the Arcane|r (220347, Book) in northern Feralas
-    .clicknext >>Book 12/40: The Liminal and the Arcane
+    +Book 12/40: The Liminal and the Arcane
 step
     .goto Thousand Needles,34.4,40.1
     >>Take the path up starting at 31.9, 38.5 and loot |cRXP_LOOT_Geomancy: The Stone-Cold Truth|r (Scrolls) in Thousand Needles
-    .clicknext >>Book 13/40: Geomancy: The Stone-Cold Truth
+    +Book 13/40: Geomancy: The Stone-Cold Truth
 step
     .goto Tanaris,72.7,47.8
     >>Loot |cRXP_LOOT_Legends of the Tidesages|r (Book) in Lost Rigger Cove, Tanaris — on a bookshelf inside the middle of the three main pirate buildings
-    .clicknext >>Book 14/40: Legends of the Tidesages
+    +Book 14/40: Legends of the Tidesages
 
 -- ============================================================================
 -- Eastern Kingdoms (26 Unique Books — North to South)
@@ -137,108 +137,108 @@ step
 step
     .goto Tirisfal Glades,59.4,52.3
     >>Loot |cRXP_LOOT_The Apothecary's Metaphysical Primer|r (Apothecary Society Primer) in Brill — on the Alchemy Shop shelf as you enter
-    .clicknext >>Book 15/40: The Apothecary's Metaphysical Primer
+    +Book 15/40: The Apothecary's Metaphysical Primer
 step
     .goto Silverpine Forest,43.4,41.2
     >>Loot |cRXP_LOOT_Ataeric: On Arcane Curiosities|r (210177) in The Sepulcher, Silverpine Forest
-    .clicknext >>Book 16/40: Ataeric: On Arcane Curiosities
+    +Book 16/40: Ataeric: On Arcane Curiosities
 step
     .goto Silverpine Forest,63.5,63.1
     >>Loot |cRXP_LOOT_The Dalaran Digest, Vol. 23|r (Dalaran Digest) in southern Silverpine Forest (Ambermill / Dalaran outskirts)
-    .clicknext >>Book 17/40: The Dalaran Digest, Vol. 23
+    +Book 17/40: The Dalaran Digest, Vol. 23
 step
     .goto Western Plaguelands,38.3,54.6
     >>Loot |cRXP_LOOT_Undead Potatoes|r (228132) inside the farmhouse in Western Plaguelands (guarded by mobs)
-    .clicknext >>Book 18/40: Undead Potatoes
+    +Book 18/40: Undead Potatoes
 step
     .goto Western Plaguelands,69.4,72.8
     >>Loot |cRXP_LOOT_Necromancy 101|r (228141) in southeastern Western Plaguelands (no enemies nearby)
-    .clicknext >>Book 19/40: Necromancy 101
+    +Book 19/40: Necromancy 101
 step
     .goto Eastern Plaguelands,31.3,21.0
     >>Loot |cRXP_LOOT_Scourge: Undead Menace or Misunderstood?|r (228140) on the zone side of the bridge in front of Stratholme in Eastern Plaguelands
-    .clicknext >>Book 20/40: Scourge: Undead Menace or Misunderstood?
+    +Book 20/40: Scourge: Undead Menace or Misunderstood?
 step
     .goto Eastern Plaguelands,47.3,42.3
     >>Loot |cRXP_LOOT_The Knight and the Lady|r in central Eastern Plaguelands (watch for patrolling bats)
-    .clicknext >>Book 21/40: The Knight and the Lady
+    +Book 21/40: The Knight and the Lady
 step
     .goto Eastern Plaguelands,71.8,48.2
     >>Loot |cRXP_LOOT_A Study of the Light|r inside Light's Hope Chapel, Eastern Plaguelands
-    .clicknext >>Book 22/40: A Study of the Light
+    +Book 22/40: A Study of the Light
 step
     .goto Alterac Mountains,48.4,57.6
     >>Loot |cRXP_LOOT_Defensive Magics 101|r (Manual) in Alterac Mountains (guarded by a level 40 Ogre)
-    .clicknext >>Book 23/40: Defensive Magics 101
+    +Book 23/40: Defensive Magics 101
 step
     .goto The Hinterlands,36.0,72.8
     >>Loot |cRXP_LOOT_Venomous Journeys|r (Book) in southern The Hinterlands
-    .clicknext >>Book 24/40: Venomous Journeys
+    +Book 24/40: Venomous Journeys
 step
     .goto Arathi Highlands,73.6,65.2
     >>Loot |cRXP_LOOT_A Web of Lies: Debunking Myths and Legends|r (Scrolls) in southeastern Arathi Highlands
-    .clicknext >>Book 25/40: A Web of Lies: Debunking Myths and Legends
+    +Book 25/40: A Web of Lies: Debunking Myths and Legends
 step
     .goto Wetlands,33.6,47.9
     >>Loot |cRXP_LOOT_Goaz Scrolls|r (Scrolls) at Whelgar's Excavation Site in Wetlands — hug the right-hand side into the lower pit, on a crate at the end
-    .clicknext >>Book 26/40: Goaz Scrolls
+    +Book 26/40: Goaz Scrolls
 step
     .goto Loch Modan,77.4,14.0
     >>Loot |cRXP_LOOT_Runes of the Sorcerer-Kings|r (Scrolls) in northeastern Loch Modan — inside the Ogre cave on the left path with two Ogres
-    .clicknext >>Book 27/40: Runes of the Sorcerer-Kings
+    +Book 27/40: Runes of the Sorcerer-Kings
 step
     .goto Ironforge,75.7,10.5
     >>Loot |cRXP_LOOT_Archmage Antonidas: The Unabridged Autobiography|r (Library Book) on the center research table in Ironforge's Hall of Explorers (hostile Alliance city — stealth/corpse-run or skip if you already have enough books)
-    .clicknext >>Book 28/40: Archmage Antonidas: The Unabridged Autobiography
+    +Book 28/40: Archmage Antonidas: The Unabridged Autobiography
 step
     .goto Searing Gorge,37.8,49.3
     >>Loot |cRXP_LOOT_A Mind of Metal|r (Book) inside a tent with a Dark Iron Dwarf in Searing Gorge
-    .clicknext >>Book 29/40: A Mind of Metal
+    +Book 29/40: A Mind of Metal
 step
     .goto Badlands,56.7,39.9
     >>Loot |cRXP_LOOT_Mummies: A Guide to the Unsavory Undead|r (Scrolls) in Badlands — climb up the hill past the two dwarves' camp
-    .clicknext >>Book 30/40: Mummies: A Guide to the Unsavory Undead
+    +Book 30/40: Mummies: A Guide to the Unsavory Undead
 step
     .goto Burning Steppes,29.0,28.9
     >>Enter Blackrock Mountain from Burning Steppes and loot |cRXP_LOOT_Stonewrought Design|r (Book) at the tomb near the summoning stone next to Franclorn Forgewright
-    .clicknext >>Book 31/40: Stonewrought Design
+    +Book 31/40: Stonewrought Design
 step
     .goto Burning Steppes,29.6,28.2
     >>Inside Blackrock Mountain, head past Lothos Riftwaker (MC entrance NPC) and loot |cRXP_LOOT_Magma or Lava?|r just before the mobs
-    .clicknext >>Book 32/40: Magma or Lava?
+    +Book 32/40: Magma or Lava?
 step
     .goto Elwynn Forest,65.4,70.1
     >>Loot |cRXP_LOOT_Archmage Theocritus' Research Journal|r (Library Book) on the 3rd-floor table inside the Tower of Azora in Elwynn Forest
-    .clicknext >>Book 33/40: Archmage Theocritus' Research Journal
+    +Book 33/40: Archmage Theocritus' Research Journal
 step
     .goto Westfall,52.7,53.8
     >>Loot |cRXP_LOOT_Rumi of Gnomeregan: The Collected Works|r (Gnomish Tome) behind the innkeeper in Sentinel Hill Inn, Westfall
     *Note: Do NOT also farm the redundant spawn in Loch Modan (35.6, 48.9) — it is the exact same book and only counts once
-    .clicknext >>Book 34/40: Rumi of Gnomeregan: The Collected Works
+    +Book 34/40: Rumi of Gnomeregan: The Collected Works
 step
     .goto Westfall,45.4,70.5
     >>Loot |cRXP_LOOT_Bewitchments and Glamours|r (Spellbook) in Moonbrook, Westfall — inside the first house on the east side
-    .clicknext >>Book 35/40: Bewitchments and Glamours
+    +Book 35/40: Bewitchments and Glamours
 step
     .goto Duskwood,16.6,28.5
     >>Loot |cRXP_LOOT_Crimes Against Anatomy|r (Spellbook) inside Raven Hill Crypt, Duskwood — take the westernmost crypt entrance and follow the stairs all the way down
-    .clicknext >>Book 36/40: Crimes Against Anatomy
+    +Book 36/40: Crimes Against Anatomy
 step
     .goto Swamp of Sorrows,61.4,22.4
     >>Loot |cRXP_LOOT_A Luddite's Guide to Caring for Your Demonic Pet|r (215824) in northern Swamp of Sorrows
-    .clicknext >>Book 37/40: A Luddite's Guide to Caring for Your Demonic Pet
+    +Book 37/40: A Luddite's Guide to Caring for Your Demonic Pet
 step
     .goto Swamp of Sorrows,70.0,51.0
     >>Loot |cRXP_LOOT_Sanguine Sorcery|r (Book) at the Temple of Atal'Hakkar in Swamp of Sorrows — climb to the top level on the back side of the temple
-    .clicknext >>Book 38/40: Sanguine Sorcery
+    +Book 38/40: Sanguine Sorcery
 step
     .goto Blasted Lands,55.4,32.2
     >>Loot |cRXP_LOOT_Conjurer's Codex|r (Book) in Blasted Lands
-    .clicknext >>Book 39/40: Conjurer's Codex
+    +Book 39/40: Conjurer's Codex
 step
     .goto Stranglethorn Vale,41.4,50.9
     >>Take the path at 37.1, 48.8 and loot |cRXP_LOOT_Basilisks: Should Petrification be Feared?|r (Research Notes) on the large table outside the basilisk cave in Stranglethorn Vale
-    .clicknext >>Book 40/40: Basilisks: Should Petrification be Feared?
+    +Book 40/40: Basilisks: Should Petrification be Feared?
 
 -- ============================================================================
 -- Turn In & Milestone Rewards
@@ -252,7 +252,7 @@ step
     *25 Books: Greater Friend of the Library (82208) — Truthseeker's Bow / Crest of Elucidation / Researcher's Night Light
     *30+ Books: Greater Friend of the Library (84394) — Antique Bulwark / Museum Keeper's Chain / Artifact Seeker's Pendant
     .target Owen Thadd::211022
-    .clicknext >>Finish turning in Library Books to Owen Thadd
+    +Finish turning in Library Books to Owen Thadd
 ]])
 
 -- Source: guides/horde/01-300_Alchemy_Horde.txt
@@ -329,8 +329,7 @@ step
     >>Talk to |cRXP_FRIENDLY_Alchemist Pestlezugg|r in Gadgetzan, Tanaris (or |cRXP_FRIENDLY_Glyx Brewright|r in Booty Bay / |cRXP_FRIENDLY_Bronk|r in Camp Mojache if under level 35)
     *At Pestlezugg (level 35+): also buy Recipe: Philosopher's Stone (9303) and Recipe: Transmute Arcanite (12958, learn at 275)
     .buy 6057,1 >>Buy Recipe: Nature Protection Potion (BoP)
-    .collect 6057,1 >>Have Recipe: Nature Protection Potion
-    .use 6057
+    +Buy (or already know) Recipe: Nature Protection Potion
     .target Alchemist Pestlezugg
     .target Glyx Brewright
     .target Bronk
@@ -338,6 +337,7 @@ step
 step
     .goto Tanaris,50.8,27.0
     >>Craft 36x Nature Protection Potion (36 Liferoot, 36 Stranglekelp, 36 Leaded Vial)
+    .use 6057
     .skill alchemy,225 >>Level Alchemy to 225
 step
     .goto Swamp of Sorrows,48.5,55.8,-1
@@ -361,13 +361,13 @@ step
     >>Talk to |cRXP_FRIENDLY_Kor'geld|r in Orgrimmar and buy |cRXP_LOOT_Recipe: Elixir of Superior Defense|r (teaches Elixir of Greater Defense)
     *Alternative if you skipped Stonescale Oil: buy Recipe: Superior Mana Potion (13477) from Algernon in Undercity
     .buy 13478,1 >>Buy Recipe: Elixir of Superior Defense
-    .collect 13478,1 >>Have Recipe: Elixir of Superior Defense
-    .use 13478
+    +Buy (or already know) Recipe: Elixir of Superior Defense
     .target Kor'geld
     .skill alchemy,300,1
 step
     .goto Orgrimmar,56.1,34.4
     >>Craft 44x Elixir of Greater Defense (88 Stonescale Oil, 44 Sungrass, 44 Crystal Vial) — learn |cRXP_LOOT_Recipe: Transmute Arcanite|r at 275 if you bought it
+    .use 13478
     .skill alchemy,300 >>Level Alchemy to 300
 ]])
 
@@ -388,7 +388,7 @@ step
     .goto Thunder Bluff,39.4,55.4,-1
     >>Talk to |cRXP_FRIENDLY_Ug'thok|r (Orgrimmar), |cRXP_FRIENDLY_Basil Frye|r (Undercity), or |cRXP_FRIENDLY_Thrag Stonehoof|r (Thunder Bluff)
     *Buy a Blacksmith Hammer (5956) from the nearby Blacksmithing Supply vendor (Sumi / Samuel Van Brunt / Taur Stonehoof)
-    *Shopping list (1-150): 198 Rough Stone, 14 Silver Bar, 120 Coarse Stone, 258 Bronze Bar, 90 Heavy Stone, 60 Iron Bar, 10 Green Dye
+    *Shopping list (1-140): 198 Rough Stone, 14 Silver Bar, 120 Coarse Stone, 258 Bronze Bar, 90 Heavy Stone
     .buy 5956,1 >>Buy a Blacksmith Hammer
     .collect 5956,1 >>Have a Blacksmith Hammer
     .maxskill blacksmithing,75 >>Learn Apprentice Blacksmithing
@@ -430,7 +430,7 @@ step
     .goto Orgrimmar,82.0,23.2
     >>Talk to |cRXP_FRIENDLY_Saru Steelfury|r in Orgrimmar (requires level 20, 50s)
     *Buy 40 Green Dye (2605) from Tamar in Orgrimmar
-    *Shopping list (150-210): 180 Iron Bar, 30 Green Dye, 60 Solid Stone, 75 Steel Bar, 204 Mithril Bar
+    *Shopping list (140-210): 240 Iron Bar, 40 Green Dye, 60 Solid Stone, 75 Steel Bar, 204 Mithril Bar
     .maxskill blacksmithing,225 >>Learn Expert Blacksmithing
     .target Saru Steelfury
     .skill blacksmithing,210,1
@@ -460,6 +460,9 @@ step
     >>Talk to |cRXP_FRIENDLY_Derotain Mudsipper::14567|r in Gadgetzan, Tanaris (level 50+)
     *Complete A Blue Light Bargain (7652) then Imperial Plate Bracer (7655, 20 Thorium Bar) — bring 40+ Thorium Bar if also getting Belt/Boots/Leggings
     .accept 7652 >>Accept A Blue Light Bargain
+    .turnin 7652 >>Turn in A Blue Light Bargain
+    .accept 7655 >>Accept Imperial Plate Bracer
+    .turnin 7655 >>Turn in Imperial Plate Bracer
     .target Derotain Mudsipper::14567
     .skill blacksmithing,270,1
 step
@@ -537,8 +540,7 @@ step
     .goto Stranglethorn Vale,32.7,29.2,-1
     >>Buy |cRXP_LOOT_Recipe: Roast Raptor|r (BoP) from |cRXP_FRIENDLY_Ogg'marr|r (Brackenwall Village), |cRXP_FRIENDLY_Keena|r (Hammerfall), or |cRXP_FRIENDLY_Nerrist|r (Grom'gol) — alt: Recipe: Mithril Head Trout
     .buy 12228,1 >>Buy Recipe: Roast Raptor
-    .collect 12228,1 >>Have Recipe: Roast Raptor
-    .use 12228
+    +Buy (or already know) Recipe: Roast Raptor
     .target Ogg'marr
     .target Keena
     .target Nerrist
@@ -546,6 +548,7 @@ step
 step
     .goto Dustwallow Marsh,36.7,31.0
     >>Cook 55x Roast Raptor (55 Raptor Flesh, 55 Hot Spices) — or 55x Mithril Headed Trout — until Cooking reaches 225
+    .use 12228
     .skill cooking,225 >>Level Cooking to 225
 step
     .goto Tanaris,52.6,28.0
@@ -558,10 +561,7 @@ step
     >>Before leaving Tanaris, talk to |cRXP_FRIENDLY_Gikkix|r in Steamwheedle Port and buy |cRXP_LOOT_Recipe: Spotted Yellowtail|r and |cRXP_LOOT_Recipe: Nightfin Soup|r
     .buy 13939,1 >>Buy Recipe: Spotted Yellowtail
     .buy 13945,1 >>Buy Recipe: Nightfin Soup
-    .collect 13939,1 >>Have Recipe: Spotted Yellowtail
-    .collect 13945,1 >>Have Recipe: Nightfin Soup
-    .use 13939
-    .use 13945
+    +Buy (or already know) Recipe: Spotted Yellowtail and Recipe: Nightfin Soup
     .target Gikkix
     .skill cooking,300,1
 step
@@ -569,6 +569,8 @@ step
     >>Cook through Artisan Cooking:
     *225-285: 72x Spotted Yellowtail (72 Raw Spotted Yellowtail) — alt: 72x Filet of Redgill
     *285-300: 18x Nightfin Soup (18 Raw Nightfin Snapper, 18 Refreshing Spring Water) — alt: 69x Filet of Redgill
+    .use 13939
+    .use 13945
     .skill cooking,300 >>Level Cooking to 300
 ]])
 
@@ -663,22 +665,19 @@ step
     >>Talk to |cRXP_FRIENDLY_Kania|r (upstairs in the Cenarion Hold inn, Silithus) and buy both oil formulas; buy Crystal Vials (8925) from Mishta
     .buy 20754,1 >>Buy Formula: Lesser Mana Oil
     .buy 20755,1 >>Buy Formula: Wizard Oil
-    .collect 20754,1 >>Have Formula: Lesser Mana Oil
-    .collect 20755,1 >>Have Formula: Wizard Oil
-    .use 20754
-    .use 20755
+    +Buy (or already know) Formula: Lesser Mana Oil and Formula: Wizard Oil
     .target Kania
     .skill enchanting,270,1
 step
     .goto Silithus,52.0,39.0
     >>Craft 26x Lesser Mana Oil (26 Dream Dust, 26 Purple Lotus, 26 Crystal Vial) — alt: 23x Enchant Bracer - Greater Strength
+    .use 20754
     .skill enchanting,270 >>Level Enchanting to 270
 step
     .goto Undercity,64.2,38.0
     >>Talk to |cRXP_FRIENDLY_Daniel Bartlett|r in Undercity and buy |cRXP_LOOT_Formula: Enchant Shield - Greater Stamina|r (BoP)
     .buy 16217,1 >>Buy Formula: Enchant Shield - Greater Stamina
-    .collect 16217,1 >>Have Formula: Enchant Shield - Greater Stamina
-    .use 16217
+    +Buy (or already know) Formula: Enchant Shield - Greater Stamina
     .target Daniel Bartlett
     .skill enchanting,299,1
 step
@@ -687,6 +686,8 @@ step
     *270-275: 5x Enchant Shield - Greater Stamina (30 Dream Dust)
     *275-295: 26x Wizard Oil (78 Illusion Dust, 52 Firebloom, 26 Crystal Vial) — alt: 23x Enchant Shield - Greater Stamina
     *295-299: 8x Enchant Shield - Greater Stamina (48 Dream Dust)
+    .use 16217
+    .use 20755
     .skill enchanting,299 >>Level Enchanting to 299
 step
     .goto Moonglade,48.3,40.1
@@ -774,7 +775,7 @@ step
     .skill engineering,286,1
 step
     .goto Tanaris,52.3,27.7
-    >>Talk to |cRXP_FRIENDLY_Buzzek Bracketswing|r outside the inn in Gadgetzan, Tanaris (or Kaylaena Springwhisper::249235 in Mount Hyjal) (requires level 35, 5g)
+    >>Talk to |cRXP_FRIENDLY_Buzzek Bracketswing|r outside the inn in Gadgetzan, Tanaris (or |cRXP_FRIENDLY_Kaylaena Springwhisper::249235|r in Mount Hyjal) (requires level 35, 5g)
     *Shopping list (225-300): 84 Mithril Bar, 88 Dense Stone, 174 Thorium Bar, 28 Runecloth
     .maxskill engineering,300 >>Learn Artisan Engineering
     .target Buzzek Bracketswing
@@ -792,13 +793,13 @@ step
     .goto Winterspring,60.8,38.6
     >>Talk to |cRXP_FRIENDLY_Xizzer Fizzbolt|r in Everlook, Winterspring (or Kor'gar in Riverglades) and buy |cRXP_LOOT_Schematic: Thorium Tube|r (BoP)
     .buy 16047,1 >>Buy Schematic: Thorium Tube
-    .collect 16047,1 >>Have Schematic: Thorium Tube
-    .use 16047
+    +Buy (or already know) Schematic: Thorium Tube
     .target Xizzer Fizzbolt
     .skill engineering,300,1
 step
     .goto Winterspring,60.8,38.6
     >>Craft 15x Thorium Tube (90 Thorium Bar) — alt if you have the world-drop schematic: 14x Thorium Shells
+    .use 16047
     .skill engineering,300 >>Level Engineering to 300
 ]])
 
@@ -1166,27 +1167,27 @@ step
     .goto Tirisfal Glades,83.2,69.6
     >>Talk to |cRXP_FRIENDLY_Werg Thickblade|r at The Bulwark in Tirisfal Glades and buy |cRXP_LOOT_Pattern: Wicked Leather Gauntlets|r (BoP)
     .buy 15725,1 >>Buy Pattern: Wicked Leather Gauntlets
-    .collect 15725,1 >>Have Pattern: Wicked Leather Gauntlets
-    .use 15725
+    +Buy (or already know) Pattern: Wicked Leather Gauntlets
     .target Werg Thickblade
     .skill leatherworking,265,1
 step
     .goto Tirisfal Glades,83.2,69.6
     >>Craft 36x Wicked Leather Gauntlets (288 Rugged Leather, 36 Black Dye, 36 Rune Thread) from 235 to 265
     *Alt if you have the pattern: Blue Suede Shoes, Wicked Leather Headband (255-265), or Charged Scorpid Bracers (255-265)
+    .use 15725
     .skill leatherworking,265 >>Level Leatherworking to 265
 step
     .goto Eastern Plaguelands,81.5,59.8
     >>Talk to |cRXP_FRIENDLY_Jase Farlane|r at Light's Hope Chapel in Eastern Plaguelands and buy |cRXP_LOOT_Pattern: Runic Leather Headband|r (BoP)
     .buy 15756,1 >>Buy Pattern: Runic Leather Headband
-    .collect 15756,1 >>Have Pattern: Runic Leather Headband
-    .use 15756
+    +Buy (or already know) Pattern: Runic Leather Headband
     .target Jase Farlane
     .skill leatherworking,300,1
 step
     .goto Eastern Plaguelands,81.5,59.8
     >>Craft 49x Runic Leather Headband (686 Rugged Leather, 490 Runecloth, 49 Rune Thread) from 265 to 300
     *Cheaper AH pattern alternatives: Tooled Leather Bracers (270-300), Blue Suede Bracers (275-300), Blue Suede Shoulders (265-290), Wicked Leather Belt (295-300)
+    .use 15756
     .skill leatherworking,300 >>Level Leatherworking to 300
 ]])
 
@@ -1504,18 +1505,18 @@ step
     .goto Winterspring,61.2,37.2
     >>Talk to |cRXP_FRIENDLY_Qia|r inside the bank building in Everlook, Winterspring and buy |cRXP_LOOT_Pattern: Runecloth Gloves|r (BoP)
     .buy 14481,1 >>Buy Pattern: Runecloth Gloves
-    .collect 14481,1 >>Have Pattern: Runecloth Gloves
-    .use 14481
+    +Buy (or already know) Pattern: Runecloth Gloves
     .target Qia
     .skill tailoring,250,1
 step
     .goto Winterspring,61.2,37.2
     >>Craft 11x Runecloth Gloves (44 Bolt of Runecloth, 44 Rugged Leather, 11 Rune Thread) from 240 to 250
+    .use 14481
     .skill tailoring,250 >>Level Tailoring to 250
 step
     .goto Winterspring,61.2,37.2
-    >>Obtain |cRXP_LOOT_Pattern: Runecloth Cuffs|r (BoP) in Mount Hyjal (quest Threading a Solution 95769 from Kal'tinzan::265788 in Elderwild, or bought from Pexmit) and craft 39x Runecloth Cuffs (195 Bolt of Runecloth, 39 Ironweb Spider Silk, 39 Rune Thread)
-    *Alt without Cuffs pattern: Runecloth Gloves to 260, then Pattern: Runecloth Shoulders (AH) to 280
+    >>Obtain |cRXP_LOOT_Pattern: Runecloth Cuffs|r (BoP) in Mount Hyjal (south of Winterspring; quest Threading a Solution 95769 from |cRXP_FRIENDLY_Kal'tinzan::265788|r in Elderwild, or bought from Pexmit) and craft 39x Runecloth Cuffs (195 Bolt of Runecloth, 39 Ironweb Spider Silk, 39 Rune Thread)
+    *Alt (stay in Everlook): craft Runecloth Gloves to 260, then Pattern: Runecloth Shoulders (AH) to 280
     .use 254124
     .skill tailoring,280 >>Level Tailoring to 280
 step
@@ -1740,9 +1741,11 @@ step
     .goto Undercity,62.3,43.1,-1
     >>Buy |cRXP_LOOT_Recipe: Bristle Whisker Catfish|r from |cRXP_FRIENDLY_Naal Mistrunner|r in Thunder Bluff or |cRXP_FRIENDLY_Ronald Burch|r in Undercity
     *Also buy |cRXP_LOOT_Recipe: Longjaw Mud Snapper|r (Naal Mistrunner in Thunder Bluff / Lizbeth Cromwell in Undercity) and |cRXP_LOOT_Recipe: Brilliant Smallfish|r (Sewa Mistrunner in Thunder Bluff) if you don't have them yet
-    *Nobody sells these recipes in Orgrimmar — use Thunder Bluff or the Auction House
+    *Nobody sells these recipes in Orgrimmar — use Thunder Bluff, Undercity, or the Auction House
     .buy 6330,1 >>Buy Recipe: Bristle Whisker Catfish
-    .collect 6330,1 >>Have Recipe: Bristle Whisker Catfish (needed for Cooking 100-175)
+    .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper (if needed)
+    .buy 6325,1 >>Buy Recipe: Brilliant Smallfish (if needed, Thunder Bluff)
+    +Buy (or already know) the Cooking recipes needed for 1-175
     .target Naal Mistrunner
     .target Ronald Burch
     .skill cooking,175,1
@@ -1782,7 +1785,7 @@ step
     >>Learn |cRXP_LOOT_Recipe: Longjaw Mud Snapper|r and cook all your |cRXP_LOOT_Raw Longjaw Mud Snapper|r
     *Don't worry if you don't hit 100 yet — you will catch more Raw Longjaw Mud Snapper in Stonetalon Mountains
     .use 6328
-    .skill cooking,100 >>Level Cooking toward 100 with Longjaw Mud Snapper
+    +Cook all your Raw Longjaw Mud Snapper (toward Cooking 100)
 
 -- ============================================================================
 -- Fishing (130-205) and Cooking (100-175)
@@ -1850,7 +1853,7 @@ step
     >>Learn |cRXP_LOOT_Recipe: Bristle Whisker Catfish|r and cook all your |cRXP_LOOT_Raw Bristle Whisker Catfish|r
     *Don't worry if you stop slightly short of 175 — you will catch more Raw Bristle Whisker Catfish in Dustwallow Marsh
     .use 6330
-    .skill cooking,175 >>Level Cooking to 175 with Bristle Whisker Catfish
+    +Cook all your Raw Bristle Whisker Catfish (toward Cooking 175)
 
 -- ============================================================================
 -- Artisan Fishing Quest (Fishing 205-225 & Nat Pagle)

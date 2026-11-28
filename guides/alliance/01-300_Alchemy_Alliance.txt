@@ -70,8 +70,7 @@ step
     >>Talk to |cRXP_FRIENDLY_Alchemist Pestlezugg|r in Gadgetzan, Tanaris (or |cRXP_FRIENDLY_Glyx Brewright|r in Booty Bay / |cRXP_FRIENDLY_Logannas|r in Feathermoon Stronghold if under level 35)
     *At Pestlezugg (level 35+): also buy Recipe: Philosopher's Stone (9303) and Recipe: Transmute Arcanite (12958, learn at 275)
     .buy 6057,1 >>Buy Recipe: Nature Protection Potion (BoP)
-    .collect 6057,1 >>Have Recipe: Nature Protection Potion
-    .use 6057
+    +Buy (or already know) Recipe: Nature Protection Potion
     .target Alchemist Pestlezugg
     .target Glyx Brewright
     .target Logannas
@@ -79,6 +78,7 @@ step
 step
     .goto Tanaris,50.8,27.0
     >>Craft 36x Nature Protection Potion (36 Liferoot, 36 Stranglekelp, 36 Leaded Vial)
+    .use 6057
     .skill alchemy,225 >>Level Alchemy to 225
 step
     .goto Feralas,32.6,43.8,-1
@@ -102,11 +102,11 @@ step
     >>Talk to |cRXP_FRIENDLY_Soolie Berryfizz|r in Ironforge and buy |cRXP_LOOT_Recipe: Elixir of Superior Defense|r (teaches Elixir of Greater Defense)
     *Alternative if you skipped Stonescale Oil: buy Recipe: Superior Mana Potion (13477) from Ulthir in Darnassus
     .buy 13478,1 >>Buy Recipe: Elixir of Superior Defense
-    .collect 13478,1 >>Have Recipe: Elixir of Superior Defense
-    .use 13478
+    +Buy (or already know) Recipe: Elixir of Superior Defense
     .target Soolie Berryfizz
     .skill alchemy,300,1
 step
     .goto Ironforge,66.6,55.2
     >>Craft 44x Elixir of Greater Defense (88 Stonescale Oil, 44 Sungrass, 44 Crystal Vial) — learn |cRXP_LOOT_Recipe: Transmute Arcanite|r at 275 if you bought it
+    .use 13478
     .skill alchemy,300 >>Level Alchemy to 300

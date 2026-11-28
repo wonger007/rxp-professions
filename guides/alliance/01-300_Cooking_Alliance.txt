@@ -58,14 +58,14 @@ step
     .goto Arathi Highlands,46.4,47.4,-1
     >>Buy |cRXP_LOOT_Recipe: Roast Raptor|r (BoP) from |cRXP_FRIENDLY_Helenia Olden|r (Theramore Isle) or |cRXP_FRIENDLY_Hammon Karwn|r (Refuge Pointe) — alt: Recipe: Mithril Head Trout
     .buy 12228,1 >>Buy Recipe: Roast Raptor
-    .collect 12228,1 >>Have Recipe: Roast Raptor
-    .use 12228
+    +Buy (or already know) Recipe: Roast Raptor
     .target Helenia Olden
     .target Hammon Karwn
     .skill cooking,225,1
 step
     .goto Dustwallow Marsh,66.5,51.0
     >>Cook 55x Roast Raptor (55 Raptor Flesh, 55 Hot Spices) — or 55x Mithril Headed Trout — until Cooking reaches 225
+    .use 12228
     .skill cooking,225 >>Level Cooking to 225
 step
     .goto Tanaris,52.6,28.0
@@ -78,10 +78,7 @@ step
     >>Before leaving Tanaris, talk to |cRXP_FRIENDLY_Gikkix|r in Steamwheedle Port and buy |cRXP_LOOT_Recipe: Spotted Yellowtail|r and |cRXP_LOOT_Recipe: Nightfin Soup|r
     .buy 13939,1 >>Buy Recipe: Spotted Yellowtail
     .buy 13945,1 >>Buy Recipe: Nightfin Soup
-    .collect 13939,1 >>Have Recipe: Spotted Yellowtail
-    .collect 13945,1 >>Have Recipe: Nightfin Soup
-    .use 13939
-    .use 13945
+    +Buy (or already know) Recipe: Spotted Yellowtail and Recipe: Nightfin Soup
     .target Gikkix
     .skill cooking,300,1
 step
@@ -89,4 +86,6 @@ step
     >>Cook through Artisan Cooking:
     *225-285: 72x Spotted Yellowtail (72 Raw Spotted Yellowtail) — alt: 72x Filet of Redgill
     *285-300: 18x Nightfin Soup (18 Raw Nightfin Snapper, 18 Refreshing Spring Water) — alt: 69x Filet of Redgill
+    .use 13939
+    .use 13945
     .skill cooking,300 >>Level Cooking to 300
