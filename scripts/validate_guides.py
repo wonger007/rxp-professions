@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -13,6 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GUIDES_DIR = ROOT / "guides"
 ADDON_DIR = ROOT / "RXPGuides_ForeverProfessions"
 TOC_FILE = ADDON_DIR / "RXPGuides_ForeverProfessions.toc"
+FGA_DIR = ROOT / "ForeverGoldAssistant"
+FGA_TOC = FGA_DIR / "ForeverGoldAssistant.toc"
 
 VALID_ZONES = {
     "Mulgore",
@@ -311,6 +315,30 @@ def main() -> int:
                 all_errors.append(
                     f"{lua_path}: out of sync with guides/{folder}/*.txt (run python3 scripts/build_plugin.py)"
                 )
+
+    if not FGA_TOC.is_file():
+        all_errors.append(f"missing ForeverGoldAssistant TOC: {FGA_TOC}")
+    else:
+        fga_toc_lines = FGA_TOC.read_text(encoding="utf-8").splitlines()
+        if not any(re.match(r"^## Interface:\s*\d+", line) for line in fga_toc_lines):
+            all_errors.append(f"{FGA_TOC}: missing valid '## Interface:' line")
+        luac_bin = shutil.which("luac")
+        for lua_name in ("Data.lua", "Core.lua", "UI.lua"):
+            if lua_name not in fga_toc_lines:
+                all_errors.append(f"{FGA_TOC}: does not list {lua_name}")
+                continue
+            fga_lua = FGA_DIR / lua_name
+            if not fga_lua.is_file():
+                all_errors.append(f"missing ForeverGoldAssistant Lua file: {fga_lua}")
+            elif luac_bin:
+                res = subprocess.run(
+                    [luac_bin, "-p", str(fga_lua)],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                if res.returncode != 0:
+                    all_errors.append(f"{fga_lua}: Lua syntax error: {res.stderr.strip()}")
 
     if all_errors:
         for err in all_errors:

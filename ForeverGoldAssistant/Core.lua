@@ -1,0 +1,327 @@
+local ADDON_NAME, FGA = ...
+
+FGA.PRICE_SOURCES = { "DBMinBuyout", "DBMarket", "DBHistorical" }
+
+local DEFAULTS = {
+    priceSource = "DBMinBuyout",
+    matSource = "DBMinBuyout",
+    ahCut = true,
+    onlyProfitable = false,
+    minDiscountPct = 20,
+    point = "CENTER",
+    x = 0,
+    y = 0,
+}
+
+local function InitDB()
+    if type(ForeverGoldAssistantDB) ~= "table" then
+        ForeverGoldAssistantDB = {}
+    end
+    for k, v in pairs(DEFAULTS) do
+        if ForeverGoldAssistantDB[k] == nil then
+            ForeverGoldAssistantDB[k] = v
+        end
+    end
+    FGA.db = ForeverGoldAssistantDB
+end
+
+function FGA.IsTSMReady()
+    return type(TSM_API) == "table" and type(TSM_API.GetCustomPriceValue) == "function"
+end
+
+function FGA.ToItemString(inputItem)
+    if type(inputItem) == "number" then
+        return "i:" .. inputItem
+    elseif type(inputItem) == "string" then
+        if inputItem:match("^i:%d+") then
+            return inputItem
+        end
+        if type(TSM_API) == "table" and type(TSM_API.ToItemString) == "function" then
+            local ok, res = pcall(TSM_API.ToItemString, inputItem)
+            if ok and res then
+                return res
+            end
+        end
+        local id = inputItem:match("item:(%d+)")
+        if id then
+            return "i:" .. id
+        end
+    end
+    return nil
+end
+
+function FGA.GetPrice(inputItem, priceSource)
+    if not FGA.IsTSMReady() then
+        return nil, "TSM_API unavailable"
+    end
+    local itemString = FGA.ToItemString(inputItem)
+    if not itemString then
+        return nil, "Invalid item"
+    end
+    local source = priceSource or (FGA.db and FGA.db.priceSource) or "DBMinBuyout"
+    local ok, price, err = pcall(TSM_API.GetCustomPriceValue, source, itemString)
+    if not ok then
+        return nil, tostring(price)
+    end
+    return price, err
+end
+
+function FGA.FormatMoney(copper)
+    if type(copper) ~= "number" then
+        return "|cff888888N/A|r"
+    end
+    local neg = copper < 0
+    local absCopper = math.floor(math.abs(copper) + 0.5)
+    if type(TSM_API) == "table" and type(TSM_API.FormatMoneyString) == "function" then
+        local ok, formatted = pcall(TSM_API.FormatMoneyString, absCopper)
+        if ok and formatted then
+            return (neg and "|cffff5555-" or "") .. formatted .. (neg and "|r" or "")
+        end
+    end
+    local g = math.floor(absCopper / 10000)
+    local s = math.floor((absCopper % 10000) / 100)
+    local c = absCopper % 100
+    local prefix = neg and "|cffff5555-" or ""
+    local suffix = neg and "|r" or ""
+    if g > 0 then
+        return string.format("%s%dg %02ds %02dc%s", prefix, g, s, c, suffix)
+    elseif s > 0 then
+        return string.format("%s%ds %02dc%s", prefix, s, c, suffix)
+    else
+        return string.format("%s%dc%s", prefix, c, suffix)
+    end
+end
+
+local function ApplyAHCut(copper)
+    if not copper then return nil end
+    if FGA.db and FGA.db.ahCut then
+        return math.floor(copper * 0.95 + 0.5)
+    end
+    return copper
+end
+
+-- Scan currently open TradeSkill (or Craft for Classic Enchanting) window.
+function FGA.ScanOpenProfessions()
+    local results = {}
+    if not FGA.IsTSMReady() then
+        return results, "TradeSkillMaster (TSM_API) is not loaded."
+    end
+
+    local sellSource = FGA.db.priceSource or "DBMinBuyout"
+    local matSource = FGA.db.matSource or sellSource
+
+    local numTradeSkills = GetNumTradeSkills and GetNumTradeSkills() or 0
+    if numTradeSkills > 0 then
+        for i = 1, numTradeSkills do
+            local name, skillType = GetTradeSkillInfo(i)
+            if name and skillType ~= "header" then
+                local itemLink = GetTradeSkillItemLink(i)
+                if itemLink then
+                    local minMade, maxMade = GetTradeSkillNumMade(i)
+                    local avgMade = ((minMade or 1) + (maxMade or minMade or 1)) / 2
+                    local sellEach = FGA.GetPrice(itemLink, sellSource)
+                    if sellEach then
+                        local gross = math.floor(sellEach * avgMade + 0.5)
+                        local netSell = ApplyAHCut(gross)
+                        local matCost = 0
+                        local missingMat = false
+                        local numReagents = GetTradeSkillNumReagents(i) or 0
+                        for r = 1, numReagents do
+                            local _, _, reqCount = GetTradeSkillReagentInfo(i, r)
+                            local rLink = GetTradeSkillReagentItemLink(i, r)
+                            if rLink and reqCount and reqCount > 0 then
+                                local rPrice = FGA.GetPrice(rLink, matSource)
+                                if rPrice then
+                                    matCost = matCost + (rPrice * reqCount)
+                                else
+                                    missingMat = true
+                                end
+                            else
+                                missingMat = true
+                            end
+                        end
+                        if not missingMat then
+                            local profit = netSell - matCost
+                            local margin = matCost > 0 and ((profit / matCost) * 100) or 0
+                            table.insert(results, {
+                                name = name,
+                                link = itemLink,
+                                cost = matCost,
+                                sell = netSell,
+                                profit = profit,
+                                margin = margin,
+                                extra = avgMade > 1 and string.format("x%.1f", avgMade) or "",
+                            })
+                        end
+                    end
+                end
+            end
+        end
+        table.sort(results, function(a, b) return a.profit > b.profit end)
+        return results, nil
+    end
+
+    -- Fallback for Classic Enchanting CraftFrame
+    local numCrafts = GetNumCrafts and GetNumCrafts() or 0
+    if numCrafts > 0 then
+        for i = 1, numCrafts do
+            local name, _, craftType = GetCraftInfo(i)
+            if name and craftType ~= "header" then
+                local itemLink = GetCraftItemLink and GetCraftItemLink(i)
+                if itemLink then
+                    local sellEach = FGA.GetPrice(itemLink, sellSource)
+                    if sellEach then
+                        local netSell = ApplyAHCut(sellEach)
+                        local matCost = 0
+                        local missingMat = false
+                        local numReagents = GetCraftNumReagents and GetCraftNumReagents(i) or 0
+                        for r = 1, numReagents do
+                            local _, _, reqCount = GetCraftReagentInfo(i, r)
+                            local rLink = GetCraftReagentItemLink and GetCraftReagentItemLink(i, r)
+                            if rLink and reqCount and reqCount > 0 then
+                                local rPrice = FGA.GetPrice(rLink, matSource)
+                                if rPrice then
+                                    matCost = matCost + (rPrice * reqCount)
+                                else
+                                    missingMat = true
+                                end
+                            else
+                                missingMat = true
+                            end
+                        end
+                        if not missingMat then
+                            local profit = netSell - matCost
+                            local margin = matCost > 0 and ((profit / matCost) * 100) or 0
+                            table.insert(results, {
+                                name = name,
+                                link = itemLink,
+                                cost = matCost,
+                                sell = netSell,
+                                profit = profit,
+                                margin = margin,
+                                extra = "",
+                            })
+                        end
+                    end
+                end
+            end
+        end
+        table.sort(results, function(a, b) return a.profit > b.profit end)
+        return results, nil
+    end
+
+    return results, "Open any Profession window (Alchemy, Cooking, Enchanting, etc.) and click Scan."
+end
+
+-- Scan curated farmable items against live TSM realm prices.
+function FGA.ScanFarms()
+    local results = {}
+    if not FGA.IsTSMReady() then
+        return results, "TradeSkillMaster (TSM_API) is not loaded."
+    end
+    local source = FGA.db.priceSource or "DBMinBuyout"
+    for _, item in ipairs(FGA.FARM_ITEMS) do
+        local price = FGA.GetPrice(item.id, source)
+        local market = FGA.GetPrice(item.id, "DBMarket")
+        if price or market then
+            local displayPrice = ApplyAHCut(price or market)
+            local itemName, itemLink = GetItemInfo(item.id)
+            local refMarket = market or price or 0
+            local ratio = (price and market and market > 0) and (((price - market) / market) * 100) or 0
+            table.insert(results, {
+                id = item.id,
+                name = itemName or item.name,
+                link = itemLink,
+                cost = refMarket,
+                sell = displayPrice,
+                profit = displayPrice,
+                margin = ratio,
+                category = item.category,
+                extra = item.note or item.category,
+            })
+        end
+    end
+    table.sort(results, function(a, b) return a.sell > b.sell end)
+    return results, nil
+end
+
+-- Scan curated items for underpriced AH deals (DBMinBuyout vs DBMarket) or below-vendor flips.
+function FGA.ScanMarketDeals()
+    local results = {}
+    if not FGA.IsTSMReady() then
+        return results, "TradeSkillMaster (TSM_API) is not loaded."
+    end
+
+    local seen = {}
+    local minDiscount = (FGA.db and FGA.db.minDiscountPct) or 20
+
+    local function checkList(list)
+        for _, item in ipairs(list) do
+            if not seen[item.id] then
+                seen[item.id] = true
+                local minBuy = FGA.GetPrice(item.id, "DBMinBuyout")
+                local market = FGA.GetPrice(item.id, "DBMarket")
+                local itemName, itemLink, _, _, _, _, _, _, _, _, vendorSell = GetItemInfo(item.id)
+                if minBuy and market and market > 0 then
+                    local netResale = ApplyAHCut(market)
+                    local profit = netResale - minBuy
+                    local discountPct = ((market - minBuy) / market) * 100
+                    if discountPct >= minDiscount or (vendorSell and vendorSell > 0 and minBuy < vendorSell) then
+                        local tag = (vendorSell and vendorSell > 0 and minBuy < vendorSell) and "VENDOR" or string.format("-%.0f%%", discountPct)
+                        table.insert(results, {
+                            id = item.id,
+                            name = itemName or item.name,
+                            link = itemLink,
+                            cost = minBuy,
+                            sell = netResale,
+                            profit = profit,
+                            margin = discountPct,
+                            extra = tag,
+                        })
+                    end
+                end
+            end
+        end
+    end
+
+    checkList(FGA.FARM_ITEMS)
+    checkList(FGA.POPULAR_ITEMS)
+    table.sort(results, function(a, b) return a.profit > b.profit end)
+    return results, nil
+end
+
+local eventFrame = CreateFrame("Frame")
+eventFrame:RegisterEvent("ADDON_LOADED")
+eventFrame:RegisterEvent("TRADE_SKILL_SHOW")
+eventFrame:RegisterEvent("CRAFT_SHOW")
+eventFrame:SetScript("OnEvent", function(_, event, arg1)
+    if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
+        InitDB()
+    elseif (event == "TRADE_SKILL_SHOW" or event == "CRAFT_SHOW") and FGA.frame and FGA.frame:IsShown() then
+        if FGA.activeTab == "craft" and FGA.Refresh then
+            FGA.Refresh()
+        end
+    end
+end)
+
+SLASH_FOREVERGOLDASSISTANT1 = "/fga"
+SLASH_FOREVERGOLDASSISTANT2 = "/goldassistant"
+SlashCmdList["FOREVERGOLDASSISTANT"] = function(msg)
+    local cmd = (msg or ""):lower():match("^%s*(.-)%s*$")
+    if cmd == "scan" then
+        local rows, err = FGA.ScanOpenProfessions()
+        if err then
+            print("|cffffd100Forever Gold Assistant:|r " .. err)
+            return
+        end
+        print("|cffffd100Forever Gold Assistant — Top 5 Crafts:|r")
+        for i = 1, math.min(5, #rows) do
+            local r = rows[i]
+            print(string.format("  %d. %s — Profit: %s (%.0f%%)", i, r.link or r.name, FGA.FormatMoney(r.profit), r.margin))
+        end
+        return
+    end
+    if FGA.ToggleUI then
+        FGA.ToggleUI()
+    end
+end

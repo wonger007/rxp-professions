@@ -1,0 +1,12 @@
+## Interface: 11509, 16001
+## Interface-Classic: 11509
+## Title: Forever Gold Assistant
+## Notes: Live TradeSkillMaster (TSM_API) realm scanner for craft profits, top farms, and market deals (/fga)
+## Author: wonger007
+## Version: 1.0.0
+## OptionalDeps: TradeSkillMaster, TradeSkillMaster_AppHelper
+## SavedVariables: ForeverGoldAssistantDB
+
+Data.lua
+Core.lua
+UI.lua

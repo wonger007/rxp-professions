@@ -1,0 +1,297 @@
+local _, FGA = ...
+
+local VISIBLE_ROWS = 14
+local ROW_HEIGHT = 22
+
+FGA.activeTab = "craft"
+local currentRows = {}
+local filteredRows = {}
+local scrollOffset = 0
+
+local function FilterRows()
+    filteredRows = {}
+    local query = FGA.searchBox and (FGA.searchBox:GetText() or ""):lower() or ""
+    local onlyProf = FGA.db and FGA.db.onlyProfitable
+    for _, row in ipairs(currentRows) do
+        local nameMatch = (query == "") or (row.name and row.name:lower():find(query, 1, true)) or (row.extra and row.extra:lower():find(query, 1, true))
+        local profitMatch = (not onlyProf) or (FGA.activeTab == "farms") or (row.profit and row.profit > 0)
+        if nameMatch and profitMatch then
+            table.insert(filteredRows, row)
+        end
+    end
+    scrollOffset = 0
+end
+
+local function RenderRows()
+    if not FGA.rows then return end
+    local maxOffset = math.max(0, #filteredRows - VISIBLE_ROWS)
+    if scrollOffset > maxOffset then scrollOffset = maxOffset end
+    if scrollOffset < 0 then scrollOffset = 0 end
+
+    for i = 1, VISIBLE_ROWS do
+        local rowFrame = FGA.rows[i]
+        local data = filteredRows[i + scrollOffset]
+        if data then
+            rowFrame.data = data
+            rowFrame.nameText:SetText(data.link or data.name or "Unknown")
+            rowFrame.costText:SetText(FGA.FormatMoney(data.cost))
+            rowFrame.sellText:SetText(FGA.FormatMoney(data.sell))
+            if FGA.activeTab == "farms" then
+                rowFrame.profitText:SetText(data.extra or "")
+                rowFrame.marginText:SetText(string.format("%+.0f%%", data.margin or 0))
+            else
+                rowFrame.profitText:SetText(FGA.FormatMoney(data.profit))
+                rowFrame.marginText:SetText(string.format("%.0f%%", data.margin or 0))
+            end
+            rowFrame:Show()
+        else
+            rowFrame.data = nil
+            rowFrame:Hide()
+        end
+    end
+
+    if FGA.countText then
+        FGA.countText:SetText(string.format("Showing %d of %d", math.min(VISIBLE_ROWS, #filteredRows), #filteredRows))
+    end
+end
+
+function FGA.Refresh()
+    if not FGA.frame then return end
+    if FGA.IsTSMReady() then
+        FGA.tsmStatus:SetText("|cff44ff44TSM_API Ready|r")
+    else
+        FGA.tsmStatus:SetText("|cffff5555TSM_API Not Loaded|r")
+    end
+
+    local rows, err
+    if FGA.activeTab == "craft" then
+        rows, err = FGA.ScanOpenProfessions()
+        FGA.col2Header:SetText("Mat Cost")
+        FGA.col3Header:SetText("Net Sell")
+        FGA.col4Header:SetText("Profit")
+        FGA.col5Header:SetText("ROI")
+    elseif FGA.activeTab == "farms" then
+        rows, err = FGA.ScanFarms()
+        FGA.col2Header:SetText("DBMarket")
+        FGA.col3Header:SetText("Net Value")
+        FGA.col4Header:SetText("Zone / Source")
+        FGA.col5Header:SetText("vs Mkt")
+    else
+        rows, err = FGA.ScanMarketDeals()
+        FGA.col2Header:SetText("Min Buyout")
+        FGA.col3Header:SetText("Net Resale")
+        FGA.col4Header:SetText("Est. Profit")
+        FGA.col5Header:SetText("Disc")
+    end
+
+    currentRows = rows or {}
+    FilterRows()
+    RenderRows()
+
+    if err and #currentRows == 0 then
+        FGA.emptyText:SetText(err)
+        FGA.emptyText:Show()
+    elseif #filteredRows == 0 then
+        FGA.emptyText:SetText("No matching items found.")
+        FGA.emptyText:Show()
+    else
+        FGA.emptyText:Hide()
+    end
+end
+
+local function CreateUI()
+    local f = CreateFrame("Frame", "ForeverGoldAssistantFrame", UIParent, "BasicFrameTemplateWithInset")
+    f:SetSize(700, 440)
+    f:SetPoint(FGA.db.point or "CENTER", UIParent, FGA.db.point or "CENTER", FGA.db.x or 0, FGA.db.y or 0)
+    f:SetMovable(true)
+    f:EnableMouse(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", f.StartMoving)
+    f:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local point, _, _, x, y = self:GetPoint()
+        FGA.db.point = point
+        FGA.db.x = x
+        FGA.db.y = y
+    end)
+    f:SetClampedToScreen(true)
+    f:Hide()
+    table.insert(UISpecialFrames, "ForeverGoldAssistantFrame")
+
+    f.TitleText:SetText("Forever Gold Assistant (TSM Live)")
+
+    local tsmStatus = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    tsmStatus:SetPoint("TOPRIGHT", f, "TOPRIGHT", -32, -6)
+    FGA.tsmStatus = tsmStatus
+
+    -- Tabs
+    local function MakeTab(label, key, xOff)
+        local btn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+        btn:SetSize(110, 22)
+        btn:SetPoint("TOPLEFT", f, "TOPLEFT", xOff, -30)
+        btn:SetText(label)
+        btn:SetScript("OnClick", function()
+            FGA.activeTab = key
+            FGA.Refresh()
+        end)
+        return btn
+    end
+    MakeTab("Craft Profit", "craft", 14)
+    MakeTab("Top Farms", "farms", 128)
+    MakeTab("Market Deals", "deals", 242)
+
+    -- Price Source Cycle Button
+    local sourceBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    sourceBtn:SetSize(130, 22)
+    sourceBtn:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14, -30)
+    sourceBtn:SetText("Src: " .. (FGA.db.priceSource or "DBMinBuyout"))
+    sourceBtn:SetScript("OnClick", function(self)
+        local cur = FGA.db.priceSource or "DBMinBuyout"
+        local nextIdx = 1
+        for i, s in ipairs(FGA.PRICE_SOURCES) do
+            if s == cur then
+                nextIdx = (i % #FGA.PRICE_SOURCES) + 1
+                break
+            end
+        end
+        FGA.db.priceSource = FGA.PRICE_SOURCES[nextIdx]
+        FGA.db.matSource = FGA.db.priceSource
+        self:SetText("Src: " .. FGA.db.priceSource)
+        FGA.Refresh()
+    end)
+
+    -- Controls row: Search + Checkboxes + Scan
+    local searchBox = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
+    searchBox:SetSize(180, 20)
+    searchBox:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -60)
+    searchBox:SetAutoFocus(false)
+    searchBox:SetScript("OnTextChanged", function()
+        FilterRows()
+        RenderRows()
+    end)
+    searchBox:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    FGA.searchBox = searchBox
+
+    local profitCB = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")
+    profitCB:SetSize(24, 24)
+    profitCB:SetPoint("LEFT", searchBox, "RIGHT", 14, 0)
+    profitCB:SetChecked(FGA.db.onlyProfitable)
+    profitCB.text:SetText("Profitable Only")
+    profitCB:SetScript("OnClick", function(self)
+        FGA.db.onlyProfitable = self:GetChecked()
+        FilterRows()
+        RenderRows()
+    end)
+
+    local ahCB = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")
+    ahCB:SetSize(24, 24)
+    ahCB:SetPoint("LEFT", profitCB.text, "RIGHT", 14, 0)
+    ahCB:SetChecked(FGA.db.ahCut)
+    ahCB.text:SetText("5% AH Cut")
+    ahCB:SetScript("OnClick", function(self)
+        FGA.db.ahCut = self:GetChecked()
+        FGA.Refresh()
+    end)
+
+    local scanBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    scanBtn:SetSize(80, 22)
+    scanBtn:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14, -59)
+    scanBtn:SetText("Scan")
+    scanBtn:SetScript("OnClick", function() FGA.Refresh() end)
+
+    -- Column Headers
+    local headerY = -90
+    local function MakeHeader(text, xOff, width, justify)
+        local fs = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        fs:SetPoint("TOPLEFT", f, "TOPLEFT", xOff, headerY)
+        fs:SetWidth(width)
+        fs:SetJustifyH(justify or "LEFT")
+        fs:SetText(text)
+        return fs
+    end
+    MakeHeader("Item", 18, 230, "LEFT")
+    FGA.col2Header = MakeHeader("Mat Cost", 252, 95, "RIGHT")
+    FGA.col3Header = MakeHeader("Net Sell", 352, 95, "RIGHT")
+    FGA.col4Header = MakeHeader("Profit", 452, 160, "RIGHT")
+    FGA.col5Header = MakeHeader("ROI", 616, 64, "RIGHT")
+
+    -- List Container with MouseWheel
+    local listFrame = CreateFrame("Frame", nil, f)
+    listFrame:SetPoint("TOPLEFT", f, "TOPLEFT", 14, -108)
+    listFrame:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -14, 28)
+    listFrame:EnableMouseWheel(true)
+    listFrame:SetScript("OnMouseWheel", function(_, delta)
+        scrollOffset = scrollOffset - (delta * 3)
+        RenderRows()
+    end)
+
+    FGA.rows = {}
+    for i = 1, VISIBLE_ROWS do
+        local row = CreateFrame("Button", nil, listFrame)
+        row:SetSize(668, ROW_HEIGHT)
+        row:SetPoint("TOPLEFT", listFrame, "TOPLEFT", 0, -((i - 1) * ROW_HEIGHT))
+        row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+
+        local function MakeCell(xOff, width, justify)
+            local fs = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            fs:SetPoint("LEFT", row, "LEFT", xOff, 0)
+            fs:SetWidth(width)
+            fs:SetJustifyH(justify or "LEFT")
+            fs:SetWordWrap(false)
+            return fs
+        end
+
+        row.nameText = MakeCell(4, 230, "LEFT")
+        row.costText = MakeCell(238, 95, "RIGHT")
+        row.sellText = MakeCell(338, 95, "RIGHT")
+        row.profitText = MakeCell(438, 160, "RIGHT")
+        row.marginText = MakeCell(602, 64, "RIGHT")
+
+        row:SetScript("OnEnter", function(self)
+            if self.data then
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                if self.data.link then
+                    GameTooltip:SetHyperlink(self.data.link)
+                elseif self.data.id then
+                    GameTooltip:SetItemByID(self.data.id)
+                end
+                GameTooltip:Show()
+            end
+        end)
+        row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        row:SetScript("OnClick", function(self)
+            if IsShiftKeyDown() and self.data and self.data.link then
+                ChatEdit_InsertLink(self.data.link)
+            end
+        end)
+        row:Hide()
+        FGA.rows[i] = row
+    end
+
+    local emptyText = listFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    emptyText:SetPoint("CENTER", listFrame, "CENTER", 0, 0)
+    emptyText:Hide()
+    FGA.emptyText = emptyText
+
+    local countText = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    countText:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18, 10)
+    FGA.countText = countText
+
+    local hintText = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    hintText:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -18, 10)
+    hintText:SetText("Scroll to browse | Shift-click to link | /fga")
+
+    FGA.frame = f
+end
+
+function FGA.ToggleUI()
+    if not FGA.frame then
+        CreateUI()
+    end
+    if FGA.frame:IsShown() then
+        FGA.frame:Hide()
+    else
+        FGA.frame:Show()
+        FGA.Refresh()
+    end
+end

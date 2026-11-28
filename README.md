@@ -66,8 +66,19 @@ Because this is a standalone plugin (`## Dependencies: RXPGuides`), updating `RX
 
 ## Validation
 
-Validates all 40 `.txt` guide files (headers, `#next` chaining, zones/coordinates, autocompleting objectives, IDs, skills, color codes), checks `RXPGuides_ForeverProfessions.toc`, and verifies the generated `.lua` files match `guides/`:
+Validates all 40 `.txt` guide files (headers, `#next` chaining, zones/coordinates, autocompleting objectives, IDs, skills, color codes), checks `RXPGuides_ForeverProfessions.toc` and `ForeverGoldAssistant.toc` (including `luac -p` syntax checks when `luac` is installed), and verifies the generated `.lua` files match `guides/`:
 
 ```bash
 python3 scripts/validate_guides.py
 ```
+
+## Forever Gold Assistant (`ForeverGoldAssistant/`)
+
+A standalone companion addon in `ForeverGoldAssistant/` that queries **TradeSkillMaster (`TSM_API`)** live in-game to rank opportunities on your realm without relying on static gold guides:
+
+1. Make sure `TradeSkillMaster` and `TradeSkillMaster_AppHelper` (synced via the TSM Desktop App) are installed and enabled.
+2. Copy `ForeverGoldAssistant/` into `Interface/AddOns/ForeverGoldAssistant/`.
+3. Restart WoW and type `/fga` (or `/goldassistant`) in-game:
+   - **Craft Profit:** Open any profession window (Alchemy, Cooking, Enchanting, Blacksmithing, etc.) and click **Scan** to rank your known recipes by net profit (after optional 5% AH cut) and ROI using `DBMinBuyout`, `DBMarket`, or `DBHistorical`.
+   - **Top Farms:** Ranks curated Classic/Forever herbs, ores, fish, leathers, elementals, and enchanting mats by current realm value.
+   - **Market Deals:** Flags underpriced AH listings (`DBMinBuyout` vs. `DBMarket`) and items listed below vendor sell value.
