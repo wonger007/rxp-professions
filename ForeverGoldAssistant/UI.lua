@@ -86,6 +86,10 @@ function FGA.Refresh()
         FGA.tsmStatus:SetText("|cffff5555TSM_API Not Loaded|r")
     end
 
+    if FGA.strategyBtn then
+        FGA.strategyBtn:SetText("Strategy: " .. FGA.GetStrategy().name)
+    end
+
     local rows, err
     if FGA.activeTab == "craft" then
         rows, err = FGA.ScanOpenProfessions()
@@ -166,25 +170,27 @@ local function CreateUI()
     MakeTab("Top Farms", "farms", 128)
     MakeTab("Market Deals", "deals", 242)
 
-    -- Price Source Cycle Button
-    local sourceBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-    sourceBtn:SetSize(130, 22)
-    sourceBtn:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14, -30)
-    sourceBtn:SetText("Src: " .. (FGA.db.priceSource or "DBMinBuyout"))
-    sourceBtn:SetScript("OnClick", function(self)
-        local cur = FGA.db.priceSource or "DBMinBuyout"
-        local nextIdx = 1
-        for i, s in ipairs(FGA.PRICE_SOURCES) do
-            if s == cur then
-                nextIdx = (i % #FGA.PRICE_SOURCES) + 1
-                break
-            end
-        end
-        FGA.db.priceSource = FGA.PRICE_SOURCES[nextIdx]
-        FGA.db.matSource = FGA.db.priceSource
-        self:SetText("Src: " .. FGA.db.priceSource)
+    -- Strategy button: one click switches how prices are read and what counts as worth doing.
+    local strategyBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    strategyBtn:SetSize(170, 22)
+    strategyBtn:SetPoint("TOPRIGHT", f, "TOPRIGHT", -14, -30)
+    local function ShowStrategyTooltip(self)
+        local strategy = FGA.GetStrategy()
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
+        GameTooltip:SetText("Strategy: " .. strategy.name)
+        GameTooltip:AddLine(strategy.desc, 1, 1, 1, true)
+        GameTooltip:AddLine("Click to switch strategy.", 0.5, 0.5, 0.5)
+        GameTooltip:Show()
+    end
+    strategyBtn:SetText("Strategy: " .. FGA.GetStrategy().name)
+    strategyBtn:SetScript("OnEnter", ShowStrategyTooltip)
+    strategyBtn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    strategyBtn:SetScript("OnClick", function(self)
+        FGA.CycleStrategy()
         FGA.Refresh()
+        ShowStrategyTooltip(self)
     end)
+    FGA.strategyBtn = strategyBtn
 
     -- Controls row: Search + Checkboxes + Scan
     local searchBox = CreateFrame("EditBox", nil, f, "InputBoxTemplate")

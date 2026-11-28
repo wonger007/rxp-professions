@@ -1,13 +1,43 @@
 local ADDON_NAME, FGA = ...
 
-FGA.PRICE_SOURCES = { "DBMinBuyout", "DBMarket", "DBHistorical" }
+-- Strategies decide how items are valued and which opportunities are worth showing.
+-- sellSource values what you make or resell, matSource what you buy; minMarginPct
+-- is the least profit (as % of cost) a craft needs, minDiscountPct how far under
+-- market a listing must be to count as a deal.
+FGA.STRATEGIES = {
+    {
+        key = "steady",
+        name = "Steady profit",
+        desc = "Values what you sell at its recent average price (DBMarket) and what you buy at the cheapest listing now (DBMinBuyout). Suggests crafts with at least 10% profit and listings at least 25% under market. A safe default.",
+        sellSource = "DBMarket",
+        matSource = "DBMinBuyout",
+        minMarginPct = 10,
+        minDiscountPct = 25,
+    },
+    {
+        key = "flips",
+        name = "Quick flips",
+        desc = "Uses the cheapest listings right now (DBMinBuyout) for buying and selling. Suggests any profitable craft and listings at least 15% under market: more chances, thinner margins, best when you can check the AH often.",
+        sellSource = "DBMinBuyout",
+        matSource = "DBMinBuyout",
+        minMarginPct = 0,
+        minDiscountPct = 15,
+    },
+    {
+        key = "longterm",
+        name = "Long-term value",
+        desc = "Values what you sell at its long-term average (DBHistorical), so a short price spike doesn't fool you, and buys at the recent average (DBMarket). Suggests crafts with at least 15% profit and listings at least 30% under market. Good for farming and stockpiling.",
+        sellSource = "DBHistorical",
+        matSource = "DBMarket",
+        minMarginPct = 15,
+        minDiscountPct = 30,
+    },
+}
 
 local DEFAULTS = {
-    priceSource = "DBMinBuyout",
-    matSource = "DBMinBuyout",
+    strategy = "steady",
     ahCut = true,
     onlyProfitable = false,
-    minDiscountPct = 20,
     point = "CENTER",
     x = 0,
     y = 0,
@@ -22,7 +52,35 @@ local function InitDB()
             ForeverGoldAssistantDB[k] = v
         end
     end
+    -- Settings from 1.0.0, replaced by strategies.
+    ForeverGoldAssistantDB.priceSource = nil
+    ForeverGoldAssistantDB.matSource = nil
+    ForeverGoldAssistantDB.minDiscountPct = nil
     FGA.db = ForeverGoldAssistantDB
+end
+
+function FGA.GetStrategy()
+    local key = FGA.db and FGA.db.strategy
+    for _, strategy in ipairs(FGA.STRATEGIES) do
+        if strategy.key == key then
+            return strategy
+        end
+    end
+    return FGA.STRATEGIES[1]
+end
+
+function FGA.CycleStrategy()
+    local current = FGA.GetStrategy()
+    for i, strategy in ipairs(FGA.STRATEGIES) do
+        if strategy == current then
+            local nextStrategy = FGA.STRATEGIES[(i % #FGA.STRATEGIES) + 1]
+            if FGA.db then
+                FGA.db.strategy = nextStrategy.key
+            end
+            return nextStrategy
+        end
+    end
+    return current
 end
 
 function FGA.IsTSMReady()
@@ -58,7 +116,7 @@ function FGA.GetPrice(inputItem, priceSource)
     if not itemString then
         return nil, "Invalid item"
     end
-    local source = priceSource or (FGA.db and FGA.db.priceSource) or "DBMinBuyout"
+    local source = priceSource or FGA.GetStrategy().sellSource
     local ok, price, err = pcall(TSM_API.GetCustomPriceValue, source, itemString)
     if not ok then
         return nil, tostring(price)
@@ -244,9 +302,9 @@ function FGA.ScanOpenProfessions()
         return {}, "TradeSkillMaster (TSM_API) is not loaded."
     end
 
-    local db = FGA.db or {}
-    local sellSource = db.priceSource or "DBMinBuyout"
-    local matSource = db.matSource or sellSource
+    local strategy = FGA.GetStrategy()
+    local sellSource = strategy.sellSource
+    local matSource = strategy.matSource
 
     local scans = { ScanTradeSkillWindow, ScanCraftWindow }
     if FGA.openWindow == "craft" then
@@ -268,7 +326,7 @@ function FGA.ScanFarms()
     if not FGA.IsTSMReady() then
         return results, "TradeSkillMaster (TSM_API) is not loaded."
     end
-    local source = (FGA.db and FGA.db.priceSource) or "DBMinBuyout"
+    local source = FGA.GetStrategy().sellSource
     for _, item in ipairs(FGA.FARM_ITEMS) do
         local price = FGA.GetPrice(item.id, source)
         local market = FGA.GetPrice(item.id, "DBMarket")
@@ -302,7 +360,7 @@ function FGA.ScanMarketDeals()
     end
 
     local seen = {}
-    local minDiscount = (FGA.db and FGA.db.minDiscountPct) or 20
+    local minDiscount = FGA.GetStrategy().minDiscountPct
 
     local function checkList(list)
         for _, item in ipairs(list) do
