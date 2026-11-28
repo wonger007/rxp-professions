@@ -113,15 +113,17 @@ end
 local function CreateUI()
     local f = CreateFrame("Frame", "ForeverGoldAssistantFrame", UIParent, "BasicFrameTemplateWithInset")
     f:SetSize(700, 440)
-    f:SetPoint(FGA.db.point or "CENTER", UIParent, FGA.db.point or "CENTER", FGA.db.x or 0, FGA.db.y or 0)
+    local point = FGA.db.point or "CENTER"
+    f:SetPoint(point, UIParent, FGA.db.relPoint or point, FGA.db.x or 0, FGA.db.y or 0)
     f:SetMovable(true)
     f:EnableMouse(true)
     f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", f.StartMoving)
     f:SetScript("OnDragStop", function(self)
         self:StopMovingOrSizing()
-        local point, _, _, x, y = self:GetPoint()
+        local point, _, relPoint, x, y = self:GetPoint()
         FGA.db.point = point
+        FGA.db.relPoint = relPoint
         FGA.db.x = x
         FGA.db.y = y
     end)
