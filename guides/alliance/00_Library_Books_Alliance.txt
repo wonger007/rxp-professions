@@ -1,6 +1,6 @@
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Library Books
 #guideKind profession
 << Alliance

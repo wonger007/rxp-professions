@@ -12,7 +12,7 @@ Standalone `RXPGuides` plugin addon (`RXPGuides_ForeverProfessions`) and plain-t
      Guides_Horde.lua
      Guides_Alliance.lua
    ```
-3. Restart WoW (or run `/reload` if the folder already existed), ensure **RestedXP Guides - Forever Professions** is enabled in AddOns, and open **+Profession Leveling** in the RestedXP guide menu.
+3. Restart WoW (or run `/reload` if the folder already existed), ensure **RestedXP Guides - Forever Professions** is enabled in AddOns, and open **Forever Professions** in the RestedXP guide menu (under **Available Guides**).
 
 ## Included Guides (40 total: 20 Horde, 20 Alliance)
 

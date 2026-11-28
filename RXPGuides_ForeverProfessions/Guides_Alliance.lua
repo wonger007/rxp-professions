@@ -8,7 +8,7 @@ if not RXPGuides or not RXPGuides.RegisterGuide then return end
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Camping
 #guideKind profession
 << Alliance
@@ -59,7 +59,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Library Books
 #guideKind profession
 << Alliance
@@ -261,7 +261,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Alchemy
 #guideKind profession
 << Alliance
@@ -377,7 +377,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Blacksmithing
 #guideKind profession
 << Alliance
@@ -479,7 +479,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Cooking
 #guideKind profession
 << Alliance
@@ -574,7 +574,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Enchanting
 #guideKind profession
 << Alliance
@@ -699,7 +699,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Engineering
 #guideKind profession
 << Alliance
@@ -803,7 +803,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup First Aid
 #guideKind profession
 << Alliance
@@ -893,7 +893,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Fishing
 #guideKind profession
 << Alliance
@@ -991,7 +991,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Herbalism
 #guideKind profession
 << Alliance
@@ -1085,7 +1085,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Leatherworking
 #guideKind profession
 << Alliance
@@ -1192,7 +1192,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Lockpicking
 #guideKind profession
 << Alliance Rogue
@@ -1223,7 +1223,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Mining
 #guideKind profession
 << Alliance
@@ -1317,7 +1317,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Skinning
 #guideKind profession
 << Alliance
@@ -1411,7 +1411,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Tailoring
 #guideKind profession
 << Alliance
@@ -1519,7 +1519,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
 << Alliance
@@ -1563,7 +1563,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
 << Alliance
@@ -1609,7 +1609,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
 << Alliance
@@ -1660,7 +1660,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
 << Alliance
@@ -1710,7 +1710,7 @@ step
 RXPGuides.RegisterGuide([[
 #forever
 #version 1
-#group +Profession Leveling
+#group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
 << Alliance
