@@ -320,6 +320,138 @@ function FGA.ScanOpenProfessions()
     return {}, "Open any Profession window (Alchemy, Cooking, Enchanting, etc.) and click Scan."
 end
 
+-- Expected skill points per craft by recipe colour. Orange always gives a point;
+-- yellow and green only sometimes, so those are estimates.
+FGA.SKILL_UP_POINTS = { optimal = 1, medium = 0.5, easy = 0.25 }
+FGA.SKILL_UP_COLORS = {
+    optimal = "|cffff8040Orange|r",
+    medium = "|cffffff00Yellow|r",
+    easy = "|cff40c040Green|r",
+}
+
+-- Total live cost of one craft's reagents, or nil if any reagent has no price.
+local function PriceReagents(index, numReagents, reagentInfo, reagentLink, matSource)
+    local total = 0
+    for r = 1, numReagents do
+        local _, _, reqCount = reagentInfo(index, r)
+        local rLink = reagentLink and reagentLink(index, r)
+        if not (rLink and reqCount and reqCount > 0) then
+            return nil
+        end
+        local rPrice = GetReagentPrice(rLink, matSource)
+        if not rPrice then
+            return nil
+        end
+        total = total + rPrice * reqCount
+    end
+    return total
+end
+
+local function OpenWindowApi()
+    local numTrade = GetNumTradeSkills and GetNumTradeSkills() or 0
+    local numCraft = GetNumCrafts and GetNumCrafts() or 0
+    local trade = numTrade > 0 and {
+        count = numTrade,
+        info = function(i) local name, kind, available = GetTradeSkillInfo(i); return name, kind, available end,
+        itemLink = GetTradeSkillItemLink,
+        numMade = GetTradeSkillNumMade,
+        numReagents = GetTradeSkillNumReagents,
+        reagentInfo = GetTradeSkillReagentInfo,
+        reagentLink = GetTradeSkillReagentItemLink,
+        skillLine = GetTradeSkillLine,
+    } or nil
+    local craft = numCraft > 0 and {
+        count = numCraft,
+        info = function(i) local name, _, kind, available = GetCraftInfo(i); return name, kind, available end,
+        itemLink = GetCraftItemLink,
+        numReagents = GetCraftNumReagents,
+        reagentInfo = GetCraftReagentInfo,
+        reagentLink = GetCraftReagentItemLink,
+        skillLine = GetCraftDisplaySkillLine,
+    } or nil
+    if FGA.openWindow == "craft" then
+        return craft or trade
+    end
+    return trade or craft
+end
+
+-- Rank the open profession's recipes by live cost per expected skill point, after
+-- subtracting what the crafted item sells back for. Returns rows, message, skill info.
+function FGA.ScanLevelUp()
+    if not FGA.IsTSMReady() then
+        return {}, "TradeSkillMaster (TSM_API) is not loaded."
+    end
+    local api = OpenWindowApi()
+    if not api then
+        return {}, "Open the profession you are levelling, then click Scan."
+    end
+
+    local skill = {}
+    if api.skillLine then
+        skill.name, skill.rank, skill.maxRank = api.skillLine()
+    end
+    if skill.rank and skill.maxRank and skill.maxRank > 0 and skill.rank >= skill.maxRank then
+        if skill.maxRank >= 300 then
+            return {}, string.format("%s is fully levelled (%d/%d).", skill.name or "This profession", skill.rank, skill.maxRank), skill
+        end
+        return {}, string.format("%s is at its cap (%d/%d): learn the next rank from your trainer (your guide's next trainer step), then Scan again.", skill.name or "This profession", skill.rank, skill.maxRank), skill
+    end
+
+    local strategy = FGA.GetStrategy()
+    local results = {}
+    local skillUps, unpriced = 0, 0
+    for i = 1, api.count do
+        local name, kind, available = api.info(i)
+        local points = FGA.SKILL_UP_POINTS[kind]
+        if name and points then
+            skillUps = skillUps + 1
+            local numReagents = api.numReagents and api.numReagents(i) or 0
+            local matCost = PriceReagents(i, numReagents, api.reagentInfo, api.reagentLink, strategy.matSource)
+            if matCost then
+                local link = api.itemLink and api.itemLink(i)
+                if link and not link:find("item:", 1, true) then
+                    link = nil -- an enchant on gear: nothing to sell back
+                end
+                local sellBack = 0
+                if link then
+                    local made = 1
+                    if api.numMade then
+                        local minMade, maxMade = api.numMade(i)
+                        minMade = (minMade and minMade >= 1) and minMade or 1
+                        maxMade = (maxMade and maxMade >= minMade) and maxMade or minMade
+                        made = (minMade + maxMade) / 2
+                    end
+                    local each = FGA.GetPrice(link, strategy.sellSource)
+                    sellBack = each and ApplyAHCut(math.floor(each * made + 0.5)) or 0
+                end
+                local perPoint = (matCost - sellBack) / points
+                table.insert(results, {
+                    name = name,
+                    link = link,
+                    cost = matCost,
+                    sell = sellBack,
+                    perPoint = perPoint,
+                    profit = -perPoint,
+                    margin = 0,
+                    kind = kind,
+                    available = available or 0,
+                    extra = FGA.SKILL_UP_COLORS[kind],
+                })
+            else
+                unpriced = unpriced + 1
+            end
+        end
+    end
+
+    table.sort(results, function(a, b) return a.perPoint < b.perPoint end)
+    if skillUps == 0 then
+        return results, "No recipe here gives skill-ups any more: learn new recipes from your trainer (your guide says which), then Scan again.", skill
+    elseif #results == 0 then
+        return results, "TSM has no prices yet for these recipes' materials. Visit the Auction House or sync the TSM Desktop App, then Scan again.", skill
+    end
+    return results, nil, skill
+end
+
 -- Scan curated farmable items against live TSM realm prices.
 function FGA.ScanFarms()
     local results = {}
@@ -427,6 +559,8 @@ eventFrame:RegisterEvent("TRADE_SKILL_SHOW")
 eventFrame:RegisterEvent("CRAFT_SHOW")
 eventFrame:RegisterEvent("TRADE_SKILL_CLOSE")
 eventFrame:RegisterEvent("CRAFT_CLOSE")
+eventFrame:RegisterEvent("TRADE_SKILL_UPDATE")
+eventFrame:RegisterEvent("CRAFT_UPDATE")
 eventFrame:SetScript("OnEvent", function(_, event, arg1)
     if event == "TRADE_SKILL_SHOW" then
         FGA.openWindow = "trade"
@@ -440,9 +574,16 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
         InitDB()
         RequestItemData()
-    elseif (event == "TRADE_SKILL_SHOW" or event == "CRAFT_SHOW") and FGA.frame and FGA.frame:IsShown() then
-        if FGA.activeTab == "craft" and FGA.Refresh then
+    elseif FGA.frame and FGA.frame:IsShown() and FGA.Refresh and FGA.TabUsesProfession and FGA.TabUsesProfession() then
+        if event == "TRADE_SKILL_SHOW" or event == "CRAFT_SHOW" or event == "TRADE_SKILL_CLOSE" or event == "CRAFT_CLOSE" then
             FGA.Refresh()
+        elseif (event == "TRADE_SKILL_UPDATE" or event == "CRAFT_UPDATE") and C_Timer and C_Timer.After and not FGA.refreshPending then
+            -- These fire repeatedly while crafting (skill-ups, new counts); refresh once they settle.
+            FGA.refreshPending = true
+            C_Timer.After(1, function()
+                FGA.refreshPending = false
+                if FGA.frame:IsShown() then FGA.Refresh() end
+            end)
         end
     end
 end)

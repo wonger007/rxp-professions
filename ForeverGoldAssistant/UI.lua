@@ -3,11 +3,23 @@ local _, FGA = ...
 local VISIBLE_ROWS = 14
 local ROW_HEIGHT = 22
 
-FGA.activeTab = "craft"
+FGA.TABS = {
+    { key = "level", label = "Level up" },
+    { key = "craft", label = "Craft Profit" },
+    { key = "farms", label = "Top Farms" },
+    { key = "deals", label = "Market Deals" },
+}
+FGA.activeTab = "level"
 local currentRows = {}
 local filteredRows = {}
 local scrollOffset = 0
 local lastError = nil
+local lastSkill = nil
+
+-- Tabs whose results depend on the open profession window.
+function FGA.TabUsesProfession()
+    return FGA.activeTab == "level" or FGA.activeTab == "craft"
+end
 
 local function FilterRows()
     filteredRows = {}
@@ -15,7 +27,7 @@ local function FilterRows()
     local onlyProf = FGA.db and FGA.db.onlyProfitable
     for _, row in ipairs(currentRows) do
         local nameMatch = (query == "") or (row.name and row.name:lower():find(query, 1, true)) or (row.extra and row.extra:lower():find(query, 1, true))
-        local profitMatch = (not onlyProf) or (FGA.activeTab == "farms") or (row.profit and row.profit > 0)
+        local profitMatch = (not onlyProf) or (FGA.activeTab ~= "craft" and FGA.activeTab ~= "deals") or (row.profit and row.profit > 0)
         if nameMatch and profitMatch then
             table.insert(filteredRows, row)
         end
@@ -37,11 +49,20 @@ local function RenderRows()
             local nameText = data.link or data.name or "Unknown"
             if FGA.activeTab == "craft" and data.extra and data.extra ~= "" then
                 nameText = nameText .. " |cff888888" .. data.extra .. "|r"
+            elseif FGA.activeTab == "level" and data.available and data.available > 0 then
+                nameText = nameText .. " |cff888888can make " .. data.available .. "|r"
             end
             rowFrame.nameText:SetText(nameText)
             rowFrame.costText:SetText(FGA.FormatMoney(data.cost))
             rowFrame.sellText:SetText(FGA.FormatMoney(data.sell))
-            if FGA.activeTab == "farms" then
+            if FGA.activeTab == "level" then
+                if data.perPoint <= 0 then
+                    rowFrame.profitText:SetText("|cff44ff44gain|r " .. FGA.FormatMoney(-data.perPoint))
+                else
+                    rowFrame.profitText:SetText(FGA.FormatMoney(data.perPoint))
+                end
+                rowFrame.marginText:SetText(data.extra or "")
+            elseif FGA.activeTab == "farms" then
                 rowFrame.profitText:SetText(data.extra or "")
                 rowFrame.marginText:SetText(string.format("%+.0f%%", data.margin or 0))
             elseif FGA.activeTab == "deals" then
@@ -62,7 +83,11 @@ local function RenderRows()
         local total = #filteredRows
         local first = total > 0 and (scrollOffset + 1) or 0
         local last = math.min(scrollOffset + VISIBLE_ROWS, total)
-        FGA.countText:SetText(string.format("Showing %d-%d of %d", first, last, total))
+        local prefix = ""
+        if FGA.activeTab == "level" and lastSkill and lastSkill.name and lastSkill.rank then
+            prefix = string.format("%s %d/%d   ", lastSkill.name, lastSkill.rank, lastSkill.maxRank or 0)
+        end
+        FGA.countText:SetText(prefix .. string.format("Showing %d-%d of %d", first, last, total))
     end
 
     if FGA.emptyText then
@@ -90,8 +115,21 @@ function FGA.Refresh()
         FGA.strategyBtn:SetText("Strategy: " .. FGA.GetStrategy().name)
     end
 
+    if FGA.tabButtons then
+        for key, btn in pairs(FGA.tabButtons) do
+            if key == FGA.activeTab then btn:LockHighlight() else btn:UnlockHighlight() end
+        end
+    end
+
     local rows, err
-    if FGA.activeTab == "craft" then
+    lastSkill = nil
+    if FGA.activeTab == "level" then
+        rows, err, lastSkill = FGA.ScanLevelUp()
+        FGA.col2Header:SetText("Mat Cost")
+        FGA.col3Header:SetText("Sells Back")
+        FGA.col4Header:SetText("Cost / Skill-up")
+        FGA.col5Header:SetText("Color")
+    elseif FGA.activeTab == "craft" then
         rows, err = FGA.ScanOpenProfessions()
         FGA.col2Header:SetText("Mat Cost")
         FGA.col3Header:SetText("Net Sell")
@@ -155,20 +193,18 @@ local function CreateUI()
     FGA.tsmStatus = tsmStatus
 
     -- Tabs
-    local function MakeTab(label, key, xOff)
+    FGA.tabButtons = {}
+    for i, tab in ipairs(FGA.TABS) do
         local btn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-        btn:SetSize(110, 22)
-        btn:SetPoint("TOPLEFT", f, "TOPLEFT", xOff, -30)
-        btn:SetText(label)
+        btn:SetSize(96, 22)
+        btn:SetPoint("TOPLEFT", f, "TOPLEFT", 14 + (i - 1) * 99, -30)
+        btn:SetText(tab.label)
         btn:SetScript("OnClick", function()
-            FGA.activeTab = key
+            FGA.activeTab = tab.key
             FGA.Refresh()
         end)
-        return btn
+        FGA.tabButtons[tab.key] = btn
     end
-    MakeTab("Craft Profit", "craft", 14)
-    MakeTab("Top Farms", "farms", 128)
-    MakeTab("Market Deals", "deals", 242)
 
     -- Strategy button: one click switches how prices are read and what counts as worth doing.
     local strategyBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
@@ -287,6 +323,13 @@ local function CreateUI()
                     GameTooltip:SetHyperlink(self.data.link)
                 elseif self.data.id then
                     GameTooltip:SetItemByID(self.data.id)
+                else
+                    GameTooltip:SetText(self.data.name or "")
+                end
+                if self.data.hint then
+                    GameTooltip:AddLine(self.data.hint, 1, 0.82, 0, true)
+                elseif FGA.activeTab == "level" then
+                    GameTooltip:AddLine("Cost per skill-up = material cost minus what the result sells back for, divided by the expected points (Orange 1, Yellow about 0.5, Green about 0.25).", 1, 0.82, 0, true)
                 end
                 GameTooltip:Show()
             end
