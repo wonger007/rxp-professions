@@ -33,12 +33,19 @@ local function RenderRows()
         local data = filteredRows[i + scrollOffset]
         if data then
             rowFrame.data = data
-            rowFrame.nameText:SetText(data.link or data.name or "Unknown")
+            local nameText = data.link or data.name or "Unknown"
+            if FGA.activeTab == "craft" and data.extra and data.extra ~= "" then
+                nameText = nameText .. " |cff888888" .. data.extra .. "|r"
+            end
+            rowFrame.nameText:SetText(nameText)
             rowFrame.costText:SetText(FGA.FormatMoney(data.cost))
             rowFrame.sellText:SetText(FGA.FormatMoney(data.sell))
             if FGA.activeTab == "farms" then
                 rowFrame.profitText:SetText(data.extra or "")
                 rowFrame.marginText:SetText(string.format("%+.0f%%", data.margin or 0))
+            elseif FGA.activeTab == "deals" then
+                rowFrame.profitText:SetText(FGA.FormatMoney(data.profit))
+                rowFrame.marginText:SetText(data.extra or string.format("%.0f%%", data.margin or 0))
             else
                 rowFrame.profitText:SetText(FGA.FormatMoney(data.profit))
                 rowFrame.marginText:SetText(string.format("%.0f%%", data.margin or 0))
@@ -81,7 +88,7 @@ function FGA.Refresh()
         FGA.col2Header:SetText("Min Buyout")
         FGA.col3Header:SetText("Net Resale")
         FGA.col4Header:SetText("Est. Profit")
-        FGA.col5Header:SetText("Disc")
+        FGA.col5Header:SetText("Deal")
     end
 
     currentRows = rows or {}
