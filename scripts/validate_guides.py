@@ -264,6 +264,10 @@ def parse_guide(path: pathlib.Path) -> tuple[dict[str, str], list[str]]:
     for req in ("forever", "version", "group", "name", "faction"):
         if req not in meta:
             errors.append(f"{path}: missing required header '{req}'")
+    if meta.get("group", "").startswith("+"):
+        errors.append(
+            f"{path}: #group '{meta['group']}' starts with '+', which RXPGuides hides from Available Guides"
+        )
     if "version" in meta and not meta["version"].isdigit():
         errors.append(f"{path}: #version must be an integer, got '{meta['version']}'")
 
