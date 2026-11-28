@@ -298,7 +298,7 @@ local function CreateUI()
 
     local hintText = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     hintText:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -18, 10)
-    hintText:SetText("Scroll to browse | Shift-click to link | /fga")
+    hintText:SetText("Scroll to browse || Shift-click to link || /fga")
 
     FGA.frame = f
 end
