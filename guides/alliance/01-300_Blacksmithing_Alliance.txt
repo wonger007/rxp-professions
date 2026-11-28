@@ -12,7 +12,7 @@ step
     .goto Stormwind City,63.5,37.2,-1
     >>Talk to |cRXP_FRIENDLY_Groum Stonebeard|r (Ironforge) or |cRXP_FRIENDLY_Dane Lindgren|r (Stormwind City)
     *Buy a Blacksmith Hammer (5956) from the nearby Blacksmithing Supply vendor (Thurgrum Deepforge / Kaita Deepforge)
-    *Shopping list (1-150): 198 Rough Stone, 14 Silver Bar, 120 Coarse Stone, 258 Bronze Bar, 90 Heavy Stone, 60 Iron Bar, 10 Green Dye
+    *Shopping list (1-140): 198 Rough Stone, 14 Silver Bar, 120 Coarse Stone, 258 Bronze Bar, 90 Heavy Stone
     .buy 5956,1 >>Buy a Blacksmith Hammer
     .collect 5956,1 >>Have a Blacksmith Hammer
     .maxskill blacksmithing,75 >>Learn Apprentice Blacksmithing
@@ -49,7 +49,7 @@ step
     .goto Ironforge,52.6,40.8
     >>Talk to |cRXP_FRIENDLY_Bengus Deepforge|r in Ironforge (requires level 20, 50s)
     *Buy 40 Green Dye (2605) from Bombus Finespindle in Ironforge
-    *Shopping list (150-210): 180 Iron Bar, 30 Green Dye, 60 Solid Stone, 75 Steel Bar, 204 Mithril Bar
+    *Shopping list (140-210): 240 Iron Bar, 40 Green Dye, 60 Solid Stone, 75 Steel Bar, 204 Mithril Bar
     .maxskill blacksmithing,225 >>Learn Expert Blacksmithing
     .target Bengus Deepforge
     .skill blacksmithing,210,1
@@ -79,6 +79,9 @@ step
     >>Talk to |cRXP_FRIENDLY_Derotain Mudsipper::14567|r in Gadgetzan, Tanaris (level 50+)
     *Complete A Blue Light Bargain (7652) then Imperial Plate Bracer (7655, 20 Thorium Bar) — bring 40+ Thorium Bar if also getting Belt/Boots/Leggings
     .accept 7652 >>Accept A Blue Light Bargain
+    .turnin 7652 >>Turn in A Blue Light Bargain
+    .accept 7655 >>Accept Imperial Plate Bracer
+    .turnin 7655 >>Turn in Imperial Plate Bracer
     .target Derotain Mudsipper::14567
     .skill blacksmithing,270,1
 step
