@@ -1,5 +1,5 @@
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Tailoring
 #guideKind profession
@@ -12,6 +12,7 @@ step
     .goto Undercity,70.2,29.8,-1
     .goto Thunder Bluff,44.6,45.2,-1
     >>Talk to |cRXP_FRIENDLY_Snang|r (Orgrimmar), |cRXP_FRIENDLY_Victor Ward|r (Undercity), or |cRXP_FRIENDLY_Vhan|r (Thunder Bluff)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-150): 60 Linen Cloth, 111 Wool Cloth, 220 Silk Cloth, 30 Heavy Leather, 115 Mageweave Cloth, 28 Coarse Thread, 82 Fine Thread, 10 Blue Dye
     .maxskill tailoring,75 >>Learn Apprentice Tailoring
     .target Snang

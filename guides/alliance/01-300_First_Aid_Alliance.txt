@@ -1,5 +1,5 @@
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup First Aid
 #guideKind profession
@@ -12,6 +12,7 @@ step
     .goto Ironforge,54.8,58.6,-1
     .goto Darnassus,51.8,12.6,-1
     >>Talk to |cRXP_FRIENDLY_Shaina Fuller|r (Stormwind City), |cRXP_FRIENDLY_Nissa Firestone|r (Ironforge), or |cRXP_FRIENDLY_Dannelor|r (Darnassus)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-225): 180 Linen Cloth (or 86 Peacebloom + 32 Linen), 163 Wool Cloth (or 12 Wool + 54 Spider Ichor + 31 Bruiseweed), 141 Silk Cloth, 19 Mageweave Cloth
     *Shopping list (225-300): 89 Mageweave Cloth, 71 Runecloth
     .maxskill firstaid,75 >>Learn Apprentice First Aid

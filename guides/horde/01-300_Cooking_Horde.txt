@@ -1,5 +1,5 @@
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Cooking
 #guideKind profession
@@ -12,6 +12,7 @@ step
     .goto Undercity,62.1,44.9,-1
     .goto Orgrimmar,57.4,54.0,-1
     >>Talk to |cRXP_FRIENDLY_Aska Mistrunner|r (Thunder Bluff), |cRXP_FRIENDLY_Eunice Burch|r (Undercity), or |cRXP_FRIENDLY_Zamja|r (Orgrimmar)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-225): 55 Raw Brilliant Smallfish (or Slitherskin Mackerel), 55 Raw Longjaw Mud Snapper (or Rainbow Fin Albacore), 53 Raw Bristle Whisker Catfish, 28 Tangy Clam Meat, 55 Raptor Flesh (or Raw Mithril Head Trout)
     *Shopping list (225-300): 12 Giant Egg, 10 Zesty Clam Meat, 20 Alterac Swiss, 72 Raw Spotted Yellowtail (or Raw Redgill), 18 Raw Nightfin Snapper, 18 Refreshing Spring Water
     .maxskill cooking,75 >>Learn Apprentice Cooking

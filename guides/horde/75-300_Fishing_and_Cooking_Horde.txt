@@ -1,5 +1,5 @@
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Fishing & Cooking (H)
 #guideKind profession
@@ -16,6 +16,7 @@ step
     .goto Orgrimmar,68.8,41.6,-1
     .goto Undercity,81.0,30.0,-1
     >>Fish in your closest Horde capital city until Fishing reaches 130:
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Thunder Bluff (recommended): pond near the Auction House
     *Orgrimmar: pond in the Valley of Honor by the Fishing trainer
     *Undercity: canals (more junk, fewer fish)

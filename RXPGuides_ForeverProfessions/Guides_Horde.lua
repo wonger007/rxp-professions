@@ -258,7 +258,7 @@ step
 -- Source: guides/horde/01-300_Alchemy_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Alchemy
 #guideKind profession
@@ -271,6 +271,7 @@ step
     .goto Undercity,47.8,73.4,-1
     .goto Thunder Bluff,46.8,33.6,-1
     >>Talk to |cRXP_FRIENDLY_Whuut|r (Orgrimmar), |cRXP_FRIENDLY_Doctor Martin Felben|r (Undercity), or |cRXP_FRIENDLY_Kray|r (Thunder Bluff)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-150): 82 Peacebloom, 55 Silverleaf, 50 Mageroyal, 54 Earthroot, 60 Briarthorn, 10 Stranglekelp, 40 Firefin Snapper, 155 Empty Vial
     .maxskill alchemy,75 >>Learn Apprentice Alchemy
     .target Whuut
@@ -374,7 +375,7 @@ step
 -- Source: guides/horde/01-300_Blacksmithing_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Blacksmithing
 #guideKind profession
@@ -387,6 +388,7 @@ step
     .goto Undercity,61.6,29.4,-1
     .goto Thunder Bluff,39.4,55.4,-1
     >>Talk to |cRXP_FRIENDLY_Ug'thok|r (Orgrimmar), |cRXP_FRIENDLY_Basil Frye|r (Undercity), or |cRXP_FRIENDLY_Thrag Stonehoof|r (Thunder Bluff)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Buy a Blacksmith Hammer (5956) from the nearby Blacksmithing Supply vendor (Sumi / Samuel Van Brunt / Taur Stonehoof)
     *Shopping list (1-140): 198 Rough Stone, 14 Silver Bar, 120 Coarse Stone, 258 Bronze Bar, 90 Heavy Stone
     .buy 5956,1 >>Buy a Blacksmith Hammer
@@ -482,7 +484,7 @@ step
 -- Source: guides/horde/01-300_Cooking_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Cooking
 #guideKind profession
@@ -495,6 +497,7 @@ step
     .goto Undercity,62.1,44.9,-1
     .goto Orgrimmar,57.4,54.0,-1
     >>Talk to |cRXP_FRIENDLY_Aska Mistrunner|r (Thunder Bluff), |cRXP_FRIENDLY_Eunice Burch|r (Undercity), or |cRXP_FRIENDLY_Zamja|r (Orgrimmar)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-225): 55 Raw Brilliant Smallfish (or Slitherskin Mackerel), 55 Raw Longjaw Mud Snapper (or Rainbow Fin Albacore), 53 Raw Bristle Whisker Catfish, 28 Tangy Clam Meat, 55 Raptor Flesh (or Raw Mithril Head Trout)
     *Shopping list (225-300): 12 Giant Egg, 10 Zesty Clam Meat, 20 Alterac Swiss, 72 Raw Spotted Yellowtail (or Raw Redgill), 18 Raw Nightfin Snapper, 18 Refreshing Spring Water
     .maxskill cooking,75 >>Learn Apprentice Cooking
@@ -584,7 +587,7 @@ step
 -- Source: guides/horde/01-300_Enchanting_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Enchanting
 #guideKind profession
@@ -597,6 +600,7 @@ step
     .goto Undercity,61.6,61.6,-1
     .goto Thunder Bluff,45.2,38.0,-1
     >>Talk to |cRXP_FRIENDLY_Jhag|r (Orgrimmar), |cRXP_FRIENDLY_Malcomb Wynn|r (Undercity), or |cRXP_FRIENDLY_Mot Dawnstrider|r (Thunder Bluff)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Buy 1 Copper Rod (6217) and 20 Mote of Magic (247786) from the nearby Enchanting Supply vendor
     *Shopping list (1-150): 256 Strange Dust (or 292 Lesser Magic Essence + 23 Simple Wood), 1 Silver Rod, 1 Shadowgem, 4 Lesser Magic Essence, 3 Strange Dust
     .buy 6217,1 >>Buy Copper Rod
@@ -709,7 +713,7 @@ step
 -- Source: guides/horde/01-300_Engineering_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Engineering
 #guideKind profession
@@ -721,6 +725,7 @@ step
     .goto Orgrimmar,75.8,25.2,-1
     .goto Undercity,76.0,74.2,-1
     >>Talk to |cRXP_FRIENDLY_Thund|r (Orgrimmar, recommended — Expert trainer is here too) or |cRXP_FRIENDLY_Graham Van Talen|r (Undercity)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Buy a Blacksmith Hammer (5956) from the nearby Engineering/Blacksmithing Supply vendor
     *Shopping list (1-150): 56 Rough Stone, 62 Copper Bar, 45 Linen Cloth, 51 Coarse Stone, 5 Silver Bar (or 30 Light Leather + 10 Tigerseye), 80 Bronze Bar, 25 Weak Flux, 10 Moss Agate, 40 Heavy Stone, 15 Wool Cloth
     .buy 5956,1 >>Buy a Blacksmith Hammer
@@ -813,7 +818,7 @@ step
 -- Source: guides/horde/01-300_First_Aid_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup First Aid
 #guideKind profession
@@ -826,6 +831,7 @@ step
     .goto Undercity,73.4,55.2,-1
     .goto Thunder Bluff,29.6,21.2,-1
     >>Talk to |cRXP_FRIENDLY_Arnok|r (Orgrimmar), |cRXP_FRIENDLY_Mary Edras|r (Undercity), or |cRXP_FRIENDLY_Pand Stonebinder|r (Thunder Bluff)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-225): 180 Linen Cloth (or 86 Peacebloom + 32 Linen), 163 Wool Cloth (or 12 Wool + 54 Spider Ichor + 31 Bruiseweed), 141 Silk Cloth, 19 Mageweave Cloth
     *Shopping list (225-300): 89 Mageweave Cloth, 71 Runecloth
     .maxskill firstaid,75 >>Learn Apprentice First Aid
@@ -1093,7 +1099,7 @@ step
 -- Source: guides/horde/01-300_Leatherworking_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Leatherworking
 #guideKind profession
@@ -1106,6 +1112,7 @@ step
     .goto Undercity,70.2,57.8,-1
     .goto Thunder Bluff,42.6,43.4,-1
     >>Talk to |cRXP_FRIENDLY_Kamari|r (Orgrimmar), |cRXP_FRIENDLY_Dan Golthas|r (Undercity), or |cRXP_FRIENDLY_Mak|r (Thunder Bluff)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-150): 105 Ruined Leather Scraps, 247 Light Leather, 10 Light Hide, 152 Medium Leather, 20 Medium Hide, 25 Heavy Hide, 105 Salt, 124 Coarse Thread, 72 Fine Thread, 20 Gray Dye
     .maxskill leatherworking,75 >>Learn Apprentice Leatherworking
     .target Kamari
@@ -1429,7 +1436,7 @@ step
 -- Source: guides/horde/01-300_Tailoring_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Tailoring
 #guideKind profession
@@ -1442,6 +1449,7 @@ step
     .goto Undercity,70.2,29.8,-1
     .goto Thunder Bluff,44.6,45.2,-1
     >>Talk to |cRXP_FRIENDLY_Snang|r (Orgrimmar), |cRXP_FRIENDLY_Victor Ward|r (Undercity), or |cRXP_FRIENDLY_Vhan|r (Thunder Bluff)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-150): 60 Linen Cloth, 111 Wool Cloth, 220 Silk Cloth, 30 Heavy Leather, 115 Mageweave Cloth, 28 Coarse Thread, 82 Fine Thread, 10 Blue Dye
     .maxskill tailoring,75 >>Learn Apprentice Tailoring
     .target Snang
@@ -1719,7 +1727,7 @@ step
 -- Source: guides/horde/75-300_Fishing_and_Cooking_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Fishing & Cooking (H)
 #guideKind profession
@@ -1736,6 +1744,7 @@ step
     .goto Orgrimmar,68.8,41.6,-1
     .goto Undercity,81.0,30.0,-1
     >>Fish in your closest Horde capital city until Fishing reaches 130:
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Thunder Bluff (recommended): pond near the Auction House
     *Orgrimmar: pond in the Valley of Honor by the Fishing trainer
     *Undercity: canals (more junk, fewer fish)

@@ -1,5 +1,5 @@
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Engineering
 #guideKind profession
@@ -11,6 +11,7 @@ step
     .goto Orgrimmar,75.8,25.2,-1
     .goto Undercity,76.0,74.2,-1
     >>Talk to |cRXP_FRIENDLY_Thund|r (Orgrimmar, recommended — Expert trainer is here too) or |cRXP_FRIENDLY_Graham Van Talen|r (Undercity)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Buy a Blacksmith Hammer (5956) from the nearby Engineering/Blacksmithing Supply vendor
     *Shopping list (1-150): 56 Rough Stone, 62 Copper Bar, 45 Linen Cloth, 51 Coarse Stone, 5 Silver Bar (or 30 Light Leather + 10 Tigerseye), 80 Bronze Bar, 25 Weak Flux, 10 Moss Agate, 40 Heavy Stone, 15 Wool Cloth
     .buy 5956,1 >>Buy a Blacksmith Hammer

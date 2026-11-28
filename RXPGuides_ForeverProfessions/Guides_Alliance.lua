@@ -260,7 +260,7 @@ step
 -- Source: guides/alliance/01-300_Alchemy_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Alchemy
 #guideKind profession
@@ -273,6 +273,7 @@ step
     .goto Ironforge,66.6,55.2,-1
     .goto Darnassus,54.8,24.2,-1
     >>Talk to |cRXP_FRIENDLY_Tel'Athir|r (Stormwind City), |cRXP_FRIENDLY_Vosur Brakthel|r (Ironforge), or |cRXP_FRIENDLY_Milla Fairancora|r (Darnassus)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-150): 82 Peacebloom, 55 Silverleaf, 50 Mageroyal, 54 Earthroot, 60 Briarthorn, 10 Stranglekelp, 40 Firefin Snapper, 155 Empty Vial
     .maxskill alchemy,75 >>Learn Apprentice Alchemy
     .target Tel'Athir
@@ -376,7 +377,7 @@ step
 -- Source: guides/alliance/01-300_Blacksmithing_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Blacksmithing
 #guideKind profession
@@ -388,6 +389,7 @@ step
     .goto Ironforge,51.6,42.8,-1
     .goto Stormwind City,63.5,37.2,-1
     >>Talk to |cRXP_FRIENDLY_Groum Stonebeard|r (Ironforge) or |cRXP_FRIENDLY_Dane Lindgren|r (Stormwind City)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Buy a Blacksmith Hammer (5956) from the nearby Blacksmithing Supply vendor (Thurgrum Deepforge / Kaita Deepforge)
     *Shopping list (1-140): 198 Rough Stone, 14 Silver Bar, 120 Coarse Stone, 258 Bronze Bar, 90 Heavy Stone
     .buy 5956,1 >>Buy a Blacksmith Hammer
@@ -478,7 +480,7 @@ step
 -- Source: guides/alliance/01-300_Cooking_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Cooking
 #guideKind profession
@@ -491,6 +493,7 @@ step
     .goto Ironforge,60.0,36.6,-1
     .goto Darnassus,49.8,36.6,-1
     >>Talk to |cRXP_FRIENDLY_Stephen Ryback|r (Stormwind City), |cRXP_FRIENDLY_Daryl Riknussun|r (Ironforge), or |cRXP_FRIENDLY_Alegorn|r (Darnassus)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-225): 55 Raw Brilliant Smallfish (or Slitherskin Mackerel), 55 Raw Rainbow Fin Albacore (or Longjaw Mud Snapper), 53 Raw Bristle Whisker Catfish, 28 Tangy Clam Meat, 55 Raptor Flesh (or Raw Mithril Head Trout)
     *Shopping list (225-300): 12 Giant Egg, 10 Zesty Clam Meat, 20 Alterac Swiss (Ben Trias in Stormwind), 72 Raw Spotted Yellowtail (or Raw Redgill), 18 Raw Nightfin Snapper, 18 Refreshing Spring Water
     .maxskill cooking,75 >>Learn Apprentice Cooking
@@ -573,7 +576,7 @@ step
 -- Source: guides/alliance/01-300_Enchanting_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Enchanting
 #guideKind profession
@@ -586,6 +589,7 @@ step
     .goto Ironforge,60.6,45.2,-1
     .goto Darnassus,58.6,15.6,-1
     >>Talk to |cRXP_FRIENDLY_Betty Quin|r (Stormwind City), |cRXP_FRIENDLY_Thonys Pillarstone|r (Ironforge), or |cRXP_FRIENDLY_Lalina Summermoon|r (Darnassus)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Buy 1 Copper Rod (6217) and 20 Mote of Magic (247786) from the nearby Enchanting Supply vendor
     *Shopping list (1-150): 256 Strange Dust (or 292 Lesser Magic Essence + 23 Simple Wood), 1 Silver Rod, 1 Shadowgem, 4 Lesser Magic Essence, 3 Strange Dust
     .buy 6217,1 >>Buy Copper Rod
@@ -698,7 +702,7 @@ step
 -- Source: guides/alliance/01-300_Engineering_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Engineering
 #guideKind profession
@@ -710,6 +714,7 @@ step
     .goto Ironforge,68.6,43.8,-1
     .goto Stormwind City,61.6,32.2,-1
     >>Talk to |cRXP_FRIENDLY_Jemma Quikswitch|r (Ironforge, recommended — Expert trainer is here too) or |cRXP_FRIENDLY_Sprite Jumpsprocket|r (Stormwind City)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Buy a Blacksmith Hammer (5956) from the nearby Engineering/Blacksmithing Supply vendor
     *Shopping list (1-150): 56 Rough Stone, 62 Copper Bar, 45 Linen Cloth, 51 Coarse Stone, 5 Silver Bar (or 30 Light Leather + 10 Tigerseye), 80 Bronze Bar, 25 Weak Flux, 10 Moss Agate, 40 Heavy Stone, 15 Wool Cloth
     .buy 5956,1 >>Buy a Blacksmith Hammer
@@ -802,7 +807,7 @@ step
 -- Source: guides/alliance/01-300_First_Aid_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup First Aid
 #guideKind profession
@@ -815,6 +820,7 @@ step
     .goto Ironforge,54.8,58.6,-1
     .goto Darnassus,51.8,12.6,-1
     >>Talk to |cRXP_FRIENDLY_Shaina Fuller|r (Stormwind City), |cRXP_FRIENDLY_Nissa Firestone|r (Ironforge), or |cRXP_FRIENDLY_Dannelor|r (Darnassus)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-225): 180 Linen Cloth (or 86 Peacebloom + 32 Linen), 163 Wool Cloth (or 12 Wool + 54 Spider Ichor + 31 Bruiseweed), 141 Silk Cloth, 19 Mageweave Cloth
     *Shopping list (225-300): 89 Mageweave Cloth, 71 Runecloth
     .maxskill firstaid,75 >>Learn Apprentice First Aid
@@ -1083,7 +1089,7 @@ step
 -- Source: guides/alliance/01-300_Leatherworking_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Leatherworking
 #guideKind profession
@@ -1096,6 +1102,7 @@ step
     .goto Ironforge,40.2,33.4,-1
     .goto Darnassus,64.4,21.6,-1
     >>Talk to |cRXP_FRIENDLY_Randal Worth|r (Stormwind City), |cRXP_FRIENDLY_Gretta Finespindle|r (Ironforge), or |cRXP_FRIENDLY_Darianna|r (Darnassus)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-150): 105 Ruined Leather Scraps, 247 Light Leather, 10 Light Hide, 152 Medium Leather, 20 Medium Hide, 25 Heavy Hide, 105 Salt, 124 Coarse Thread, 72 Fine Thread, 20 Gray Dye
     .maxskill leatherworking,75 >>Learn Apprentice Leatherworking
     .target Randal Worth
@@ -1409,7 +1416,7 @@ step
 -- Source: guides/alliance/01-300_Tailoring_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Tailoring
 #guideKind profession
@@ -1422,6 +1429,7 @@ step
     .goto Ironforge,43.8,29.2,-1
     .goto Darnassus,61.2,21.4,-1
     >>Talk to |cRXP_FRIENDLY_Lawrence Schneider|r (Stormwind City), |cRXP_FRIENDLY_Uthrar Threx|r (Ironforge), or |cRXP_FRIENDLY_Trianna|r (Darnassus)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-150): 60 Linen Cloth, 111 Wool Cloth, 220 Silk Cloth, 30 Heavy Leather, 115 Mageweave Cloth, 28 Coarse Thread, 82 Fine Thread, 10 Blue Dye
     .maxskill tailoring,75 >>Learn Apprentice Tailoring
     .target Lawrence Schneider
@@ -1706,7 +1714,7 @@ step
 -- Source: guides/alliance/75-300_Fishing_and_Cooking_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
@@ -1721,6 +1729,7 @@ RXPGuides.RegisterGuide([[
 step
     .goto Stormwind City,55.1,69.8
     >>Fish in the canals of Stormwind City until Fishing reaches 130
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Expected catch: ~20 Raw Brilliant Smallfish, ~60 Raw Longjaw Mud Snapper, ~30 Raw Bristle Whisker Catfish
     .skill fishing,130 >>Level Fishing to 130 in the Stormwind City canals
 step

@@ -1,5 +1,5 @@
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Blacksmithing
 #guideKind profession
@@ -11,6 +11,7 @@ step
     .goto Ironforge,51.6,42.8,-1
     .goto Stormwind City,63.5,37.2,-1
     >>Talk to |cRXP_FRIENDLY_Groum Stonebeard|r (Ironforge) or |cRXP_FRIENDLY_Dane Lindgren|r (Stormwind City)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Buy a Blacksmith Hammer (5956) from the nearby Blacksmithing Supply vendor (Thurgrum Deepforge / Kaita Deepforge)
     *Shopping list (1-140): 198 Rough Stone, 14 Silver Bar, 120 Coarse Stone, 258 Bronze Bar, 90 Heavy Stone
     .buy 5956,1 >>Buy a Blacksmith Hammer

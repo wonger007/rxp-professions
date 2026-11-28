@@ -1,5 +1,5 @@
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Leatherworking
 #guideKind profession
@@ -12,6 +12,7 @@ step
     .goto Undercity,70.2,57.8,-1
     .goto Thunder Bluff,42.6,43.4,-1
     >>Talk to |cRXP_FRIENDLY_Kamari|r (Orgrimmar), |cRXP_FRIENDLY_Dan Golthas|r (Undercity), or |cRXP_FRIENDLY_Mak|r (Thunder Bluff)
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Shopping list (1-150): 105 Ruined Leather Scraps, 247 Light Leather, 10 Light Hide, 152 Medium Leather, 20 Medium Hide, 25 Heavy Hide, 105 Salt, 124 Coarse Thread, 72 Fine Thread, 20 Gray Dye
     .maxskill leatherworking,75 >>Learn Apprentice Leatherworking
     .target Kamari

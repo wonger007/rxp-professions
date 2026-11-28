@@ -1,5 +1,5 @@
 #forever
-#version 2
+#version 3
 #group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
@@ -14,6 +14,7 @@
 step
     .goto Stormwind City,55.1,69.8
     >>Fish in the canals of Stormwind City until Fishing reaches 130
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Expected catch: ~20 Raw Brilliant Smallfish, ~60 Raw Longjaw Mud Snapper, ~30 Raw Bristle Whisker Catfish
     .skill fishing,130 >>Level Fishing to 130 in the Stormwind City canals
 step
