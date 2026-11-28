@@ -1,6 +1,6 @@
 # RestedXP Forever Professions Plugin (WoW: Forever)
 
-Standalone `RXPGuides` plugin addon (`RXPGuides_ForeverProfessions`) and plain-text `#forever` source guides for **all World of Warcraft: Forever professions, Lockpicking, and Camping**, based on [wow-professions.com/forever](https://www.wow-professions.com/forever/).
+Standalone `RXPGuides` plugin addon (`RXPGuides_ForeverProfessions`) and plain-text `#forever` source guides for **all World of Warcraft: Forever professions, Lockpicking, Camping, and Library Books**, based on [wow-professions.com/forever](https://www.wow-professions.com/forever/).
 
 ## Installation
 
