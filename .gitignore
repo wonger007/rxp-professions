@@ -1,0 +1,5 @@
+# Windows leaves a <name>:Zone.Identifier file beside anything copied from it into Linux or WSL.
+# If a file with such a name is ever missing from git status, this line is why; delete it to track them.
+# Ignore rules also come from .git/info/exclude and core.excludesFile, outside this file:
+# git check-ignore -v <file> shows which rule applies.
+*:Zone.Identifier
