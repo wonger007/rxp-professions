@@ -1,0 +1,47 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Fishing & Cooking (A)
+#guideKind profession
+<< Alliance
+#name 1-75 Fishing - Teldrassil (A)
+#displayname 1-75 Fishing - Teldrassil
+#defaultfor NightElf
+#next 75-300 Fishing & Cooking (A)
+
+step
+    .goto Darnassus,47.6,56.6
+    >>Talk to |cRXP_FRIENDLY_Astaia|r in Darnassus (there is no Fishing trainer in Dolanaar)
+    .maxskill fishing,75 >>Learn Apprentice Fishing from Astaia
+    .target Astaia
+    .skill fishing,75,1
+step
+    .goto Teldrassil,57.2,61.2
+    >>Talk to |cRXP_FRIENDLY_Nyoma|r in Dolanaar
+    .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
+    .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
+    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Nyoma
+    .collect 6328,1 >>Buy Recipe: Longjaw Mud Snapper from Nyoma
+    .target Nyoma
+    .skill fishing,75,1
+step
+    .goto Teldrassil,57.2,60.8
+    >>Talk to |cRXP_FRIENDLY_Narret Shadowgrove|r in Dolanaar
+    *Also buy any |cRXP_LOOT_Aquadynamic Fish Attractor|r you see and keep it for later (Artisan Fishing quest in Feralas)
+    .buy 6256,1 >>Buy a Fishing Pole
+    .buy 6529,2 >>Buy Shiny Baubles
+    .collect 6256,1 >>Buy a Fishing Pole from Narret Shadowgrove
+    .collect 6529,1 >>Buy at least 1 Shiny Bauble from Narret Shadowgrove
+    .target Narret Shadowgrove
+    .skill fishing,75,1
+step
+    .goto Teldrassil,56.0,67.5
+    >>Equip your Fishing Pole, attach a |cRXP_LOOT_Shiny Bauble|r, and fish in Lake Al'Ameth (south of Dolanaar) until Fishing reaches 75
+    *You will catch about 45 Raw Brilliant Smallfish and 30 Raw Longjaw Mud Snapper — keep all fish for Cooking
+    .use 6529
+    .skill fishing,75 >>Level Fishing to 75 in Lake Al'Ameth
+step
+    .goto Darnassus,47.6,56.6
+    >>Return to |cRXP_FRIENDLY_Astaia|r in Darnassus (requires character level 10)
+    .maxskill fishing,150 >>Learn Journeyman Fishing from Astaia
+    .target Astaia

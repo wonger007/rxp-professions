@@ -1,0 +1,42 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Fishing & Cooking (A)
+#guideKind profession
+<< Alliance
+#name 1-75 Fishing - Elwynn Forest (A)
+#displayname 1-75 Fishing - Elwynn Forest (Recommended)
+#defaultfor Human
+#next 75-300 Fishing & Cooking (A)
+
+step
+    .goto Elwynn Forest,47.6,62.3
+    >>Talk to |cRXP_FRIENDLY_Lee Brown|r at Crystal Lake
+    .maxskill fishing,75 >>Learn Apprentice Fishing from Lee Brown
+    .target Lee Brown
+    .skill fishing,75,1
+step
+    .goto Elwynn Forest,41.8,67.2
+    >>Talk to |cRXP_FRIENDLY_Tharynn Bouden|r in Goldshire
+    *Also buy any |cRXP_LOOT_Aquadynamic Fish Attractor|r you see and keep it for later (Artisan Fishing quest in Feralas)
+    .buy 6256,1 >>Buy a Fishing Pole
+    .buy 6529,2 >>Buy Shiny Baubles
+    .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
+    .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
+    .collect 6256,1 >>Buy a Fishing Pole from Tharynn Bouden
+    .collect 6529,1 >>Buy at least 1 Shiny Bauble from Tharynn Bouden
+    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Tharynn Bouden
+    .collect 6328,1 >>Buy Recipe: Longjaw Mud Snapper from Tharynn Bouden
+    .target Tharynn Bouden
+    .skill fishing,75,1
+step
+    .goto Elwynn Forest,47.6,62.3
+    >>Equip your Fishing Pole, attach a |cRXP_LOOT_Shiny Bauble|r, and fish in Crystal Lake (east of Goldshire) until Fishing reaches 75
+    *You will catch about 45 Raw Brilliant Smallfish and 30 Raw Longjaw Mud Snapper — keep all fish for Cooking
+    .use 6529
+    .skill fishing,75 >>Level Fishing to 75 in Crystal Lake
+step
+    .goto Elwynn Forest,47.6,62.3
+    >>Talk to |cRXP_FRIENDLY_Lee Brown|r at Crystal Lake (requires character level 10)
+    .maxskill fishing,150 >>Learn Journeyman Fishing from Lee Brown
+    .target Lee Brown

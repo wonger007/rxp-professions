@@ -1,0 +1,40 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Fishing & Cooking (A)
+#guideKind profession
+<< Alliance
+#name 1-75 Fishing - Dun Morogh (A)
+#displayname 1-75 Fishing - Dun Morogh
+#defaultfor Dwarf/Gnome
+#next 75-300 Fishing & Cooking (A)
+
+step
+    .goto Dun Morogh,35.5,40.2
+    >>Talk to |cRXP_FRIENDLY_Paxton Ganter|r at Iceflow Lake
+    .maxskill fishing,75 >>Learn Apprentice Fishing from Paxton Ganter
+    .target Paxton Ganter
+    .skill fishing,75,1
+step
+    .goto Dun Morogh,31.5,44.6
+    >>Talk to |cRXP_FRIENDLY_Gretta Ganter|r at Iceflow Lake
+    *Also buy any |cRXP_LOOT_Aquadynamic Fish Attractor|r you see and keep it for later (Artisan Fishing quest in Feralas)
+    .buy 6256,1 >>Buy a Fishing Pole
+    .buy 6529,2 >>Buy Shiny Baubles
+    .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
+    .collect 6256,1 >>Buy a Fishing Pole from Gretta Ganter
+    .collect 6529,1 >>Buy at least 1 Shiny Bauble from Gretta Ganter
+    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Gretta Ganter
+    .target Gretta Ganter
+    .skill fishing,75,1
+step
+    .goto Dun Morogh,35.5,40.2
+    >>Equip your Fishing Pole, attach a |cRXP_LOOT_Shiny Bauble|r, and fish in Iceflow Lake until Fishing reaches 75
+    *You will catch about 45 Raw Brilliant Smallfish and 30 Raw Longjaw Mud Snapper — keep all fish for Cooking
+    .use 6529
+    .skill fishing,75 >>Level Fishing to 75 in Iceflow Lake
+step
+    .goto Dun Morogh,35.5,40.2
+    >>Talk to |cRXP_FRIENDLY_Paxton Ganter|r at Iceflow Lake (requires character level 10)
+    .maxskill fishing,150 >>Learn Journeyman Fishing from Paxton Ganter
+    .target Paxton Ganter

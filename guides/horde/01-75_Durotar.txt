@@ -1,0 +1,40 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Fishing & Cooking (H)
+#guideKind profession
+<< Horde
+#name 1-75 Fishing - Durotar (H)
+#displayname 1-75 Fishing - Durotar
+#defaultfor Orc/Troll
+#next 75-300 Fishing & Cooking (H)
+
+step
+    .goto Durotar,53.2,81.6
+    >>Talk to |cRXP_FRIENDLY_Lau'Tiki|r on the coast south of Sen'jin Village
+    .maxskill fishing,75 >>Learn Apprentice Fishing from Lau'Tiki
+    .target Lau'Tiki
+    .skill fishing,75,1
+step
+    .goto Durotar,56.1,73.4
+    >>Talk to |cRXP_FRIENDLY_Zansoa|r in Sen'jin Village
+    *Also buy any |cRXP_LOOT_Aquadynamic Fish Attractor|r you see and keep it for later (Artisan Fishing quest in Feralas)
+    .buy 6256,1 >>Buy a Fishing Pole
+    .buy 6529,2 >>Buy Shiny Baubles
+    .buy 6326,1 >>Buy Recipe: Slitherskin Mackerel
+    .collect 6256,1 >>Buy a Fishing Pole from Zansoa
+    .collect 6529,1 >>Buy at least 1 Shiny Bauble from Zansoa
+    .collect 6326,1 >>Buy Recipe: Slitherskin Mackerel from Zansoa
+    .target Zansoa
+    .skill fishing,75,1
+step
+    .goto Durotar,53.2,81.6
+    >>Equip your Fishing Pole, attach a |cRXP_LOOT_Shiny Bauble|r, and fish on the coast next to |cRXP_FRIENDLY_Lau'Tiki|r until Fishing reaches 75
+    *You will catch about 70 Raw Slitherskin Mackerel — keep all fish for Cooking
+    .use 6529
+    .skill fishing,75 >>Level Fishing to 75 on the coast south of Sen'jin Village
+step
+    .goto Durotar,53.2,81.6
+    >>Talk to |cRXP_FRIENDLY_Lau'Tiki|r on the coast south of Sen'jin Village (requires character level 10)
+    .maxskill fishing,150 >>Learn Journeyman Fishing from Lau'Tiki
+    .target Lau'Tiki

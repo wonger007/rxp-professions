@@ -1,0 +1,46 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Fishing & Cooking (H)
+#guideKind profession
+<< Horde
+#name 1-75 Fishing - Zephras Isle (H)
+#displayname 1-75 Fishing - Zephras Isle
+#defaultfor Skyborne
+#next 75-300 Fishing & Cooking (H)
+
+step
+    .goto 2521,45.0,48.4,-1
+    .goto 2521,63.2,75.7,-1
+    >>Talk to |cRXP_FRIENDLY_Fenn Fairweather|r in Shen'dar Village or |cRXP_FRIENDLY_Baelann Swiftcurrent|r in Valanaar
+    .maxskill fishing,75 >>Learn Apprentice Fishing
+    .target Fenn Fairweather
+    .target Baelann Swiftcurrent
+    .skill fishing,75,1
+step
+    .goto 2521,44.78,45.05,-1
+    .goto 2521,63.2,75.7,-1
+    >>Talk to |cRXP_FRIENDLY_Belandiel Farflight::254360|r in Shen'dar Village or |cRXP_FRIENDLY_Baelann Swiftcurrent|r in Valanaar
+    *Also buy any |cRXP_LOOT_Aquadynamic Fish Attractor|r you see and keep it for later (Artisan Fishing quest in Feralas)
+    .buy 6256,1 >>Buy a Fishing Pole
+    .buy 6529,2 >>Buy Shiny Baubles
+    .collect 6256,1 >>Buy a Fishing Pole
+    .collect 6529,1 >>Buy at least 1 Shiny Bauble
+    .target Belandiel Farflight::254360
+    .target Baelann Swiftcurrent
+    .skill fishing,75,1
+step
+    .goto 2521,45.0,48.4,-1
+    .goto 2521,63.2,75.7,-1
+    >>Equip your Fishing Pole, attach a |cRXP_LOOT_Shiny Bauble|r, and fish next to the trainer in Shen'dar Village or Valanaar (any lake or river on Zephras Isle works) until Fishing reaches 75
+    *You will catch about 45 Raw Brilliant Smallfish and 30 Raw Longjaw Mud Snapper — keep all the fish you catch
+    .use 6529
+    .skill fishing,75 >>Level Fishing to 75 on Zephras Isle
+step
+    .goto 2521,45.0,48.4,-1
+    .goto 2521,63.2,75.7,-1
+    >>Talk to |cRXP_FRIENDLY_Fenn Fairweather|r in Shen'dar Village or |cRXP_FRIENDLY_Baelann Swiftcurrent|r in Valanaar (requires character level 10)
+    *When you reach Thunder Bluff in the next guide, buy Recipe: Brilliant Smallfish from Sewa Mistrunner and Recipe: Longjaw Mud Snapper from Naal Mistrunner
+    .maxskill fishing,150 >>Learn Journeyman Fishing
+    .target Fenn Fairweather
+    .target Baelann Swiftcurrent

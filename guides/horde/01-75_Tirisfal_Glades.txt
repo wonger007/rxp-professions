@@ -1,0 +1,40 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Fishing & Cooking (H)
+#guideKind profession
+<< Horde
+#name 1-75 Fishing - Tirisfal Glades (H)
+#displayname 1-75 Fishing - Tirisfal Glades
+#defaultfor Undead
+#next 75-300 Fishing & Cooking (H)
+
+step
+    .goto Tirisfal Glades,67.2,51.0
+    >>Talk to |cRXP_FRIENDLY_Clyde Kellen|r at Brightwater Lake
+    .maxskill fishing,75 >>Learn Apprentice Fishing from Clyde Kellen
+    .target Clyde Kellen
+    .skill fishing,75,1
+step
+    .goto Tirisfal Glades,65.9,59.6
+    >>Talk to |cRXP_FRIENDLY_Martine Tramblay|r at Death's Watch Waystation, south-east of Brill
+    *Also buy any |cRXP_LOOT_Aquadynamic Fish Attractor|r you see and keep it for later (Artisan Fishing quest in Feralas)
+    .buy 6256,1 >>Buy a Fishing Pole
+    .buy 6529,2 >>Buy Shiny Baubles
+    .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
+    .collect 6256,1 >>Buy a Fishing Pole from Martine Tramblay
+    .collect 6529,1 >>Buy at least 1 Shiny Bauble from Martine Tramblay
+    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Martine Tramblay
+    .target Martine Tramblay
+    .skill fishing,75,1
+step
+    .goto Tirisfal Glades,67.2,51.0
+    >>Equip your Fishing Pole, attach a |cRXP_LOOT_Shiny Bauble|r, and fish in Brightwater Lake until Fishing reaches 75
+    *You will catch about 30 Raw Brilliant Smallfish and 20 Raw Longjaw Mud Snapper, plus some Sickly Looking Fish and junk — keep your cooking fish
+    .use 6529
+    .skill fishing,75 >>Level Fishing to 75 in Brightwater Lake
+step
+    .goto Tirisfal Glades,67.2,51.0
+    >>Talk to |cRXP_FRIENDLY_Clyde Kellen|r at Brightwater Lake (requires character level 10)
+    .maxskill fishing,150 >>Learn Journeyman Fishing from Clyde Kellen
+    .target Clyde Kellen

@@ -1,0 +1,42 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Fishing & Cooking (H)
+#guideKind profession
+<< Horde
+#name 1-75 Fishing - Mulgore (H)
+#displayname 1-75 Fishing - Mulgore (Recommended)
+#defaultfor Tauren
+#next 75-300 Fishing & Cooking (H)
+
+step
+    .goto Mulgore,44.2,63.8
+    >>Talk to |cRXP_FRIENDLY_Uthan Stillwater|r at Stonebull Lake
+    .maxskill fishing,75 >>Learn Apprentice Fishing from Uthan Stillwater
+    .target Uthan Stillwater
+    .skill fishing,75,1
+step
+    .goto Mulgore,46.7,59.1
+    >>Talk to |cRXP_FRIENDLY_Harn Longcast|r in Bloodhoof Village
+    *Also buy any |cRXP_LOOT_Aquadynamic Fish Attractor|r you see and keep it for later (Artisan Fishing quest in Feralas)
+    .buy 6256,1 >>Buy a Fishing Pole
+    .buy 6529,2 >>Buy Shiny Baubles
+    .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
+    .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
+    .collect 6256,1 >>Buy a Fishing Pole from Harn Longcast
+    .collect 6529,1 >>Buy at least 1 Shiny Bauble from Harn Longcast
+    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Harn Longcast
+    .collect 6328,1 >>Buy Recipe: Longjaw Mud Snapper from Harn Longcast
+    .target Harn Longcast
+    .skill fishing,75,1
+step
+    .goto Mulgore,44.6,60.6
+    >>Equip your Fishing Pole, attach a |cRXP_LOOT_Shiny Bauble|r, and fish in Stonebull Lake until Fishing reaches 75
+    *You will catch about 45 Raw Brilliant Smallfish and 30 Raw Longjaw Mud Snapper — keep all fish for Cooking
+    .use 6529
+    .skill fishing,75 >>Level Fishing to 75 in Stonebull Lake
+step
+    .goto Mulgore,44.2,63.8
+    >>Talk to |cRXP_FRIENDLY_Uthan Stillwater|r at Stonebull Lake (requires character level 10)
+    .maxskill fishing,150 >>Learn Journeyman Fishing from Uthan Stillwater
+    .target Uthan Stillwater
