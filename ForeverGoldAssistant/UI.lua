@@ -113,6 +113,16 @@ function FGA.Refresh()
     RenderRows()
 end
 
+-- UICheckButtonTemplate names its label .text on some clients and .Text on others.
+local function CheckButtonLabel(cb)
+    local label = cb.text or cb.Text
+    if not label then
+        label = cb:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        label:SetPoint("LEFT", cb, "RIGHT", 2, 0)
+    end
+    return label
+end
+
 local function CreateUI()
     local f = CreateFrame("Frame", "ForeverGoldAssistantFrame", UIParent, "BasicFrameTemplateWithInset")
     f:SetSize(700, 440)
@@ -192,7 +202,8 @@ local function CreateUI()
     profitCB:SetSize(24, 24)
     profitCB:SetPoint("LEFT", searchBox, "RIGHT", 14, 0)
     profitCB:SetChecked(FGA.db.onlyProfitable)
-    profitCB.text:SetText("Profitable Only")
+    local profitLabel = CheckButtonLabel(profitCB)
+    profitLabel:SetText("Profitable Only")
     profitCB:SetScript("OnClick", function(self)
         FGA.db.onlyProfitable = self:GetChecked()
         FilterRows()
@@ -201,9 +212,9 @@ local function CreateUI()
 
     local ahCB = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")
     ahCB:SetSize(24, 24)
-    ahCB:SetPoint("LEFT", profitCB.text, "RIGHT", 14, 0)
+    ahCB:SetPoint("LEFT", profitLabel, "RIGHT", 14, 0)
     ahCB:SetChecked(FGA.db.ahCut)
-    ahCB.text:SetText("5% AH Cut")
+    CheckButtonLabel(ahCB):SetText("5% AH Cut")
     ahCB:SetScript("OnClick", function(self)
         FGA.db.ahCut = self:GetChecked()
         FGA.Refresh()
