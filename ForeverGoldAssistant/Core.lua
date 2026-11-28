@@ -699,21 +699,60 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1)
     end
 end)
 
+local CHAT_PREFIX = "|cffffd100Forever Gold Assistant:|r "
+
+local HELP_LINES = {
+    "|cffffd100Forever Gold Assistant|r: live gold and levelling advice from TradeSkillMaster prices.",
+    "  /fga: open the window. It starts on |cffffd100What to do|r, a numbered list of steps; hover a step for exactly what to do.",
+    "  Open a profession window to add level-up and crafting steps. |cffffd100Level up|r ranks your recipes by cost per skill-up.",
+    "  The |cffffd100Strategy|r button (top right) switches Steady profit / Quick flips / Long-term value; hover it for details.",
+    "  /fga level: top 3 skill-ups in chat.  /fga scan: top 5 crafts.  /fga strategy: switch strategy.  /fga help: this text.",
+}
+
 SLASH_FOREVERGOLDASSISTANT1 = "/fga"
 SLASH_FOREVERGOLDASSISTANT2 = "/goldassistant"
 SlashCmdList["FOREVERGOLDASSISTANT"] = function(msg)
     local cmd = (msg or ""):lower():match("^%s*(.-)%s*$")
-    if cmd == "scan" then
-        local rows, err = FGA.ScanOpenProfessions()
-        if err then
-            print("|cffffd100Forever Gold Assistant:|r " .. err)
+    if cmd == "help" or cmd == "?" then
+        for _, line in ipairs(HELP_LINES) do
+            print(line)
+        end
+        return
+    elseif cmd == "strategy" then
+        local strategy = FGA.CycleStrategy()
+        print(CHAT_PREFIX .. "Strategy is now " .. strategy.name .. ". " .. strategy.desc)
+        if FGA.frame and FGA.frame:IsShown() and FGA.Refresh then
+            FGA.Refresh()
+        end
+        return
+    elseif cmd == "level" then
+        local rows, err, skill = FGA.ScanLevelUp()
+        if #rows == 0 then
+            print(CHAT_PREFIX .. (err or "Nothing to show."))
             return
         end
-        print("|cffffd100Forever Gold Assistant — Top 5 Crafts:|r")
+        local title = skill and skill.name and string.format("%s %d/%d", skill.name, skill.rank or 0, skill.maxRank or 0) or "Level up"
+        print(CHAT_PREFIX .. title .. ": cheapest skill-ups right now")
+        for i = 1, math.min(3, #rows) do
+            local r = rows[i]
+            local cost = r.perPoint <= 0 and ("gain " .. FGA.FormatMoney(-r.perPoint)) or FGA.FormatMoney(r.perPoint)
+            print(string.format("  %d. %s (%s) - %s per skill-up", i, r.link or r.name, r.extra or "", cost))
+        end
+        return
+    elseif cmd == "scan" then
+        local rows, err = FGA.ScanOpenProfessions()
+        if err then
+            print(CHAT_PREFIX .. err)
+            return
+        end
+        print(CHAT_PREFIX .. "Top 5 crafts")
         for i = 1, math.min(5, #rows) do
             local r = rows[i]
-            print(string.format("  %d. %s — Profit: %s (%.0f%%)", i, r.link or r.name, FGA.FormatMoney(r.profit), r.margin))
+            print(string.format("  %d. %s - Profit: %s (%.0f%%)", i, r.link or r.name, FGA.FormatMoney(r.profit), r.margin))
         end
+        return
+    elseif cmd ~= "" then
+        print(CHAT_PREFIX .. "Unknown command '" .. cmd .. "'. Type /fga help.")
         return
     end
     if FGA.ToggleUI then

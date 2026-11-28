@@ -74,11 +74,55 @@ python3 scripts/validate_guides.py
 
 ## Forever Gold Assistant (`ForeverGoldAssistant/`)
 
-A standalone companion addon in `ForeverGoldAssistant/` that queries **TradeSkillMaster (`TSM_API`)** live in-game to rank opportunities on your realm without relying on static gold guides:
+A standalone companion addon that reads live **TradeSkillMaster** prices in game and tells you what to do next: which recipe levels your profession most cheaply right now, what to craft and sell, which listings to buy, and what to farm. The guides above stay the route to follow; the Gold Assistant adds today's prices on your realm.
 
-1. Make sure `TradeSkillMaster` and `TradeSkillMaster_AppHelper` (synced via the TSM Desktop App) are installed and enabled.
+### Install
+
+1. Install and enable **TradeSkillMaster** and **TradeSkillMaster_AppHelper**, and keep prices fresh: sync the TSM Desktop App, or scan the Auction House with TSM. The Gold Assistant only reads TSM's prices, so they are as fresh as TSM's.
 2. Copy `ForeverGoldAssistant/` into `Interface/AddOns/ForeverGoldAssistant/`.
-3. Restart WoW and type `/fga` (or `/goldassistant`) in-game:
-   - **Craft Profit:** Open any profession window (Alchemy, Cooking, Enchanting, Blacksmithing, etc.) and click **Scan** to rank your known recipes by net profit (after optional 5% AH cut) and ROI using `DBMinBuyout`, `DBMarket`, or `DBHistorical`.
-   - **Top Farms:** Ranks curated Classic/Forever herbs, ores, fish, leathers, elementals, and enchanting mats by current realm value.
-   - **Market Deals:** Flags underpriced AH listings (`DBMinBuyout` vs. `DBMarket`) and items listed below vendor sell value.
+3. Restart WoW (or `/reload`) and type `/fga`. The top of the window should say **TSM_API Ready**. `/fga help` prints a short version of these instructions in game.
+
+### Use it with the guides
+
+1. Pick a profession guide in RestedXP (**Forever Professions**) and follow it as usual. The first trainer step of each crafting guide reminds you of `/fga`.
+2. When the guide says to craft, open your profession window and type `/fga`. The window opens on **What to do**:
+   - **1. Level up <profession>:** the three cheapest recipes to level with right now. Make the top one until it turns green or grey, then click **Scan** again. The list also refreshes on its own as you craft.
+   - **2. Craft and sell:** recipes you know that make a profit under your strategy.
+   - **3. Buy cheap listings:** items listed well under market, or under what a vendor pays.
+   - **4. Farm and sell:** the most valuable things to gather, and where.
+3. Hover any step to see exactly what to do (buy up to what price, where to sell, when to stop). Shift-click a step to link the item in chat.
+4. With no profession window open, **What to do** shows only the buying and farming steps and tells you to open one.
+
+The guide's recipe choices still matter: they say which recipes to learn and where the trainers are. **Level up** only ranks the recipes you already know, using today's prices.
+
+### Tabs
+
+| Tab | Shows |
+|---|---|
+| **What to do** | The numbered plan above, filtered by your strategy. |
+| **Level up** | Every recipe in the open profession window that can still give a skill point, cheapest first. **Cost / Skill-up** is the material cost, minus what the result sells back for, divided by the expected points: Orange 1, Yellow about 0.5, Green about 0.25 (Yellow and Green are estimates). "gain" means you make money while levelling. The footer shows your skill, for example `Alchemy 120/150`. |
+| **Craft Profit** | All known recipes by profit after the optional 5% AH cut. Reagents cost the cheaper of their AH and vendor price. |
+| **Top Farms** | A built-in list of herbs, ores, fish, leather, elementals, cloth and enchanting materials by current value, with where to farm them. |
+| **Market Deals** | Items from the same list (plus popular consumables) listed under market or under vendor price. |
+
+**Profitable Only** hides losing rows on Craft Profit and Market Deals. **5% AH Cut** subtracts the auction house's cut from sale prices.
+
+### Strategies
+
+The **Strategy** button (top right) switches how prices are read and what counts as worth doing; hover it for details, or type `/fga strategy`.
+
+| Strategy | Sells at | Buys at | Craft needs | Deal needs |
+|---|---|---|---|---|
+| **Steady profit** (default) | `DBMarket` (recent average) | `DBMinBuyout` (cheapest listing now) | 10% profit | 25% under market |
+| **Quick flips** | `DBMinBuyout` | `DBMinBuyout` | any profit | 15% under market |
+| **Long-term value** | `DBHistorical` (long-term average) | `DBMarket` | 15% profit | 30% under market |
+
+The thresholds apply to **What to do** and **Market Deals**; **Craft Profit** lists every recipe TSM can price.
+
+### Commands
+
+- `/fga` (or `/goldassistant`): open or close the window.
+- `/fga level`: the three cheapest skill-ups for the open profession, in chat.
+- `/fga scan`: the five most profitable crafts for the open profession, in chat.
+- `/fga strategy`: switch to the next strategy.
+- `/fga help`: the in-game instructions.
