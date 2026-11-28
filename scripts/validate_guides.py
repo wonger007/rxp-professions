@@ -9,6 +9,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GUIDES_DIR = ROOT / "guides"
+ADDON_DIR = ROOT / "RXPGuides_CookingFishing"
+TOC_FILE = ADDON_DIR / "RXPGuides_CookingFishing.toc"
 
 VALID_ZONES = {
     "Mulgore",
@@ -211,13 +213,46 @@ def main() -> int:
                     f"{f}: #next target '{nxt}' not found among {faction} guides"
                 )
 
+    # Verify standalone plugin TOC and generated Lua files stay in sync with guides/
+    if not TOC_FILE.is_file():
+        all_errors.append(f"missing addon TOC: {TOC_FILE}")
+    else:
+        toc_text = TOC_FILE.read_text(encoding="utf-8")
+        if "## Dependencies: RXPGuides" not in toc_text:
+            all_errors.append(f"{TOC_FILE}: missing '## Dependencies: RXPGuides'")
+        if not re.search(r"^## Interface:\s*\d+", toc_text, re.MULTILINE):
+            all_errors.append(f"{TOC_FILE}: missing valid '## Interface:' line")
+        for lua_name in ("Guides_Horde.lua", "Guides_Alliance.lua"):
+            if lua_name not in toc_text.splitlines():
+                all_errors.append(f"{TOC_FILE}: does not list {lua_name}")
+
+    from build_plugin import render_faction_lua
+
+    for faction, folder, lua_name in (
+        ("Horde", "horde", "Guides_Horde.lua"),
+        ("Alliance", "alliance", "Guides_Alliance.lua"),
+    ):
+        lua_path = ADDON_DIR / lua_name
+        if not lua_path.is_file():
+            all_errors.append(f"missing generated plugin file: {lua_path}")
+        else:
+            expected = render_faction_lua(faction, folder)
+            actual = lua_path.read_text(encoding="utf-8")
+            if actual != expected:
+                all_errors.append(
+                    f"{lua_path}: out of sync with guides/{folder}/*.txt (run python3 scripts/build_plugin.py)"
+                )
+
     if all_errors:
         for err in all_errors:
             print(f"ERROR: {err}", file=sys.stderr)
         print(f"Validation failed with {len(all_errors)} error(s).", file=sys.stderr)
         return 1
 
-    print(f"OK: validated {len(files)} guides (Horde: {len(guides_by_faction['Horde'])}, Alliance: {len(guides_by_faction['Alliance'])}).")
+    print(
+        f"OK: validated {len(files)} guides (Horde: {len(guides_by_faction['Horde'])}, "
+        f"Alliance: {len(guides_by_faction['Alliance'])}) and RXPGuides_CookingFishing plugin."
+    )
     return 0
 
 

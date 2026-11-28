@@ -1,10 +1,22 @@
-# RestedXP Fishing & Cooking 1–300 Guides (WoW: Forever)
+# RestedXP Fishing & Cooking 1–300 Plugin (WoW: Forever)
 
-Plain-text RestedXP (`RXPGuides`) guides for leveling **Fishing** and **Cooking** together from 1 to 300 in **World of Warcraft: Forever**, based on the [WoW-Professions WoW Forever Fishing and Cooking Leveling Guide](https://www.wow-professions.com/forever/fishing-and-cooking-leveling-guide).
+Standalone `RXPGuides` plugin addon (`RXPGuides_CookingFishing`) and plain-text source guides for leveling **Fishing** and **Cooking** together from 1 to 300 in **World of Warcraft: Forever**, based on the [WoW-Professions WoW Forever Fishing and Cooking Leveling Guide](https://www.wow-professions.com/forever/fishing-and-cooking-leveling-guide).
+
+## Installation
+
+1. Make sure [RestedXP Guides (`RXPGuides`)](https://github.com/RestedXP/RXPGuides) is installed in `Interface/AddOns/RXPGuides/`.
+2. Copy (or symlink) the `RXPGuides_CookingFishing/` folder into your WoW `Interface/AddOns/` directory so you have:
+   ```text
+   Interface/AddOns/RXPGuides_CookingFishing/
+     RXPGuides_CookingFishing.toc
+     Guides_Horde.lua
+     Guides_Alliance.lua
+   ```
+3. Restart WoW (or run `/reload` if the folder already existed), ensure **RestedXP Guides - Fishing & Cooking (Forever)** is enabled in AddOns, and select **+Profession Leveling → Fishing & Cooking** in the RestedXP guide menu.
 
 ## Guide Structure
 
-Each faction has four 1–75 Fishing starter guides (matching the WoW Forever starting zones, including **Zephras Isle** on map `2521`) that automatically chain via `#next` into the faction's 75–300 Fishing & Cooking guide under `+Profession Leveling`.
+The plain-text source files live in `guides/` and are compiled into `RXPGuides_CookingFishing/Guides_Horde.lua` and `Guides_Alliance.lua` (each with a faction guard so only your character's faction is loaded). Each faction has four 1–75 Fishing starter guides (including **Zephras Isle** on map `2521`) that automatically chain via `#next` into the faction's 75–300 guide.
 
 ### Horde (`guides/horde/`)
 - `01-75_Mulgore.txt` — `1-75 Fishing - Mulgore (H)` *(Recommended; `#defaultfor Tauren`)*
@@ -20,29 +32,42 @@ Each faction has four 1–75 Fishing starter guides (matching the WoW Forever st
 - `01-75_Zephras_Isle.txt` — `1-75 Fishing - Zephras Isle (A)` *(`#defaultfor Skyborne`)*
 - `75-300_Fishing_and_Cooking_Alliance.txt` — `75-300 Fishing & Cooking (A)`
 
-## Loading into RXPGuides
+## Updating When Game or Addon Versions Change
 
-> **Note on the in-game Import UI:** `RXPGuides`'s in-game **Import Guide** dialog (`addon.guideImporter:ImportString` in `GuideLoader.lua`) only accepts compressed, account-keyed strings and rejects raw plain text with `"Incomplete or invalid encoded string"`.
+### 1. When WoW: Forever / Classic releases a new patch
+If WoW flags the addon as **Out of Date** after a client update:
+1. Find the current client interface number in-game by running:
+   ```text
+   /run print((select(4, GetBuildInfo())))
+   ```
+   *(Or check the `## Interface:` line at the top of `Interface/AddOns/RXPGuides/RXPGuides.toc` after updating `RXPGuides`.)*
+2. Update `## Interface:` (and `## Interface-Classic:` if applicable) in `RXPGuides_CookingFishing/RXPGuides_CookingFishing.toc`:
+   ```ini
+   ## Interface: 11509, 16001
+   ## Interface-Classic: 11509
+   ```
+   Replace or append the new 5-digit interface number, and bump `## Version:` (e.g., `1.0.1`).
+3. Re-copy `RXPGuides_CookingFishing/` into `Interface/AddOns/` (not needed if symlinked) and restart WoW.
 
-To load these plain-text guides into `RXPGuides`:
-1. Open `Interface/AddOns/RXPGuides/Guides/Import.lua` (which is already loaded by `Guides/GuideList-forever.xml`).
-2. Wrap each guide's plain-text contents in `RXPGuides.RegisterGuide([[ ... ]])`, for example:
+### 2. When `RXPGuides` updates
+Because this is a standalone plugin (`## Dependencies: RXPGuides`), updating `RXPGuides` will **not** overwrite it. If a major `RXPGuides` update changes a guide tag or function name (for example `#forever`, `.skill`, `.maxskill`, or `.buy`):
+1. Check `GuideLoader.lua` and `functions.lua` in `RestedXP/RXPGuides` for any renamed directives.
+2. Update the affected `.txt` files in `guides/`.
+3. Rebuild and validate (see below).
 
-```lua
-RXPGuides.RegisterGuide([[
-<paste contents of 01-75_Mulgore.txt here>
-]])
-
-RXPGuides.RegisterGuide([[
-<paste contents of 75-300_Fishing_and_Cooking_Horde.txt here>
-]])
-```
-
-3. Run `/reload` in-game and select **+Profession Leveling -> Fishing & Cooking** in the RestedXP guide menu.
+### 3. When editing guide steps or routes
+1. Edit the source `.txt` files under `guides/horde/` or `guides/alliance/` (never edit the generated `.lua` files directly).
+2. Increment `#version <N>` in any modified guide header so `RXPGuides` prefers the updated version over any cached guide data.
+3. Rebuild the plugin Lua files and run the validator:
+   ```bash
+   python3 scripts/build_plugin.py
+   python3 scripts/validate_guides.py
+   ```
+4. Copy the updated `RXPGuides_CookingFishing/` folder to `Interface/AddOns/` (or `/reload` if symlinked).
 
 ## Validation
 
-Run the syntax and integrity validator across all guide files:
+Validates all `.txt` guide syntax, `#next` chaining, `.toc` metadata, and confirms the generated plugin `.lua` files are in sync with `guides/`:
 
 ```bash
 python3 scripts/validate_guides.py
