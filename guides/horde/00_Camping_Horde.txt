@@ -23,7 +23,7 @@ step
     *Journeyman Campfire Kit (Cooking 90, holds 5 items): Blueprint: Journeyman Campfire (273087) drops from Lord Serpentis in Wailing Caverns
     *Expert Campfire Kit (learn at Cooking 200, use at 220, holds 10 items): Blueprint: Expert Campfire (273101) drops from Slavecrusher Grox in Krol'dok Stronghold
     *How Camping works: place a campfire, place your profession's camp item (1h cooldown), and /sit for 1 minute to gain 1h Camp Benefits
-    .clicknext >>Click Next once you've reviewed Campfire Kit upgrades
+    +Click Next once you've reviewed Campfire Kit upgrades
 step
     .goto Orgrimmar,57.4,54.0
     >>Tier 1 Camp Items (learned from your profession trainer at skill 20):
@@ -31,7 +31,7 @@ step
     *Engineering: Reagent Bot (vendor) | Leatherworking: Camp Tent (5% rested XP/hr) | Tailoring: Faction Banner (Spirit)
     *Herbalism: Incense Candle (Int) | Mining: Lodestone (Melee AP) | Skinning: Camp Chair (+2% crit)
     *First Aid: First Aid Kit (Stamina) | Fishing: Fish Bowl (+8% all stats)
-    .clicknext >>Click Next for Tier 2 & Tier 3 Crafting Station blueprints
+    +Click Next for Tier 2 & Tier 3 Crafting Station blueprints
 step
     .goto Orgrimmar,57.4,54.0
     >>Key Crafting Station Blueprints (can also buy stations on the AH or use another player's camp):
@@ -42,4 +42,4 @@ step
     *Leatherworking: Tanning Rack (125, Razorclaw, SFK) / Sewing Machine (300, Vectus, Scholomance)
     *Tailoring: Spinning Wheel (140, Unstable Sentinel, Dalaran) / Loom (300, Baroness Anastari, Stratholme)
     *Mining: Molten Foundry (300, Ambassador Flamelash, BRD) | Cooking: Iron Oven (300, Quartermaster Zigris, LBRS)
-    .clicknext >>Finish Camping reference
+    +Finish Camping reference

@@ -88,10 +88,7 @@ AUTOCOMPLETE_CMDS = (
     ".complete ",
     ".zone ",
     ".fly ",
-    ".home",
-    ".hs",
     ".train ",
-    ".clicknext",
 )
 
 
@@ -134,6 +131,25 @@ def parse_guide(path: pathlib.Path) -> tuple[dict[str, str], list[str]]:
 
             if s == "#completewith next":
                 has_autocomplete = True
+
+            if s.startswith(("+", ">>", "*")):
+                stripped = re.sub(r"\|c[A-Za-z0-9_]+[^|]*\|r", "", s)
+                if re.search(r"::\d+", stripped):
+                    errors.append(
+                        f"{path}:{lineno}: uncolored Name::NpcID in step text (wrap in |cRXP_FRIENDLY_...|r): {s}"
+                    )
+
+            if s.startswith("+") and len(s) > 1:
+                has_autocomplete = True
+
+            if s.startswith(".clicknext"):
+                target_part = s[len(".clicknext") :].split(">>")[0].strip()
+                if not target_part:
+                    errors.append(
+                        f"{path}:{lineno}: bare .clicknext without target guide name (use +<label> for manual checkboxes)"
+                    )
+                else:
+                    has_autocomplete = True
 
             if s.startswith(".goto "):
                 has_goto = True
