@@ -310,22 +310,35 @@ function FGA.ScanMarketDeals()
                 local minBuy = FGA.GetPrice(item.id, "DBMinBuyout")
                 local market = FGA.GetPrice(item.id, "DBMarket")
                 local itemName, itemLink, _, _, _, _, _, _, _, _, vendorSell = GetItemInfo(item.id)
-                if minBuy and market and market > 0 then
-                    local netResale = ApplyAHCut(market)
-                    local profit = netResale - minBuy
-                    local discountPct = ((market - minBuy) / market) * 100
-                    if discountPct >= minDiscount or (vendorSell and vendorSell > 0 and minBuy < vendorSell) then
-                        local tag = (vendorSell and vendorSell > 0 and minBuy < vendorSell) and "VENDOR" or string.format("-%.0f%%", discountPct)
+                if minBuy then
+                    local netResale = (market and market > 0) and ApplyAHCut(market) or nil
+                    local belowVendor = vendorSell and vendorSell > 0 and minBuy < vendorSell
+                    if belowVendor and (not netResale or vendorSell >= netResale) then
+                        -- Selling to a vendor pays more than relisting, and has no AH cut.
                         table.insert(results, {
                             id = item.id,
                             name = itemName or item.name,
                             link = itemLink,
                             cost = minBuy,
-                            sell = netResale,
-                            profit = profit,
-                            margin = discountPct,
-                            extra = tag,
+                            sell = vendorSell,
+                            profit = vendorSell - minBuy,
+                            margin = ((vendorSell - minBuy) / vendorSell) * 100,
+                            extra = "VENDOR",
                         })
+                    elseif netResale then
+                        local discountPct = ((market - minBuy) / market) * 100
+                        if discountPct >= minDiscount or belowVendor then
+                            table.insert(results, {
+                                id = item.id,
+                                name = itemName or item.name,
+                                link = itemLink,
+                                cost = minBuy,
+                                sell = netResale,
+                                profit = netResale - minBuy,
+                                margin = discountPct,
+                                extra = string.format("-%.0f%%", discountPct),
+                            })
+                        end
                     end
                 end
             end
