@@ -140,23 +140,17 @@ There are two ways the history is filled. Use both if you can:
 
 #### Set up the PriceLogger (Windows)
 
-1. Install Python 3.8 or later from python.org (tick "Add python.exe to PATH"). It needs nothing else.
-2. Keep the TSM Desktop App running (it starts with Windows by default).
-3. Check it finds your data, changing nothing: open a Command Prompt in the `PriceLogger` folder and run
+1. Copy the `PriceLogger` folder somewhere ordinary, for example `Documents\PriceLogger` (not inside WSL or a network share, or it can't start with Windows).
+2. Double-click **`PriceLogger.bat`**. If Python 3.8 or later isn't installed, it offers to install it with winget (Windows' own app installer); afterwards, double-click it again. Nothing else is needed.
+3. The **price logger** window opens, with a tray icon:
+   - **Check (changes nothing):** lists each realm price block TSM downloaded, with its time and fields. Do this first. If it can't find your game, click **Change...** and choose your World of Warcraft folder (the one with `_classic_era_` or `_retail_` in it).
+   - **Log now:** logs the latest download. It also logs on its own every hour while it runs.
+   - **Start with Windows (in the tray):** starts it minimized to the tray when you sign in, first logging 5 minutes later so the TSM Desktop App can sync.
+   - **Open log:** the messages from every run, in `.fga_price_logger.log` in your user folder.
+   - Closing or minimizing the window keeps it running in the tray. Double-click the tray icon to open it again; right-click it and choose **Exit** to quit. If a background run needs attention, the tray icon says so.
+4. Keep the TSM Desktop App running, and `/reload` in game (or log in) to load the newest `History.lua`.
 
-   ```bat
-   python fga_price_logger.py --wow "C:\Program Files (x86)\World of Warcraft" --inspect
-   ```
-
-   It lists each realm price block with its download time and fields. If it reports missing fields or no `AppData.lua`, point `--wow` at the game version folder (for example `...\_classic_era_`).
-4. Run it once without `--inspect`, then make it run every hour, for example with Task Scheduler:
-
-   ```bat
-   schtasks /Create /SC HOURLY /TN "FGA price logger" /TR "pythonw \"C:\path\to\PriceLogger\fga_price_logger.py\" --wow \"C:\Program Files (x86)\World of Warcraft\""
-   ```
-
-   Or leave it running in a window with `--watch 30` (checks every 30 minutes).
-5. In game, `/reload` (or log in) to load the newest `History.lua`.
+In a Command Prompt, `PriceLogger.bat check` and `PriceLogger.bat log` do the same without the window. On other systems, run `python3 fga_price_logger.py` (it finds the WoW folder itself, or takes `--wow`; `--watch 30` keeps it running).
 
 **Your history is kept through updates.** The logger's history lives in your user folder (`.fga_price_history.json`), not in the addon or `PriceLogger` folder, so replacing either never touches it. Each run keeps the last 10 versions of it, plus copies of the addon's in-game history (WoW rewrites that at every logout), in `.fga_price_history_backups/` next to it. If the file is damaged, or was saved by a newer logger, it is left untouched and nothing is logged until you fix it; the message says how. Reinstalling the addon puts back an empty `History.lua`, which the logger rewrites in full on its next run. In game, updates of the addon upgrade the saved history instead of clearing it; only `/fga timing reset` deletes it, for the current realm.
 

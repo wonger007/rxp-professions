@@ -167,6 +167,22 @@ class RunTest(unittest.TestCase):
             self.assertEqual(len(list(folder.glob("history-*.json"))), logger.KEEP_BACKUPS)
             self.assertEqual(len(list(folder.glob("ingame-_classic_era_-ME-*.lua"))), 1)  # unchanged, copied once
 
+    def test_detects_wow_folder_and_logs_to_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, _ = self.setup_wow(d, 1700000000)
+            self.assertIsNone(logger.detect_wow([pathlib.Path(d) / "missing", pathlib.Path(d)]))
+            self.assertEqual(logger.detect_wow([pathlib.Path(d) / "missing", root]), root)
+            log = pathlib.Path(d) / "run.log"
+            out = logger.file_printer(log, keep_lines=3)
+            for i in range(5):
+                out(f"line {i}")
+            lines = log.read_text().splitlines()
+            self.assertEqual(len(lines), 3)
+            self.assertTrue(lines[-1].endswith("line 4"))
+            state_path = pathlib.Path(d) / "state.json"
+            self.assertEqual(logger.main(["--wow", str(root), "--state", str(state_path), "--log", str(log)]), 0)
+            self.assertIn("logged R", log.read_text())
+
     def test_missing_appdata_explains(self):
         with tempfile.TemporaryDirectory() as d:
             out = []

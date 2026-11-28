@@ -11,6 +11,8 @@ Only the Python standard library is used. It reads TSM's files and never changes
 Its full history is kept in ~/.fga_price_history.json, with the last 10 versions of
 it (and of the addon's in-game history) in ~/.fga_price_history_backups/.
 
+    PriceLogger.bat                                       # Windows: double-click for the tray app
+    python fga_price_logger.py                            # finds your WoW folder itself
     python fga_price_logger.py --wow "C:\\Program Files (x86)\\World of Warcraft"
     python fga_price_logger.py --wow "..." --watch 30     # keep running, check every 30 min
     python fga_price_logger.py --wow "..." --inspect      # show what it finds, change nothing
@@ -343,6 +345,52 @@ def find_flavors(wow: pathlib.Path) -> list[pathlib.Path]:
     return [p for p in candidates if (p / APPDATA_REL).exists()]
 
 
+COMMON_WOW_PATHS = [
+    r"C:\Program Files (x86)\World of Warcraft",
+    r"C:\Program Files\World of Warcraft",
+    r"D:\World of Warcraft",
+    r"D:\Program Files (x86)\World of Warcraft",
+    r"D:\Games\World of Warcraft",
+    r"E:\World of Warcraft",
+]
+
+
+def registry_wow_paths() -> list[str]:
+    """Where the Battle.net installer recorded WoW (Windows only)."""
+    try:
+        import winreg
+    except ImportError:
+        return []
+    found = []
+    for key in (r"SOFTWARE\WOW6432Node\Blizzard Entertainment\World of Warcraft",
+                r"SOFTWARE\Blizzard Entertainment\World of Warcraft"):
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key) as k:
+                path = pathlib.Path(winreg.QueryValueEx(k, "InstallPath")[0].rstrip("\\/"))
+        except OSError:
+            continue
+        # InstallPath can name a game version folder (..._retail_); use the folder above it.
+        found.append(str(path.parent if path.name.startswith("_") else path))
+    return found
+
+
+def detect_wow(candidates=None) -> pathlib.Path | None:
+    for c in (candidates if candidates is not None else registry_wow_paths() + COMMON_WOW_PATHS):
+        p = pathlib.Path(c)
+        if p.is_dir() and find_flavors(p):
+            return p
+    return None
+
+
+def file_printer(path: pathlib.Path, keep_lines: int = 2000):
+    """An out() that appends timestamped lines to a log file, trimmed to its last keep_lines."""
+    def out(line: str) -> None:
+        old = path.read_text(encoding="utf-8").splitlines()[-keep_lines:] if path.exists() else []
+        old.append(dt.datetime.now().strftime("%Y-%m-%d %H:%M ") + line)
+        write_atomic(path, "\n".join(old[-keep_lines:]) + "\n")
+    return out
+
+
 def run_once(wow: pathlib.Path, state_path: pathlib.Path, inspect: bool, export_all: bool, out=print) -> int:
     flavors = find_flavors(wow)
     if not flavors:
@@ -392,14 +440,27 @@ def run_once(wow: pathlib.Path, state_path: pathlib.Path, inspect: bool, export_
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Log TSM Desktop App prices by weekday and time of day for Forever Gold Assistant.")
-    parser.add_argument("--wow", required=True, type=pathlib.Path, help="World of Warcraft folder, or a game version folder inside it")
+    parser.add_argument("--wow", type=pathlib.Path, help="World of Warcraft folder, or a game version folder inside it (found automatically if left out)")
     parser.add_argument("--state", type=pathlib.Path, default=DEFAULT_STATE, help=f"where the full history is kept (default {DEFAULT_STATE})")
     parser.add_argument("--watch", type=float, metavar="MINUTES", help="keep running and check again every MINUTES")
     parser.add_argument("--inspect", action="store_true", help="show the realms, times and fields found; change nothing")
     parser.add_argument("--all", action="store_true", help="export every item, not just the addon's list and your professions' items")
+    parser.add_argument("--log", type=pathlib.Path, metavar="FILE", help="write messages to FILE instead of the screen (for scheduled runs)")
+    parser.add_argument("--find-wow", action="store_true", help="print the World of Warcraft folder it would use, and stop")
     args = parser.parse_args(argv)
+    if args.find_wow:
+        found = detect_wow()
+        if found:
+            print(found)
+        return 0 if found else 1
+    out = file_printer(args.log) if args.log else print
+    wow = args.wow or detect_wow()
+    if wow is None:
+        out("Couldn't find World of Warcraft with TSM's AppHelper data. Run again with --wow and your WoW folder, "
+            'for example --wow "C:\\Program Files (x86)\\World of Warcraft".')
+        return 1
     while True:
-        status = run_once(args.wow, args.state, args.inspect, args.all)
+        status = run_once(wow, args.state, args.inspect, args.all, out)
         if not args.watch or args.inspect:
             return status
         time.sleep(max(1.0, args.watch) * 60)
