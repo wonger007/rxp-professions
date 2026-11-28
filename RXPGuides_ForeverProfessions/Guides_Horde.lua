@@ -53,6 +53,208 @@ step
     .clicknext >>Finish Camping reference
 ]])
 
+-- Source: guides/horde/00_Library_Books_Horde.txt
+RXPGuides.RegisterGuide([[
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Library Books
+#guideKind profession
+<< Horde
+#name Library Book Locator (H)
+#displayname Library Book Locator (40 Unique Books)
+
+-- Deduplicated list of all 40 unique WoW: Forever Library Books (redundant spawns such as
+-- Rumi of Gnomeregan in Loch Modan 35.6, 48.9 are omitted in favor of the easier single spawn).
+-- Turn in books to Owen Thadd in Undercity (74.0, 32.5) for XP, silver, and milestone rewards:
+-- 10 books (78150), 20 books (79536), 25 books (82208), 30+ books (84394).
+
+-- ============================================================================
+-- Kalimdor (14 Unique Books — North to South)
+-- ============================================================================
+
+step
+    .goto Winterspring,60.7,37.7
+    >>Loot |cRXP_LOOT_Ka-Boom!|r (228136) in Everlook, Winterspring
+    .clicknext >>Book 1/40: Ka-Boom!
+step
+    .goto Felwood,65.2,3.3
+    >>Loot |cRXP_LOOT_Northern Kalimdor - A Comprehensive Guide|r (228134) inside the Timbermaw Hold tunnel (halfway through, at the north end of Felwood)
+    .clicknext >>Book 2/40: Northern Kalimdor - A Comprehensive Guide
+step
+    .goto Darkshore,59.6,22.2
+    >>Loot |cRXP_LOOT_Nar'thalas Almanac, Vol. 74|r (Scrolls) in the Ruins of Mathystra, Darkshore — head down the stairs before reaching the flooded bottom floor
+    .clicknext >>Book 3/40: Nar'thalas Almanac, Vol. 74
+step
+    .goto Azshara,20.7,62.0
+    >>Loot |cRXP_LOOT_Everyday Etiquette|r (Book) in Azshara — north of the flight path, just before the ruins
+    .clicknext >>Book 4/40: Everyday Etiquette
+step
+    .goto Orgrimmar,38.7,78.4
+    >>Loot |cRXP_LOOT_The Lessons of Ta'zo|r (207972) in the Cleft of Shadow / Valley of Spirits area in Orgrimmar
+    .clicknext >>Book 5/40: The Lessons of Ta'zo
+step
+    .goto The Barrens,56.3,8.8
+    >>Loot |cRXP_LOOT_Arcanic Systems Manual|r (Manual) at the Sludge Fen Oil Rig in northern Barrens — in the control room at the very top of the rig
+    .clicknext >>Book 6/40: Arcanic Systems Manual
+step
+    .goto The Barrens,62.7,36.3
+    >>Loot |cRXP_LOOT_Baxtan: On Destructive Magics|r (Goblin Tome) in Ratchet — inside the Engineering building near Gazlowe, on the table behind the Flight Master
+    .clicknext >>Book 7/40: Baxtan: On Destructive Magics
+step
+    .goto The Barrens,46.0,36.5
+    >>Enter the Cavern of Mists (Wailing Caverns cave, do NOT enter the dungeon portal) and loot |cRXP_LOOT_Secrets of the Dreamers|r (Scrolls) in the final room (cave coords 52.8, 54.7)
+    .clicknext >>Book 8/40: Secrets of the Dreamers
+step
+    .goto Stonetalon Mountains,74.4,85.7
+    >>Loot |cRXP_LOOT_Fury of the Land|r (Scrolls) at Grimtotem Post in Stonetalon Mountains — on a barrel inside a tent on the eastern side next to the large totem
+    .clicknext >>Book 9/40: Fury of the Land
+step
+    .goto Desolace,55.1,26.2
+    >>Loot |cRXP_LOOT_Demons and You|r (Mysterious Book) at Thunder Axe Fortress in Desolace — inside the large inner-ring building next to the escort quest
+    .clicknext >>Book 10/40: Demons and You
+step
+    .goto Dustwallow Marsh,57.2,20.8
+    >>Loot |cRXP_LOOT_RwlRwlRwlRwl!|r (Waterlogged Book) by the furnace in the middle of the murloc camp in northern Dustwallow Marsh
+    .clicknext >>Book 11/40: RwlRwlRwlRwl!
+step
+    .goto Feralas,50.6,15.7
+    >>Loot |cRXP_LOOT_The Liminal and the Arcane|r (220347, Book) in northern Feralas
+    .clicknext >>Book 12/40: The Liminal and the Arcane
+step
+    .goto Thousand Needles,34.4,40.1
+    >>Take the path up starting at 31.9, 38.5 and loot |cRXP_LOOT_Geomancy: The Stone-Cold Truth|r (Scrolls) in Thousand Needles
+    .clicknext >>Book 13/40: Geomancy: The Stone-Cold Truth
+step
+    .goto Tanaris,72.7,47.8
+    >>Loot |cRXP_LOOT_Legends of the Tidesages|r (Book) in Lost Rigger Cove, Tanaris — on a bookshelf inside the middle of the three main pirate buildings
+    .clicknext >>Book 14/40: Legends of the Tidesages
+
+-- ============================================================================
+-- Eastern Kingdoms (26 Unique Books — North to South)
+-- ============================================================================
+
+step
+    .goto Tirisfal Glades,59.4,52.3
+    >>Loot |cRXP_LOOT_The Apothecary's Metaphysical Primer|r (Apothecary Society Primer) in Brill — on the Alchemy Shop shelf as you enter
+    .clicknext >>Book 15/40: The Apothecary's Metaphysical Primer
+step
+    .goto Silverpine Forest,43.4,41.2
+    >>Loot |cRXP_LOOT_Ataeric: On Arcane Curiosities|r (210177) in The Sepulcher, Silverpine Forest
+    .clicknext >>Book 16/40: Ataeric: On Arcane Curiosities
+step
+    .goto Silverpine Forest,63.5,63.1
+    >>Loot |cRXP_LOOT_The Dalaran Digest, Vol. 23|r (Dalaran Digest) in southern Silverpine Forest (Ambermill / Dalaran outskirts)
+    .clicknext >>Book 17/40: The Dalaran Digest, Vol. 23
+step
+    .goto Western Plaguelands,38.3,54.6
+    >>Loot |cRXP_LOOT_Undead Potatoes|r (228132) inside the farmhouse in Western Plaguelands (guarded by mobs)
+    .clicknext >>Book 18/40: Undead Potatoes
+step
+    .goto Western Plaguelands,69.4,72.8
+    >>Loot |cRXP_LOOT_Necromancy 101|r (228141) in southeastern Western Plaguelands (no enemies nearby)
+    .clicknext >>Book 19/40: Necromancy 101
+step
+    .goto Eastern Plaguelands,31.3,21.0
+    >>Loot |cRXP_LOOT_Scourge: Undead Menace or Misunderstood?|r (228140) on the zone side of the bridge in front of Stratholme in Eastern Plaguelands
+    .clicknext >>Book 20/40: Scourge: Undead Menace or Misunderstood?
+step
+    .goto Eastern Plaguelands,47.3,42.3
+    >>Loot |cRXP_LOOT_The Knight and the Lady|r in central Eastern Plaguelands (watch for patrolling bats)
+    .clicknext >>Book 21/40: The Knight and the Lady
+step
+    .goto Eastern Plaguelands,71.8,48.2
+    >>Loot |cRXP_LOOT_A Study of the Light|r inside Light's Hope Chapel, Eastern Plaguelands
+    .clicknext >>Book 22/40: A Study of the Light
+step
+    .goto Alterac Mountains,48.4,57.6
+    >>Loot |cRXP_LOOT_Defensive Magics 101|r (Manual) in Alterac Mountains (guarded by a level 40 Ogre)
+    .clicknext >>Book 23/40: Defensive Magics 101
+step
+    .goto The Hinterlands,36.0,72.8
+    >>Loot |cRXP_LOOT_Venomous Journeys|r (Book) in southern The Hinterlands
+    .clicknext >>Book 24/40: Venomous Journeys
+step
+    .goto Arathi Highlands,73.6,65.2
+    >>Loot |cRXP_LOOT_A Web of Lies: Debunking Myths and Legends|r (Scrolls) in southeastern Arathi Highlands
+    .clicknext >>Book 25/40: A Web of Lies: Debunking Myths and Legends
+step
+    .goto Wetlands,33.6,47.9
+    >>Loot |cRXP_LOOT_Goaz Scrolls|r (Scrolls) at Whelgar's Excavation Site in Wetlands — hug the right-hand side into the lower pit, on a crate at the end
+    .clicknext >>Book 26/40: Goaz Scrolls
+step
+    .goto Loch Modan,77.4,14.0
+    >>Loot |cRXP_LOOT_Runes of the Sorcerer-Kings|r (Scrolls) in northeastern Loch Modan — inside the Ogre cave on the left path with two Ogres
+    .clicknext >>Book 27/40: Runes of the Sorcerer-Kings
+step
+    .goto Ironforge,75.7,10.5
+    >>Loot |cRXP_LOOT_Archmage Antonidas: The Unabridged Autobiography|r (Library Book) on the center research table in Ironforge's Hall of Explorers (hostile Alliance city — stealth/corpse-run or skip if you already have enough books)
+    .clicknext >>Book 28/40: Archmage Antonidas: The Unabridged Autobiography
+step
+    .goto Searing Gorge,37.8,49.3
+    >>Loot |cRXP_LOOT_A Mind of Metal|r (Book) inside a tent with a Dark Iron Dwarf in Searing Gorge
+    .clicknext >>Book 29/40: A Mind of Metal
+step
+    .goto Badlands,56.7,39.9
+    >>Loot |cRXP_LOOT_Mummies: A Guide to the Unsavory Undead|r (Scrolls) in Badlands — climb up the hill past the two dwarves' camp
+    .clicknext >>Book 30/40: Mummies: A Guide to the Unsavory Undead
+step
+    .goto Burning Steppes,29.0,28.9
+    >>Enter Blackrock Mountain from Burning Steppes and loot |cRXP_LOOT_Stonewrought Design|r (Book) at the tomb near the summoning stone next to Franclorn Forgewright
+    .clicknext >>Book 31/40: Stonewrought Design
+step
+    .goto Burning Steppes,29.6,28.2
+    >>Inside Blackrock Mountain, head past Lothos Riftwaker (MC entrance NPC) and loot |cRXP_LOOT_Magma or Lava?|r just before the mobs
+    .clicknext >>Book 32/40: Magma or Lava?
+step
+    .goto Elwynn Forest,65.4,70.1
+    >>Loot |cRXP_LOOT_Archmage Theocritus' Research Journal|r (Library Book) on the 3rd-floor table inside the Tower of Azora in Elwynn Forest
+    .clicknext >>Book 33/40: Archmage Theocritus' Research Journal
+step
+    .goto Westfall,52.7,53.8
+    >>Loot |cRXP_LOOT_Rumi of Gnomeregan: The Collected Works|r (Gnomish Tome) behind the innkeeper in Sentinel Hill Inn, Westfall
+    *Note: Do NOT also farm the redundant spawn in Loch Modan (35.6, 48.9) — it is the exact same book and only counts once
+    .clicknext >>Book 34/40: Rumi of Gnomeregan: The Collected Works
+step
+    .goto Westfall,45.4,70.5
+    >>Loot |cRXP_LOOT_Bewitchments and Glamours|r (Spellbook) in Moonbrook, Westfall — inside the first house on the east side
+    .clicknext >>Book 35/40: Bewitchments and Glamours
+step
+    .goto Duskwood,16.6,28.5
+    >>Loot |cRXP_LOOT_Crimes Against Anatomy|r (Spellbook) inside Raven Hill Crypt, Duskwood — take the westernmost crypt entrance and follow the stairs all the way down
+    .clicknext >>Book 36/40: Crimes Against Anatomy
+step
+    .goto Swamp of Sorrows,61.4,22.4
+    >>Loot |cRXP_LOOT_A Luddite's Guide to Caring for Your Demonic Pet|r (215824) in northern Swamp of Sorrows
+    .clicknext >>Book 37/40: A Luddite's Guide to Caring for Your Demonic Pet
+step
+    .goto Swamp of Sorrows,70.0,51.0
+    >>Loot |cRXP_LOOT_Sanguine Sorcery|r (Book) at the Temple of Atal'Hakkar in Swamp of Sorrows — climb to the top level on the back side of the temple
+    .clicknext >>Book 38/40: Sanguine Sorcery
+step
+    .goto Blasted Lands,55.4,32.2
+    >>Loot |cRXP_LOOT_Conjurer's Codex|r (Book) in Blasted Lands
+    .clicknext >>Book 39/40: Conjurer's Codex
+step
+    .goto Stranglethorn Vale,41.4,50.9
+    >>Take the path at 37.1, 48.8 and loot |cRXP_LOOT_Basilisks: Should Petrification be Feared?|r (Research Notes) on the large table outside the basilisk cave in Stranglethorn Vale
+    .clicknext >>Book 40/40: Basilisks: Should Petrification be Feared?
+
+-- ============================================================================
+-- Turn In & Milestone Rewards
+-- ============================================================================
+
+step
+    .goto Undercity,74.0,32.5
+    >>Talk to |cRXP_FRIENDLY_Owen Thadd::211022|r in the inner ring of the Magic Quarter, Undercity to turn in all your Library Books and claim milestone rewards:
+    *10 Books: Friend of the Library (78150) — Scholarly Pendant / Erudite's Amulet
+    *20 Books: Greater Friend of the Library (79536) — Field Researcher's Loop / Philanthropist's Ring
+    *25 Books: Greater Friend of the Library (82208) — Truthseeker's Bow / Crest of Elucidation / Researcher's Night Light
+    *30+ Books: Greater Friend of the Library (84394) — Antique Bulwark / Museum Keeper's Chain / Artifact Seeker's Pendant
+    .target Owen Thadd::211022
+    .clicknext >>Finish turning in Library Books to Owen Thadd
+]])
+
 -- Source: guides/horde/01-300_Alchemy_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever

@@ -32,6 +32,8 @@ VALID_ZONES = {
     "Westfall",
     "Loch Modan",
     "Darkshore",
+    "Alterac Mountains",
+    "Azshara",
     "Redridge Mountains",
     "Duskwood",
     "Wetlands",

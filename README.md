@@ -14,7 +14,7 @@ Standalone `RXPGuides` plugin addon (`RXPGuides_ForeverProfessions`) and plain-t
    ```
 3. Restart WoW (or run `/reload` if the folder already existed), ensure **RestedXP Guides - Forever Professions** is enabled in AddOns, and open **+Profession Leveling** in the RestedXP guide menu.
 
-## Included Guides (38 total: 19 Horde, 19 Alliance)
+## Included Guides (40 total: 20 Horde, 20 Alliance)
 
 All plain-text source files live under `guides/horde/` and `guides/alliance/` and compile into `RXPGuides_ForeverProfessions/Guides_Horde.lua` and `Guides_Alliance.lua` (faction-guarded so each character only loads its own faction).
 
@@ -29,6 +29,7 @@ All plain-text source files live under `guides/horde/` and `guides/alliance/` an
 - **Class & Forever Extras (Horde & Alliance):**
   - Lockpicking (1–300, `<< Horde Rogue` / `<< Alliance Rogue`).
   - Camping & Campfire Kits (Basic/Journeyman/Expert Campfire Kits + Tier 1–3 camp items & crafting station blueprints).
+  - Library Book Locator (all 40 unique deduplicated books across Kalimdor & Eastern Kingdoms, omitting redundant duplicate spawns such as the Loch Modan copy of *Rumi of Gnomeregan*, routed geographically to Owen Thadd in Undercity or Garion Wendell in Stormwind City).
 
 ## Updating When Game or Addon Versions Change
 
@@ -65,7 +66,7 @@ Because this is a standalone plugin (`## Dependencies: RXPGuides`), updating `RX
 
 ## Validation
 
-Validates all 38 `.txt` guide files (headers, `#next` chaining, zones/coordinates, autocompleting objectives, IDs, skills, color codes), checks `RXPGuides_ForeverProfessions.toc`, and verifies the generated `.lua` files match `guides/`:
+Validates all 40 `.txt` guide files (headers, `#next` chaining, zones/coordinates, autocompleting objectives, IDs, skills, color codes), checks `RXPGuides_ForeverProfessions.toc`, and verifies the generated `.lua` files match `guides/`:
 
 ```bash
 python3 scripts/validate_guides.py
