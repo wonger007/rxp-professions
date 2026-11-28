@@ -72,6 +72,12 @@ Validates all 40 `.txt` guide files (headers, `#next` chaining, zones/coordinate
 python3 scripts/validate_guides.py
 ```
 
+The PriceLogger companion has its own tests:
+
+```bash
+python3 -m unittest discover -s PriceLogger
+```
+
 ## Forever Gold Assistant (`ForeverGoldAssistant/`)
 
 A standalone companion addon that reads live **TradeSkillMaster** prices in game and tells you what to do next: which recipe levels your profession most cheaply right now, what to craft and sell, which listings to buy, and what to farm. The guides above stay the route to follow; the Gold Assistant adds today's prices on your realm.
@@ -119,10 +125,46 @@ The **Strategy** button (top right) switches how prices are read and what counts
 
 The thresholds apply to **What to do** and **Market Deals**; **Craft Profit** lists every recipe TSM can price.
 
+### Price timing: when to buy and sell
+
+TSM only knows today's prices and long averages, not *when* things are usually cheap. The Gold Assistant keeps its own history: it reads TSM's cheapest listing (`DBMinBuyout`) as a share of the market value (`DBMarket`) for its built-in items plus everything your professions use and make, and adds it to a slot for the weekday and 4-hour block (your computer's local time). After about a week it says:
+
+- **In item tooltips** (What to do, Craft Profit, Top Farms, Market Deals): "Usually cheapest: Tuesday (-12%), in the morning (8-12) (-6%). Best time to buy." and when it is usually priciest. Until then it shows how many snapshots it still needs (14 over 7 days).
+- **At the top of What to do:** whether right now is usually a cheap time (buy) or a pricey one (sell), across all items.
+- **`/fga timing`:** the market-wide pattern in chat. `/fga timing reset` clears what the game saved for this realm.
+
+There are two ways the history is filled. Use both if you can:
+
+1. **In game, automatically:** a snapshot when you log in and when you leave the Auction House. It is skipped when TSM's data hasn't changed since the last one, so old prices aren't counted again under a new hour. This only learns the hours you play.
+2. **Around the clock, with the PriceLogger companion** (`PriceLogger/fga_price_logger.py`): the TSM Desktop App downloads your realm's prices about once an hour while it runs, even with WoW closed. The logger reads each download from `TradeSkillMaster_AppHelper/AppData.lua`, logs it at the time TSM downloaded it, keeps the full history in `~/.fga_price_history.json`, and writes it into the installed addon as `ForeverGoldAssistant/History.lua`. It only reads TSM's files. When the history comes from the logger, the in-game login snapshot is skipped, because that is the same download.
+
+#### Set up the PriceLogger (Windows)
+
+1. Install Python 3.8 or later from python.org (tick "Add python.exe to PATH"). It needs nothing else.
+2. Keep the TSM Desktop App running (it starts with Windows by default).
+3. Check it finds your data, changing nothing: open a Command Prompt in the `PriceLogger` folder and run
+
+   ```bat
+   python fga_price_logger.py --wow "C:\Program Files (x86)\World of Warcraft" --inspect
+   ```
+
+   It lists each realm price block with its download time and fields. If it reports missing fields or no `AppData.lua`, point `--wow` at the game version folder (for example `...\_classic_era_`).
+4. Run it once without `--inspect`, then make it run every hour, for example with Task Scheduler:
+
+   ```bat
+   schtasks /Create /SC HOURLY /TN "FGA price logger" /TR "pythonw \"C:\path\to\PriceLogger\fga_price_logger.py\" --wow \"C:\Program Files (x86)\World of Warcraft\""
+   ```
+
+   Or leave it running in a window with `--watch 30` (checks every 30 minutes).
+5. In game, `/reload` (or log in) to load the newest `History.lua`.
+
+Limits: it only learns while your PC is on and the TSM Desktop App is syncing; times are your PC's local time; each item needs 14 snapshots over 7 days before it shows a pattern, and patterns under 3% are treated as noise. Weekly events (raid resets, holidays) show up as weekday patterns, so a holiday week can skew them.
+
 ### Commands
 
 - `/fga` (or `/goldassistant`): open or close the window.
 - `/fga level`: the three cheapest skill-ups for the open profession, in chat.
 - `/fga scan`: the five most profitable crafts for the open profession, in chat.
 - `/fga strategy`: switch to the next strategy.
+- `/fga timing`: the usual cheapest and priciest times across all items, and what right now usually means. `/fga timing reset` clears the in-game history for this realm.
 - `/fga help`: the in-game instructions.
