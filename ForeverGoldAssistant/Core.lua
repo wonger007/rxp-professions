@@ -52,6 +52,8 @@ local function InitDB()
             ForeverGoldAssistantDB[k] = v
         end
     end
+    -- Never clear or replace ForeverGoldAssistantDB.history here: it is weeks of
+    -- price snapshots. Change its shape only through RepairHistory below.
     -- Settings from 1.0.0, replaced by strategies.
     ForeverGoldAssistantDB.priceSource = nil
     ForeverGoldAssistantDB.matSource = nil
@@ -695,16 +697,80 @@ local function RealmKey()
     return faction and (realm .. "-" .. faction) or realm, realm
 end
 
+-- The saved history's format. A later version must upgrade older history in
+-- RepairHistory, never drop it; an older version leaves newer history untouched.
+FGA.HISTORY_VERSION = 1
+
+local function FillNumbers(list, size)
+    if type(list) ~= "table" then list = {} end
+    for i = 1, size do
+        if type(list[i]) ~= "number" then list[i] = 0 end
+    end
+    return list
+end
+
+-- Fill in anything missing from a saved record without discarding what is there.
+local function RepairRecord(rec)
+    if type(rec) ~= "table" then return nil end
+    rec.ds, rec.dn = FillNumbers(rec.ds, 7), FillNumbers(rec.dn, 7)
+    rec.ts, rec.tn = FillNumbers(rec.ts, 6), FillNumbers(rec.tn, 6)
+    if type(rec.n) ~= "number" then
+        rec.n = 0
+        for i = 1, 7 do rec.n = rec.n + rec.dn[i] end
+    end
+    if type(rec.f) ~= "number" then rec.f = type(rec.l) == "number" and rec.l or 0 end
+    if type(rec.l) ~= "number" then rec.l = rec.f end
+    return rec
+end
+
+-- Run once at load. Returns false when the history was saved by a newer version.
+local function RepairHistory(db)
+    if type(db.history) ~= "table" then
+        db.history = { version = FGA.HISTORY_VERSION }
+    end
+    local h = db.history
+    if type(h.version) ~= "number" then h.version = 1 end -- 1.2.0 saved no version
+    if h.version > FGA.HISTORY_VERSION then
+        return false
+    end
+    if type(h.realms) ~= "table" then h.realms = {} end
+    if type(h.watch) ~= "table" then h.watch = {} end
+    for _, store in pairs(h.realms) do
+        if type(store) == "table" then
+            if type(store.items) ~= "table" then store.items = {} end
+            if type(store.samples) ~= "number" then store.samples = 0 end
+            if type(store.last) ~= "number" then store.last = 0 end
+            for _, rec in pairs(store.items) do RepairRecord(rec) end
+        end
+    end
+    h.version = FGA.HISTORY_VERSION
+    return true
+end
+FGA.RepairHistory = RepairHistory
+
 local function HistoryStore()
     local db = FGA.db
     if not db then return nil end
-    if type(db.history) ~= "table" then db.history = {} end
+    if type(db.history) ~= "table" or FGA.historyNewer == nil then
+        FGA.historyNewer = not RepairHistory(db)
+    end
     local h = db.history
-    h.realms = h.realms or {}
-    h.watch = h.watch or {}
+    if FGA.historyNewer then
+        return nil, nil, h -- read-only: saved by a newer version of the addon
+    end
     local key = RealmKey()
-    h.realms[key] = h.realms[key] or { items = {}, samples = 0, last = 0 }
+    if type(h.realms[key]) ~= "table" then
+        h.realms[key] = { items = {}, samples = 0, last = 0 }
+    end
     return h.realms[key], h
+end
+
+-- Read access works even when the history is read-only.
+local function ReadableStore()
+    local store, _, readOnly = HistoryStore()
+    if store then return store end
+    local realms = readOnly and readOnly.realms
+    return type(realms) == "table" and type(realms[RealmKey()]) == "table" and realms[RealmKey()] or nil
 end
 
 -- The companion's history for this realm: TSM names realms "Realm-Faction" or "Realm".
@@ -776,7 +842,9 @@ end
 function FGA.RecordSnapshot(reason)
     if not FGA.IsTSMReady() then return false, "TSM not loaded" end
     local store = HistoryStore()
-    if not store then return false, "not loaded yet" end
+    if not store then
+        return false, FGA.historyNewer and "saved by a newer version" or "not loaded yet"
+    end
     local t = Now()
     if t - (store.last or 0) < SNAPSHOT_GAP then return false, "too soon" end
     if reason == "login" and ImportedRealm() then
@@ -812,18 +880,21 @@ function FGA.RecordSnapshot(reason)
     return true, #prices
 end
 
+-- The only way in-game history is deleted: /fga timing reset, for this realm only.
 function FGA.ResetTiming()
     local _, h = HistoryStore()
-    if h then h.realms[RealmKey()] = nil end
+    if not h then return false end
+    h.realms[RealmKey()] = nil
+    return true
 end
 
 -- In-game and companion records for one item, added together.
 local function MergedRecord(id)
     local recs = {}
-    local store = HistoryStore()
-    if store and store.items[id] then table.insert(recs, store.items[id]) end
+    local store = ReadableStore()
+    if store and type(store.items) == "table" and type(store.items[id]) == "table" then table.insert(recs, store.items[id]) end
     local imported = ImportedRealm()
-    if imported and imported.items and imported.items[id] then table.insert(recs, imported.items[id]) end
+    if imported and type(imported.items) == "table" and RepairRecord(imported.items[id]) then table.insert(recs, imported.items[id]) end
     if #recs == 0 then return nil end
     if #recs == 1 then return recs[1] end
     local m = NewRecord(math.min(recs[1].f, recs[2].f))
@@ -880,8 +951,8 @@ end
 -- Market-wide timing: every item with enough history, compared with its own average.
 function FGA.GetMarketTiming()
     local ids = {}
-    local store = HistoryStore()
-    if store then for id in pairs(store.items) do ids[id] = true end end
+    local store = ReadableStore()
+    if store and type(store.items) == "table" then for id in pairs(store.items) do ids[id] = true end end
     local imported = ImportedRealm()
     if imported and imported.items then for id in pairs(imported.items) do ids[id] = true end end
     local ds, dn, ts, tn = { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }
@@ -968,6 +1039,8 @@ local function RequestItemData()
     end
 end
 
+local CHAT_PREFIX = "|cffffd100Forever Gold Assistant:|r "
+
 local eventFrame = CreateFrame("Frame")
 eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("TRADE_SKILL_SHOW")
@@ -1003,6 +1076,10 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1)
 
     if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
         InitDB()
+        FGA.historyNewer = not RepairHistory(FGA.db)
+        if FGA.historyNewer then
+            print(CHAT_PREFIX .. "Your saved price timing comes from a newer version of this addon. It is kept unchanged, and nothing new is saved until you update.")
+        end
         RequestItemData()
     elseif FGA.frame and FGA.frame:IsShown() and FGA.Refresh and FGA.TabUsesProfession and FGA.TabUsesProfession() then
         if event == "TRADE_SKILL_SHOW" or event == "CRAFT_SHOW" or event == "TRADE_SKILL_CLOSE" or event == "CRAFT_CLOSE" then
@@ -1017,8 +1094,6 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1)
         end
     end
 end)
-
-local CHAT_PREFIX = "|cffffd100Forever Gold Assistant:|r "
 
 local HELP_LINES = {
     "|cffffd100Forever Gold Assistant|r: live gold and levelling advice from TradeSkillMaster prices.",
@@ -1073,8 +1148,11 @@ SlashCmdList["FOREVERGOLDASSISTANT"] = function(msg)
         print("  Hover an item in the window for its own best times.")
         return
     elseif cmd == "timing reset" then
-        FGA.ResetTiming()
-        print(CHAT_PREFIX .. "Cleared the price timing saved in game for this realm. (History from the PriceLogger companion stays until it next runs.)")
+        if FGA.ResetTiming() then
+            print(CHAT_PREFIX .. "Cleared the price timing saved in game for this realm. The PriceLogger companion's history is kept.")
+        else
+            print(CHAT_PREFIX .. "Nothing cleared: this history was saved by a newer version of Forever Gold Assistant. Update the addon first.")
+        end
         return
     elseif cmd == "scan" then
         local rows, err = FGA.ScanOpenProfessions()

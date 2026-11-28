@@ -118,6 +118,55 @@ class RunTest(unittest.TestCase):
             logger.run_once(root, state_path, True, False, out.append)
             self.assertEqual(state_path.read_text(), before)
 
+    def setup_wow(self, d, t):
+        root = pathlib.Path(d) / "World of Warcraft"
+        flavor = root / "_classic_era_"
+        (flavor / logger.APPDATA_REL).parent.mkdir(parents=True)
+        (flavor / logger.APPDATA_REL).write_text(appdata([("AUCTIONDB_REALM_DATA", "R", t, [["i:1", 80, 1, 100]])]))
+        return root, flavor
+
+    def test_damaged_or_newer_history_left_untouched(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, _ = self.setup_wow(d, 1700000000)
+            state_path = pathlib.Path(d) / "state.json"
+            for content, words in (('{"realms": {"R": {', "can't be read"),
+                                   ('{"version": 99, "realms": {}}', "newer price logger"),
+                                   ('[1, 2]', "isn't a price history")):
+                state_path.write_text(content)
+                out = []
+                self.assertEqual(logger.run_once(root, state_path, False, False, out.append), 2)
+                self.assertEqual(state_path.read_text(), content)
+                self.assertIn(words, out[0])
+
+    def test_first_release_history_upgraded_and_kept(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, _ = self.setup_wow(d, 1700003600)
+            state_path = pathlib.Path(d) / "state.json"
+            old = {"realms": {"Old": {"last": 5, "samples": 3, "items": {"7": logger.new_record(5)}}}}
+            state_path.write_text(json.dumps(old))
+            logger.run_once(root, state_path, False, False, lambda *_: None)
+            state = json.loads(state_path.read_text())
+            self.assertEqual(state["version"], logger.STATE_VERSION)
+            self.assertEqual(state["realms"]["Old"], old["realms"]["Old"])
+            self.assertIn("R", state["realms"])
+            backups = list(logger.backup_dir(state_path).glob("history-*.json"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(json.loads(backups[0].read_text()), old)
+
+    def test_backups_rotate_and_include_ingame_history(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, flavor = self.setup_wow(d, 1700000000)
+            saved = flavor / "WTF/Account/ME/SavedVariables"
+            saved.mkdir(parents=True)
+            (saved / "ForeverGoldAssistant.lua").write_text("ForeverGoldAssistantDB = {}")
+            state_path = pathlib.Path(d) / "state.json"
+            for i in range(14):
+                (flavor / logger.APPDATA_REL).write_text(appdata([("AUCTIONDB_REALM_DATA", "R", 1700000000 + i * 3600, [["i:1", 80, 1, 100]])]))
+                logger.run_once(root, state_path, False, False, lambda *_: None)
+            folder = logger.backup_dir(state_path)
+            self.assertEqual(len(list(folder.glob("history-*.json"))), logger.KEEP_BACKUPS)
+            self.assertEqual(len(list(folder.glob("ingame-_classic_era_-ME-*.lua"))), 1)  # unchanged, copied once
+
     def test_missing_appdata_explains(self):
         with tempfile.TemporaryDirectory() as d:
             out = []

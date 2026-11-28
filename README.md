@@ -158,6 +158,8 @@ There are two ways the history is filled. Use both if you can:
    Or leave it running in a window with `--watch 30` (checks every 30 minutes).
 5. In game, `/reload` (or log in) to load the newest `History.lua`.
 
+**Your history is kept through updates.** The logger's history lives in your user folder (`.fga_price_history.json`), not in the addon or `PriceLogger` folder, so replacing either never touches it. Each run keeps the last 10 versions of it, plus copies of the addon's in-game history (WoW rewrites that at every logout), in `.fga_price_history_backups/` next to it. If the file is damaged, or was saved by a newer logger, it is left untouched and nothing is logged until you fix it; the message says how. Reinstalling the addon puts back an empty `History.lua`, which the logger rewrites in full on its next run. In game, updates of the addon upgrade the saved history instead of clearing it; only `/fga timing reset` deletes it, for the current realm.
+
 Limits: it only learns while your PC is on and the TSM Desktop App is syncing; times are your PC's local time; each item needs 14 snapshots over 7 days before it shows a pattern, and patterns under 3% are treated as noise. Weekly events (raid resets, holidays) show up as weekday patterns, so a holiday week can skew them.
 
 ### Commands

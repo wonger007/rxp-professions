@@ -8,6 +8,8 @@ installed Forever Gold Assistant as History.lua. In game, the addon then knows w
 items are usually cheapest and priciest, even for hours you weren't playing.
 
 Only the Python standard library is used. It reads TSM's files and never changes them.
+Its full history is kept in ~/.fga_price_history.json, with the last 10 versions of
+it (and of the addon's in-game history) in ~/.fga_price_history_backups/.
 
     python fga_price_logger.py --wow "C:\\Program Files (x86)\\World of Warcraft"
     python fga_price_logger.py --wow "..." --watch 30     # keep running, check every 30 min
@@ -21,6 +23,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import sys
 import time
 
@@ -28,7 +31,11 @@ APPDATA_REL = pathlib.Path("Interface/AddOns/TradeSkillMaster_AppHelper/AppData.
 ADDON_REL = pathlib.Path("Interface/AddOns/ForeverGoldAssistant")
 MIN_FIELDS = ("minBuyout",)
 MARKET_FIELDS = ("marketValue", "marketValueRecent", "marketvalue")
+# The full history lives outside the addon and this script's folder, so updating
+# or reinstalling either never touches it. Never change this default path.
 DEFAULT_STATE = pathlib.Path.home() / ".fga_price_history.json"
+STATE_VERSION = 1  # a later version upgrades older files in load_state, never drops them
+KEEP_BACKUPS = 10
 LOAD_DATA_RE = re.compile(r'LoadData\(\s*"([^"]+)"\s*,\s*"([^"]*)"\s*,\s*\[(=*)\[(.*?)\]\3\]\s*\)', re.S)
 
 
@@ -231,10 +238,54 @@ def add_block(state: dict, block: dict) -> bool:
     return True
 
 
+class StateError(Exception):
+    """The history file can't be used as it is; it is left untouched."""
+
+
+def backup_dir(state_path: pathlib.Path) -> pathlib.Path:
+    return state_path.with_name(state_path.stem + "_backups")
+
+
 def load_state(path: pathlib.Path) -> dict:
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return {"realms": {}}
+    if not path.exists():
+        return {"version": STATE_VERSION, "realms": {}}
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as err:
+        raise StateError(f"{path} can't be read ({err}). It was left untouched and nothing was logged. "
+                         f"Copy the newest file from {backup_dir(path)} over it, or move it away to start a new history.")
+    if not isinstance(state, dict) or not isinstance(state.get("realms", {}), dict):
+        raise StateError(f"{path} isn't a price history. It was left untouched and nothing was logged.")
+    version = state.get("version", 1)  # the first release saved no version
+    if not isinstance(version, int) or version > STATE_VERSION:
+        raise StateError(f"{path} was saved by a newer price logger (format {version}). It was left untouched; "
+                         "update fga_price_logger.py and run it again.")
+    state["version"] = STATE_VERSION
+    state.setdefault("realms", {})
+    for realm in state["realms"].values():
+        realm.setdefault("last", 0)
+        realm.setdefault("samples", 0)
+        realm.setdefault("items", {})
+    return state
+
+
+def keep_backup(source: pathlib.Path, folder: pathlib.Path, prefix: str) -> None:
+    """Copy source into folder unless the newest copy is identical; keep the newest KEEP_BACKUPS."""
+    if not source.exists():
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    copies = sorted(folder.glob(prefix + "-*" + source.suffix))
+    if copies and copies[-1].read_bytes() == source.read_bytes():
+        return
+    stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    shutil.copy2(source, folder / f"{prefix}-{stamp}{source.suffix}")
+    for old in sorted(folder.glob(prefix + "-*" + source.suffix))[:-KEEP_BACKUPS]:
+        old.unlink()
+
+
+def save_state(path: pathlib.Path, state: dict) -> None:
+    keep_backup(path, backup_dir(path), "history")
+    write_atomic(path, json.dumps(state, separators=(",", ":")))
 
 
 def write_atomic(path: pathlib.Path, text: str) -> None:
@@ -298,9 +349,18 @@ def run_once(wow: pathlib.Path, state_path: pathlib.Path, inspect: bool, export_
         out(f"No TradeSkillMaster_AppHelper/AppData.lua found under {wow}. Point --wow at your World of Warcraft folder "
             "(or a game version folder such as _classic_era_), and check the TSM Desktop App is set up.")
         return 1
-    state = load_state(state_path)
+    try:
+        state = load_state(state_path)
+    except StateError as err:
+        out(str(err))
+        return 2
     status = 0
     for flavor in flavors:
+        if not inspect:
+            # The addon's own snapshots (SavedVariables) are copied too: WoW rewrites that file at every logout.
+            for saved in sorted((flavor / "WTF" / "Account").glob("*/SavedVariables/ForeverGoldAssistant.lua")):
+                account = saved.parent.parent.name
+                keep_backup(saved, backup_dir(state_path), f"ingame-{flavor.name}-{account}")
         blocks = read_appdata(flavor / APPDATA_REL)
         out(f"{flavor.name}: {len(blocks)} realm price blocks in AppData.lua")
         added = 0
@@ -326,7 +386,7 @@ def run_once(wow: pathlib.Path, state_path: pathlib.Path, inspect: bool, export_
         else:
             out(f"  Forever Gold Assistant is not installed in {addon}; history kept in {state_path} only")
     if not inspect:
-        write_atomic(state_path, json.dumps(state, separators=(",", ":")))
+        save_state(state_path, state)
     return status
 
 
