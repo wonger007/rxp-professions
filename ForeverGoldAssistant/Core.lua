@@ -122,7 +122,9 @@ local function ScanTradeSkillWindow(sellSource, matSource)
                 local itemLink = GetTradeSkillItemLink(i)
                 if itemLink then
                     local minMade, maxMade = GetTradeSkillNumMade(i)
-                    local avgMade = ((minMade or 1) + (maxMade or minMade or 1)) / 2
+                    minMade = (minMade and minMade >= 1) and minMade or 1
+                    maxMade = (maxMade and maxMade >= minMade) and maxMade or minMade
+                    local avgMade = (minMade + maxMade) / 2
                     local sellEach = FGA.GetPrice(itemLink, sellSource)
                     if sellEach then
                         local gross = math.floor(sellEach * avgMade + 0.5)
