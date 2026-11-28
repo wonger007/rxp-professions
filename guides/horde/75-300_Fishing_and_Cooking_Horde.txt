@@ -26,9 +26,11 @@ step
     .goto Undercity,62.3,43.1,-1
     >>Buy |cRXP_LOOT_Recipe: Bristle Whisker Catfish|r from |cRXP_FRIENDLY_Naal Mistrunner|r in Thunder Bluff or |cRXP_FRIENDLY_Ronald Burch|r in Undercity
     *Also buy |cRXP_LOOT_Recipe: Longjaw Mud Snapper|r (Naal Mistrunner in Thunder Bluff / Lizbeth Cromwell in Undercity) and |cRXP_LOOT_Recipe: Brilliant Smallfish|r (Sewa Mistrunner in Thunder Bluff) if you don't have them yet
-    *Nobody sells these recipes in Orgrimmar — use Thunder Bluff or the Auction House
+    *Nobody sells these recipes in Orgrimmar — use Thunder Bluff, Undercity, or the Auction House
     .buy 6330,1 >>Buy Recipe: Bristle Whisker Catfish
-    .collect 6330,1 >>Have Recipe: Bristle Whisker Catfish (needed for Cooking 100-175)
+    .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper (if needed)
+    .buy 6325,1 >>Buy Recipe: Brilliant Smallfish (if needed, Thunder Bluff)
+    +Buy (or already know) the Cooking recipes needed for 1-175
     .target Naal Mistrunner
     .target Ronald Burch
     .skill cooking,175,1
@@ -68,7 +70,7 @@ step
     >>Learn |cRXP_LOOT_Recipe: Longjaw Mud Snapper|r and cook all your |cRXP_LOOT_Raw Longjaw Mud Snapper|r
     *Don't worry if you don't hit 100 yet — you will catch more Raw Longjaw Mud Snapper in Stonetalon Mountains
     .use 6328
-    .skill cooking,100 >>Level Cooking toward 100 with Longjaw Mud Snapper
+    +Cook all your Raw Longjaw Mud Snapper (toward Cooking 100)
 
 -- ============================================================================
 -- Fishing (130-205) and Cooking (100-175)
@@ -136,7 +138,7 @@ step
     >>Learn |cRXP_LOOT_Recipe: Bristle Whisker Catfish|r and cook all your |cRXP_LOOT_Raw Bristle Whisker Catfish|r
     *Don't worry if you stop slightly short of 175 — you will catch more Raw Bristle Whisker Catfish in Dustwallow Marsh
     .use 6330
-    .skill cooking,175 >>Level Cooking to 175 with Bristle Whisker Catfish
+    +Cook all your Raw Bristle Whisker Catfish (toward Cooking 175)
 
 -- ============================================================================
 -- Artisan Fishing Quest (Fishing 205-225 & Nat Pagle)
