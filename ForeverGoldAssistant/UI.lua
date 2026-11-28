@@ -4,12 +4,13 @@ local VISIBLE_ROWS = 14
 local ROW_HEIGHT = 22
 
 FGA.TABS = {
+    { key = "plan", label = "What to do" },
     { key = "level", label = "Level up" },
     { key = "craft", label = "Craft Profit" },
     { key = "farms", label = "Top Farms" },
     { key = "deals", label = "Market Deals" },
 }
-FGA.activeTab = "level"
+FGA.activeTab = "plan"
 local currentRows = {}
 local filteredRows = {}
 local scrollOffset = 0
@@ -18,7 +19,7 @@ local lastSkill = nil
 
 -- Tabs whose results depend on the open profession window.
 function FGA.TabUsesProfession()
-    return FGA.activeTab == "level" or FGA.activeTab == "craft"
+    return FGA.activeTab == "plan" or FGA.activeTab == "level" or FGA.activeTab == "craft"
 end
 
 local function FilterRows()
@@ -26,10 +27,15 @@ local function FilterRows()
     local query = FGA.searchBox and (FGA.searchBox:GetText() or ""):lower() or ""
     local onlyProf = FGA.db and FGA.db.onlyProfitable
     for _, row in ipairs(currentRows) do
-        local nameMatch = (query == "") or (row.name and row.name:lower():find(query, 1, true)) or (row.extra and row.extra:lower():find(query, 1, true))
-        local profitMatch = (not onlyProf) or (FGA.activeTab ~= "craft" and FGA.activeTab ~= "deals") or (row.profit and row.profit > 0)
-        if nameMatch and profitMatch then
+        if FGA.activeTab == "plan" then
+            -- The plan is short and ordered: show it whole.
             table.insert(filteredRows, row)
+        else
+            local nameMatch = (query == "") or (row.name and row.name:lower():find(query, 1, true)) or (row.extra and row.extra:lower():find(query, 1, true))
+            local profitMatch = (not onlyProf) or (FGA.activeTab ~= "craft" and FGA.activeTab ~= "deals") or (row.profit and row.profit > 0)
+            if nameMatch and profitMatch then
+                table.insert(filteredRows, row)
+            end
         end
     end
     scrollOffset = 0
@@ -44,7 +50,15 @@ local function RenderRows()
     for i = 1, VISIBLE_ROWS do
         local rowFrame = FGA.rows[i]
         local data = filteredRows[i + scrollOffset]
-        if data then
+        if data and (data.header or data.note) then
+            rowFrame.data = data
+            rowFrame.nameText:SetText(data.header and ("|cffffd100" .. data.name .. "|r") or ("|cff9d9d9d" .. data.name .. "|r"))
+            rowFrame.costText:SetText("")
+            rowFrame.sellText:SetText("")
+            rowFrame.profitText:SetText("")
+            rowFrame.marginText:SetText("")
+            rowFrame:Show()
+        elseif data then
             rowFrame.data = data
             local nameText = data.link or data.name or "Unknown"
             if FGA.activeTab == "craft" and data.extra and data.extra ~= "" then
@@ -55,7 +69,12 @@ local function RenderRows()
             rowFrame.nameText:SetText(nameText)
             rowFrame.costText:SetText(FGA.FormatMoney(data.cost))
             rowFrame.sellText:SetText(FGA.FormatMoney(data.sell))
-            if FGA.activeTab == "level" then
+            if FGA.activeTab == "plan" then
+                rowFrame.nameText:SetText("   " .. nameText)
+                rowFrame.costText:SetText(data.cost and FGA.FormatMoney(data.cost) or "")
+                rowFrame.profitText:SetText(FGA.FormatMoney(data.profit))
+                rowFrame.marginText:SetText(data.tag or "")
+            elseif FGA.activeTab == "level" then
                 if data.perPoint <= 0 then
                     rowFrame.profitText:SetText("|cff44ff44gain|r " .. FGA.FormatMoney(-data.perPoint))
                 else
@@ -84,6 +103,9 @@ local function RenderRows()
         local first = total > 0 and (scrollOffset + 1) or 0
         local last = math.min(scrollOffset + VISIBLE_ROWS, total)
         local prefix = ""
+        if FGA.activeTab == "plan" then
+            prefix = "Hover a step for what to do.   "
+        end
         if FGA.activeTab == "level" and lastSkill and lastSkill.name and lastSkill.rank then
             prefix = string.format("%s %d/%d   ", lastSkill.name, lastSkill.rank, lastSkill.maxRank or 0)
         end
@@ -123,7 +145,13 @@ function FGA.Refresh()
 
     local rows, err
     lastSkill = nil
-    if FGA.activeTab == "level" then
+    if FGA.activeTab == "plan" then
+        rows, err = FGA.BuildPlan()
+        FGA.col2Header:SetText("Spend")
+        FGA.col3Header:SetText("Get Back")
+        FGA.col4Header:SetText("Profit")
+        FGA.col5Header:SetText("Note")
+    elseif FGA.activeTab == "level" then
         rows, err, lastSkill = FGA.ScanLevelUp()
         FGA.col2Header:SetText("Mat Cost")
         FGA.col3Header:SetText("Sells Back")
@@ -317,7 +345,7 @@ local function CreateUI()
         row.marginText = MakeCell(602, 64, "RIGHT")
 
         row:SetScript("OnEnter", function(self)
-            if self.data then
+            if self.data and not (self.data.header or self.data.note) then
                 GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                 if self.data.link then
                     GameTooltip:SetHyperlink(self.data.link)
@@ -336,7 +364,7 @@ local function CreateUI()
         end)
         row:SetScript("OnLeave", function() GameTooltip:Hide() end)
         row:SetScript("OnClick", function(self)
-            if not (IsShiftKeyDown() and self.data) then return end
+            if not (IsShiftKeyDown() and self.data) or self.data.header or self.data.note then return end
             -- The link may be missing if the item wasn't cached when the scan ran.
             local link = self.data.link or (self.data.id and select(2, GetItemInfo(self.data.id)))
             if link then

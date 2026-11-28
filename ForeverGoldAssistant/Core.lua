@@ -542,6 +542,117 @@ function FGA.ScanMarketDeals()
     return results, nil
 end
 
+-- "What to do": turn the live scans into a short, numbered list of actions,
+-- filtered by the current strategy. Section headers and notes are rows too.
+local PLAN_PER_SECTION = 3
+
+function FGA.BuildPlan()
+    if not FGA.IsTSMReady() then
+        return {}, "TradeSkillMaster (TSM_API) is not loaded. Install and enable TradeSkillMaster, then /reload."
+    end
+    local strategy = FGA.GetStrategy()
+    local money = FGA.FormatMoney
+    local rows = {}
+    local step = 0
+
+    local function header(title)
+        step = step + 1
+        table.insert(rows, { header = true, name = string.format("%d. %s", step, title) })
+    end
+    local function note(text)
+        table.insert(rows, { note = true, name = text })
+    end
+
+    local professionOpen = OpenWindowApi() ~= nil
+    if professionOpen then
+        local levelRows, levelErr, skill = FGA.ScanLevelUp()
+        local skillName = skill and skill.name or "your profession"
+        if #levelRows > 0 then
+            header("Level up " .. skillName .. ": make the cheapest skill-up")
+            for i = 1, math.min(PLAN_PER_SECTION, #levelRows) do
+                local r = levelRows[i]
+                local perPoint = r.perPoint <= 0 and ("you gain " .. money(-r.perPoint)) or ("about " .. money(r.perPoint))
+                table.insert(rows, {
+                    name = r.name, link = r.link,
+                    cost = r.cost, sell = r.sell, profit = r.sell - r.cost,
+                    tag = r.extra,
+                    hint = string.format("Make %s until it turns green or grey, then Scan again: %s per skill point. Spend and Get Back are per craft.", r.name, perPoint),
+                })
+            end
+        elseif levelErr then
+            header("Level up " .. skillName)
+            note(levelErr)
+        end
+
+        local crafts = FGA.ScanOpenProfessions()
+        local good = {}
+        for _, r in ipairs(crafts) do
+            if r.profit > 0 and r.margin >= strategy.minMarginPct then
+                table.insert(good, r)
+            end
+        end
+        if #good > 0 then
+            header("Craft and sell (at least " .. strategy.minMarginPct .. "% profit)")
+            for i = 1, math.min(PLAN_PER_SECTION, #good) do
+                local r = good[i]
+                table.insert(rows, {
+                    name = r.name, link = r.link,
+                    cost = r.cost, sell = r.sell, profit = r.profit,
+                    tag = string.format("+%.0f%%", r.margin),
+                    hint = string.format("Buy the materials for about %s, craft it, and post it on the Auction House: you get about %s back after the cut.", money(r.cost), money(r.sell)),
+                })
+            end
+        end
+    end
+
+    local deals = FGA.ScanMarketDeals()
+    local goodDeals = {}
+    for _, r in ipairs(deals) do
+        if r.profit > 0 then
+            table.insert(goodDeals, r)
+        end
+    end
+    if #goodDeals > 0 then
+        header("Buy cheap listings")
+        for i = 1, math.min(PLAN_PER_SECTION, #goodDeals) do
+            local r = goodDeals[i]
+            local hint
+            if r.extra == "VENDOR" then
+                hint = string.format("Buy every listing at or below %s and sell it to any vendor for %s.", money(r.cost), money(r.sell))
+            else
+                hint = string.format("Buy listings at or below %s and relist near the market price: about %s back after the cut.", money(r.cost), money(r.sell))
+            end
+            table.insert(rows, {
+                name = r.name, link = r.link, id = r.id,
+                cost = r.cost, sell = r.sell, profit = r.profit,
+                tag = r.extra, hint = hint,
+            })
+        end
+    end
+
+    local farms = FGA.ScanFarms()
+    if #farms > 0 then
+        header("Farm and sell")
+        for i = 1, math.min(PLAN_PER_SECTION, #farms) do
+            local r = farms[i]
+            table.insert(rows, {
+                name = r.name, link = r.link, id = r.id,
+                sell = r.sell, profit = r.sell,
+                tag = r.category,
+                hint = string.format("Where: %s. Worth about %s each after the cut.", r.extra or "see Top Farms", money(r.sell)),
+            })
+        end
+    end
+
+    if not professionOpen then
+        table.insert(rows, 1, { note = true, name = "Open a profession window to add level-up and crafting steps." })
+    end
+    if step == 0 then
+        return {}, string.format("Nothing worth doing under %s right now. Try another strategy, or visit the Auction House so TSM has fresh prices.", strategy.name)
+    end
+    return rows, nil
+end
+
 -- Ask the client to cache the curated items at login, so names, links and vendor
 -- prices are known by the first scan instead of only after a tooltip loads them.
 local function RequestItemData()
