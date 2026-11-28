@@ -162,6 +162,9 @@ local function ScanTradeSkillWindow(sellSource, matSource)
             end
         end
         table.sort(results, function(a, b) return a.profit > b.profit end)
+        if #results == 0 then
+            return results, "TSM has no prices yet for what this profession makes. Visit the Auction House or sync the TSM Desktop App, then Scan again."
+        end
         return results, nil
     end
     return nil
@@ -171,12 +174,18 @@ end
 local function ScanCraftWindow(sellSource, matSource)
     local results = {}
     local numCrafts = GetNumCrafts and GetNumCrafts() or 0
+    local madeItems = false
     if numCrafts > 0 then
         for i = 1, numCrafts do
             local name, _, craftType = GetCraftInfo(i)
             if name and craftType ~= "header" then
                 local itemLink = GetCraftItemLink and GetCraftItemLink(i)
+                -- Enchants on gear return an enchant link, not an item, and can't be sold.
+                if itemLink and not itemLink:find("item:", 1, true) then
+                    itemLink = nil
+                end
                 if itemLink then
+                    madeItems = true
                     local sellEach = FGA.GetPrice(itemLink, sellSource)
                     if sellEach then
                         local netSell = ApplyAHCut(sellEach)
@@ -215,6 +224,11 @@ local function ScanCraftWindow(sellSource, matSource)
             end
         end
         table.sort(results, function(a, b) return a.profit > b.profit end)
+        if not madeItems then
+            return results, "Enchants on gear can't be sold, so there is nothing to price here. Oils and rods do show up once you know them; or try Top Farms."
+        elseif #results == 0 then
+            return results, "TSM has no prices yet for what this profession makes. Visit the Auction House or sync the TSM Desktop App, then Scan again."
+        end
         return results, nil
     end
     return nil
