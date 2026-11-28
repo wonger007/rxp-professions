@@ -112,16 +112,8 @@ local function GetReagentPrice(reagentLink, matSource)
     return ahPrice or vendorPrice or FGA.GetPrice(reagentLink, "DBMarket")
 end
 
--- Scan currently open TradeSkill (or Craft for Classic Enchanting) window.
-function FGA.ScanOpenProfessions()
+local function ScanTradeSkillWindow(sellSource, matSource)
     local results = {}
-    if not FGA.IsTSMReady() then
-        return results, "TradeSkillMaster (TSM_API) is not loaded."
-    end
-
-    local sellSource = FGA.db.priceSource or "DBMinBuyout"
-    local matSource = FGA.db.matSource or sellSource
-
     local numTradeSkills = GetNumTradeSkills and GetNumTradeSkills() or 0
     if numTradeSkills > 0 then
         for i = 1, numTradeSkills do
@@ -172,8 +164,12 @@ function FGA.ScanOpenProfessions()
         table.sort(results, function(a, b) return a.profit > b.profit end)
         return results, nil
     end
+    return nil
+end
 
-    -- Fallback for Classic Enchanting CraftFrame
+-- Classic Enchanting uses the CraftFrame instead of the TradeSkill window.
+local function ScanCraftWindow(sellSource, matSource)
+    local results = {}
     local numCrafts = GetNumCrafts and GetNumCrafts() or 0
     if numCrafts > 0 then
         for i = 1, numCrafts do
@@ -221,8 +217,31 @@ function FGA.ScanOpenProfessions()
         table.sort(results, function(a, b) return a.profit > b.profit end)
         return results, nil
     end
+    return nil
+end
 
-    return results, "Open any Profession window (Alchemy, Cooking, Enchanting, etc.) and click Scan."
+-- Scan the open TradeSkill (or Classic Enchanting Craft) window. The window that
+-- opened last is scanned first, because the other one's count can stay cached.
+function FGA.ScanOpenProfessions()
+    if not FGA.IsTSMReady() then
+        return {}, "TradeSkillMaster (TSM_API) is not loaded."
+    end
+
+    local sellSource = FGA.db.priceSource or "DBMinBuyout"
+    local matSource = FGA.db.matSource or sellSource
+
+    local scans = { ScanTradeSkillWindow, ScanCraftWindow }
+    if FGA.openWindow == "craft" then
+        scans = { ScanCraftWindow, ScanTradeSkillWindow }
+    end
+    for _, scan in ipairs(scans) do
+        local results, err = scan(sellSource, matSource)
+        if results then
+            return results, err
+        end
+    end
+
+    return {}, "Open any Profession window (Alchemy, Cooking, Enchanting, etc.) and click Scan."
 end
 
 -- Scan curated farmable items against live TSM realm prices.
@@ -306,7 +325,18 @@ local eventFrame = CreateFrame("Frame")
 eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("TRADE_SKILL_SHOW")
 eventFrame:RegisterEvent("CRAFT_SHOW")
+eventFrame:RegisterEvent("TRADE_SKILL_CLOSE")
+eventFrame:RegisterEvent("CRAFT_CLOSE")
 eventFrame:SetScript("OnEvent", function(_, event, arg1)
+    if event == "TRADE_SKILL_SHOW" then
+        FGA.openWindow = "trade"
+    elseif event == "CRAFT_SHOW" then
+        FGA.openWindow = "craft"
+    elseif (event == "TRADE_SKILL_CLOSE" and FGA.openWindow == "trade")
+        or (event == "CRAFT_CLOSE" and FGA.openWindow == "craft") then
+        FGA.openWindow = nil
+    end
+
     if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
         InitDB()
     elseif (event == "TRADE_SKILL_SHOW" or event == "CRAFT_SHOW") and FGA.frame and FGA.frame:IsShown() then
