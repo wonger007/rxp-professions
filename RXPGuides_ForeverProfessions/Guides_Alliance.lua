@@ -7,7 +7,7 @@ if not RXPGuides or not RXPGuides.RegisterGuide then return end
 -- Source: guides/alliance/00_Camping_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Camping
 #guideKind profession
@@ -58,7 +58,7 @@ step
 -- Source: guides/alliance/00_Library_Books_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Library Books
 #guideKind profession
@@ -260,7 +260,7 @@ step
 -- Source: guides/alliance/01-300_Alchemy_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Alchemy
 #guideKind profession
@@ -376,7 +376,7 @@ step
 -- Source: guides/alliance/01-300_Blacksmithing_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Blacksmithing
 #guideKind profession
@@ -478,7 +478,7 @@ step
 -- Source: guides/alliance/01-300_Cooking_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Cooking
 #guideKind profession
@@ -573,7 +573,7 @@ step
 -- Source: guides/alliance/01-300_Enchanting_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Enchanting
 #guideKind profession
@@ -698,7 +698,7 @@ step
 -- Source: guides/alliance/01-300_Engineering_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Engineering
 #guideKind profession
@@ -802,7 +802,7 @@ step
 -- Source: guides/alliance/01-300_First_Aid_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup First Aid
 #guideKind profession
@@ -891,7 +891,7 @@ step
 -- Source: guides/alliance/01-300_Fishing_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing
 #guideKind profession
@@ -989,7 +989,7 @@ step
 -- Source: guides/alliance/01-300_Herbalism_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Herbalism
 #guideKind profession
@@ -1083,7 +1083,7 @@ step
 -- Source: guides/alliance/01-300_Leatherworking_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Leatherworking
 #guideKind profession
@@ -1190,7 +1190,7 @@ step
 -- Source: guides/alliance/01-300_Lockpicking_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Lockpicking
 #guideKind profession
@@ -1221,7 +1221,7 @@ step
 -- Source: guides/alliance/01-300_Mining_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Mining
 #guideKind profession
@@ -1315,7 +1315,7 @@ step
 -- Source: guides/alliance/01-300_Skinning_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Skinning
 #guideKind profession
@@ -1409,7 +1409,7 @@ step
 -- Source: guides/alliance/01-300_Tailoring_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Tailoring
 #guideKind profession
@@ -1517,7 +1517,7 @@ step
 -- Source: guides/alliance/01-75_Dun_Morogh.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
@@ -1561,7 +1561,7 @@ step
 -- Source: guides/alliance/01-75_Elwynn_Forest.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
@@ -1606,7 +1606,7 @@ step
 -- Source: guides/alliance/01-75_Teldrassil.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
@@ -1656,7 +1656,7 @@ step
 -- Source: guides/alliance/01-75_Zephras_Isle.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession
@@ -1706,7 +1706,7 @@ step
 -- Source: guides/alliance/75-300_Fishing_and_Cooking_Alliance.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (A)
 #guideKind profession

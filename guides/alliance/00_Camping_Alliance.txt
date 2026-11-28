@@ -1,5 +1,5 @@
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Camping
 #guideKind profession

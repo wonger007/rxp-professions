@@ -7,7 +7,7 @@ if not RXPGuides or not RXPGuides.RegisterGuide then return end
 -- Source: guides/horde/00_Camping_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Camping
 #guideKind profession
@@ -56,7 +56,7 @@ step
 -- Source: guides/horde/00_Library_Books_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Library Books
 #guideKind profession
@@ -258,7 +258,7 @@ step
 -- Source: guides/horde/01-300_Alchemy_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Alchemy
 #guideKind profession
@@ -374,7 +374,7 @@ step
 -- Source: guides/horde/01-300_Blacksmithing_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Blacksmithing
 #guideKind profession
@@ -482,7 +482,7 @@ step
 -- Source: guides/horde/01-300_Cooking_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Cooking
 #guideKind profession
@@ -584,7 +584,7 @@ step
 -- Source: guides/horde/01-300_Enchanting_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Enchanting
 #guideKind profession
@@ -709,7 +709,7 @@ step
 -- Source: guides/horde/01-300_Engineering_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Engineering
 #guideKind profession
@@ -813,7 +813,7 @@ step
 -- Source: guides/horde/01-300_First_Aid_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup First Aid
 #guideKind profession
@@ -902,7 +902,7 @@ step
 -- Source: guides/horde/01-300_Fishing_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing
 #guideKind profession
@@ -1000,7 +1000,7 @@ step
 -- Source: guides/horde/01-300_Herbalism_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Herbalism
 #guideKind profession
@@ -1093,7 +1093,7 @@ step
 -- Source: guides/horde/01-300_Leatherworking_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Leatherworking
 #guideKind profession
@@ -1200,7 +1200,7 @@ step
 -- Source: guides/horde/01-300_Lockpicking_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Lockpicking
 #guideKind profession
@@ -1232,7 +1232,7 @@ step
 -- Source: guides/horde/01-300_Mining_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Mining
 #guideKind profession
@@ -1334,7 +1334,7 @@ step
 -- Source: guides/horde/01-300_Skinning_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Skinning
 #guideKind profession
@@ -1429,7 +1429,7 @@ step
 -- Source: guides/horde/01-300_Tailoring_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Tailoring
 #guideKind profession
@@ -1536,7 +1536,7 @@ step
 -- Source: guides/horde/01-75_Durotar.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (H)
 #guideKind profession
@@ -1580,7 +1580,7 @@ step
 -- Source: guides/horde/01-75_Mulgore.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (H)
 #guideKind profession
@@ -1625,7 +1625,7 @@ step
 -- Source: guides/horde/01-75_Tirisfal_Glades.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (H)
 #guideKind profession
@@ -1669,7 +1669,7 @@ step
 -- Source: guides/horde/01-75_Zephras_Isle.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (H)
 #guideKind profession
@@ -1719,7 +1719,7 @@ step
 -- Source: guides/horde/75-300_Fishing_and_Cooking_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 1
+#version 2
 #group Forever Professions
 #subgroup Fishing & Cooking (H)
 #guideKind profession

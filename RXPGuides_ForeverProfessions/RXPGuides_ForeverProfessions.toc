@@ -3,7 +3,7 @@
 ## Title: RestedXP Guides - Forever Professions
 ## Notes: WoW: Forever 1-300 profession, Lockpicking, Camping, and Library Book guides for RestedXP
 ## Author: wonger007
-## Version: 1.2.0
+## Version: 1.3.0
 ## Dependencies: RXPGuides
 
 Guides_Horde.lua
