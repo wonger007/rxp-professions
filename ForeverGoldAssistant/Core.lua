@@ -352,6 +352,17 @@ function FGA.ScanMarketDeals()
     return results, nil
 end
 
+-- Ask the client to cache the curated items at login, so names, links and vendor
+-- prices are known by the first scan instead of only after a tooltip loads them.
+local function RequestItemData()
+    if not (C_Item and C_Item.RequestLoadItemDataByID) then return end
+    for _, list in ipairs({ FGA.FARM_ITEMS or {}, FGA.POPULAR_ITEMS or {} }) do
+        for _, item in ipairs(list) do
+            C_Item.RequestLoadItemDataByID(item.id)
+        end
+    end
+end
+
 local eventFrame = CreateFrame("Frame")
 eventFrame:RegisterEvent("ADDON_LOADED")
 eventFrame:RegisterEvent("TRADE_SKILL_SHOW")
@@ -370,6 +381,7 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1)
 
     if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
         InitDB()
+        RequestItemData()
     elseif (event == "TRADE_SKILL_SHOW" or event == "CRAFT_SHOW") and FGA.frame and FGA.frame:IsShown() then
         if FGA.activeTab == "craft" and FGA.Refresh then
             FGA.Refresh()

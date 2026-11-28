@@ -260,8 +260,11 @@ local function CreateUI()
         end)
         row:SetScript("OnLeave", function() GameTooltip:Hide() end)
         row:SetScript("OnClick", function(self)
-            if IsShiftKeyDown() and self.data and self.data.link then
-                ChatEdit_InsertLink(self.data.link)
+            if not (IsShiftKeyDown() and self.data) then return end
+            -- The link may be missing if the item wasn't cached when the scan ran.
+            local link = self.data.link or (self.data.id and select(2, GetItemInfo(self.data.id)))
+            if link then
+                ChatEdit_InsertLink(link)
             end
         end)
         row:Hide()
