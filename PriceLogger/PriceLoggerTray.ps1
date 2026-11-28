@@ -1,12 +1,22 @@
 # Forever Gold Assistant price logger: a small window with a tray icon that runs
 # fga_price_logger.py every hour. Closing or minimizing the window keeps it running
 # in the tray; Exit is on the tray icon's menu. -Minimized starts in the tray (used
-# by "Start with Windows"). Start it with PriceLogger.bat.
+# by "Start with Windows"). Start it with PriceLogger.bat; starting it again stops
+# the running copy and starts a fresh one.
 param([switch]$Minimized)
 
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
+
+# The window is hidden while it starts, so say why it stopped instead of vanishing.
+$errorFile = Join-Path $env:USERPROFILE '.fga_price_logger_tray_error.txt'
+trap {
+    $text = "$(Get-Date)`r`n$($_ | Out-String)`r`n$($_.ScriptStackTrace)"
+    Set-Content -LiteralPath $errorFile -Value $text -Encoding UTF8 -ErrorAction SilentlyContinue
+    [void][System.Windows.Forms.MessageBox]::Show("The price logger stopped with an error:`r`n`r`n$($_.Exception.Message)`r`n`r`nDetails: $errorFile", 'FGA price logger', 'OK', 'Error')
+    exit 1
+}
 
 $self = $MyInvocation.MyCommand.Path
 $here = Split-Path -Parent $self
@@ -18,21 +28,46 @@ $lnkPath = Join-Path ([Environment]::GetFolderPath('Startup')) 'FGA price logger
 $intervalMinutes = 60
 $startupDelayMinutes = 5
 
-# One copy at a time: starting it again just shows the running one.
-$created = $false
-$showEvent = New-Object System.Threading.EventWaitHandle($false, [System.Threading.EventResetMode]::AutoReset, 'Local\FGAPriceLoggerShow', [ref]$created)
-if (-not $created) {
-    [void]$showEvent.Set()
-    exit
+# One copy at a time: starting it again stops the running copy (letting a log in
+# progress finish) and carries on as the new one.
+$mutex = New-Object System.Threading.Mutex($false, 'Local\FGAPriceLoggerRunning')
+$quitEvent = New-Object System.Threading.EventWaitHandle($false, [System.Threading.EventResetMode]::AutoReset, 'Local\FGAPriceLoggerQuit')
+function Get-Running([int]$ms) {
+    # An abandoned mutex (the old copy was killed) is ours too.
+    try { return $mutex.WaitOne($ms) } catch { return $true }
 }
+function Stop-OtherCopies {
+    Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -like '*PriceLoggerTray.ps1*' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+}
+if (-not (Get-Running 0)) {
+    [void]$quitEvent.Set()
+    if (-not (Get-Running 20000)) {
+        Stop-OtherCopies
+        if (-not (Get-Running 5000)) {
+            [void][System.Windows.Forms.MessageBox]::Show('Another copy of the price logger is running and could not be stopped. Exit it from its tray icon, then start this again.', 'FGA price logger', 'OK', 'Warning')
+            exit
+        }
+    }
+}
+[void]$quitEvent.Reset()
+Stop-OtherCopies  # copies from before this version don't listen for the quit signal
 
 function Find-Python {
     $probe = 'import sys; print(sys.executable) if sys.version_info >= (3, 8) else sys.exit(1)'
-    foreach ($candidate in @(@('py', '-3'), @('python'))) {
-        $cmd = Get-Command $candidate[0] -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-        if (-not $cmd) { continue }
-        $cmdArgs = @($candidate | Select-Object -Skip 1) + @('-c', $probe)
-        try { $out = & $cmd.Source @cmdArgs 2>$null } catch { continue }
+    $candidates = @()
+    foreach ($name in @('py', 'python')) {
+        $cmd = Get-Command $name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($cmd) { $candidates += , @($cmd.Source, $(if ($name -eq 'py') { '-3' } else { $null })) }
+    }
+    # A Python installed since you signed in isn't on this session's PATH yet.
+    foreach ($exe in @(Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Programs\Python\Python3*\python.exe') -ErrorAction SilentlyContinue | Sort-Object FullName -Descending)) {
+        $candidates += , @($exe.FullName, $null)
+    }
+    foreach ($candidate in $candidates) {
+        $cmdArgs = @($candidate | Select-Object -Skip 1 | Where-Object { $_ }) + @('-c', $probe)
+        try { $out = & $candidate[0] @cmdArgs 2>$null } catch { continue }
         if ($LASTEXITCODE -eq 0 -and $out) { return ([string]($out | Select-Object -First 1)).Trim() }
     }
     return $null
@@ -197,7 +232,7 @@ function Start-Hourly {
 $timer = New-Object System.Windows.Forms.Timer
 $timer.Interval = 1000
 $timer.Add_Tick({
-    if ($showEvent.WaitOne(0)) { Show-Window }
+    if ($quitEvent.WaitOne(0)) { Exit-App; return }
     if ($script:proc -and $script:proc.HasExited) { Complete-Logger }
     if (-not $script:proc -and (Get-Date) -ge $script:nextRun) { Start-Hourly }
     $next = 'Next log: ' + $script:nextRun.ToString('ddd HH:mm')
@@ -268,16 +303,22 @@ $form.Add_Resize({
 })
 $notify.Add_MouseDoubleClick({ Show-Window })
 $openItem.Add_Click({ Show-Window })
-$exitItem.Add_Click({
+function Exit-App {
     $script:exiting = $true
     $timer.Stop()
+    if ($script:proc -and -not $script:proc.HasExited) { [void]$script:proc.WaitForExit(15000) }
     $notify.Visible = $false
     $notify.Dispose()
     $form.Close()
+    try { $mutex.ReleaseMutex() } catch { }
     [System.Windows.Forms.Application]::Exit()
-})
+}
+$exitItem.Add_Click({ Exit-App })
 
 $context = New-Object System.Windows.Forms.ApplicationContext
-if (-not $Minimized) { Show-Window }
+if (-not $Minimized) {
+    Show-Window
+    $notify.ShowBalloonTip(6000, 'FGA price logger', 'Running. Its icon is in the tray by the clock; on Windows 11 it may be under the ^ arrow until you drag it out.', 'Info')
+}
 $timer.Start()
 [System.Windows.Forms.Application]::Run($context)

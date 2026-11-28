@@ -147,7 +147,7 @@ There are two ways the history is filled. Use both if you can:
    - **Log now:** logs the latest download. It also logs on its own every hour while it runs.
    - **Start with Windows (in the tray):** starts it minimized to the tray when you sign in, first logging 5 minutes later so the TSM Desktop App can sync.
    - **Open log:** the messages from every run, in `.fga_price_logger.log` in your user folder.
-   - Closing or minimizing the window keeps it running in the tray. Double-click the tray icon to open it again; right-click it and choose **Exit** to quit. If a background run needs attention, the tray icon says so.
+   - Closing or minimizing the window keeps it running in the tray. Double-click the tray icon to open it again; right-click it and choose **Exit** to quit. If a background run needs attention, the tray icon says so. On Windows 11 a new tray icon sits under the **^** arrow next to the clock; drag it onto the taskbar to keep it in view. Double-clicking `PriceLogger.bat` again stops the running copy, after any log in progress finishes, and starts a fresh one. If it ever closes on its own, the reason is in `%USERPROFILE%\.fga_price_logger_tray_error.txt`.
 4. Keep the TSM Desktop App running, and `/reload` in game (or log in) to load the newest `History.lua`.
 
 In a Command Prompt, `PriceLogger.bat check` and `PriceLogger.bat log` do the same without the window. On other systems, run `python3 fga_price_logger.py` (it finds the WoW folder itself, or takes `--wow`; `--watch 30` keeps it running).

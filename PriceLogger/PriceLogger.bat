@@ -1,6 +1,6 @@
 @echo off
 rem Forever Gold Assistant price logger for Windows. Double-click to open the tray app
-rem (PriceLoggerTray.ps1). In a Command Prompt: PriceLogger.bat check|log ["WoW folder"]
+rem (PriceLoggerTray.ps1); running it again restarts the tray app. In a Command Prompt: PriceLogger.bat check|log ["WoW folder"]
 setlocal EnableExtensions
 set "HERE=%~dp0"
 set "SCRIPT=%HERE%fga_price_logger.py"
@@ -53,6 +53,14 @@ set "PY="
 for /f "usebackq delims=" %%P in (`py -3 -c "import sys; print(sys.executable) if sys.version_info >= (3, 8) else sys.exit(1)" 2^>nul`) do set "PY=%%P"
 if defined PY goto :eof
 for /f "usebackq delims=" %%P in (`python -c "import sys; print(sys.executable) if sys.version_info >= (3, 8) else sys.exit(1)" 2^>nul`) do set "PY=%%P"
+if defined PY goto :eof
+rem A Python installed since you signed in isn't on this window's PATH yet.
+for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*") do if not defined PY call :probe_python "%%D\python.exe"
+goto :eof
+
+:probe_python
+if not exist "%~1" goto :eof
+for /f "usebackq delims=" %%P in (`call "%~1" -c "import sys; print(sys.executable) if sys.version_info >= (3, 8) else sys.exit(1)" 2^>nul`) do set "PY=%%P"
 goto :eof
 
 :end
