@@ -243,8 +243,9 @@ function FGA.ScanOpenProfessions()
         return {}, "TradeSkillMaster (TSM_API) is not loaded."
     end
 
-    local sellSource = FGA.db.priceSource or "DBMinBuyout"
-    local matSource = FGA.db.matSource or sellSource
+    local db = FGA.db or {}
+    local sellSource = db.priceSource or "DBMinBuyout"
+    local matSource = db.matSource or sellSource
 
     local scans = { ScanTradeSkillWindow, ScanCraftWindow }
     if FGA.openWindow == "craft" then
@@ -266,7 +267,7 @@ function FGA.ScanFarms()
     if not FGA.IsTSMReady() then
         return results, "TradeSkillMaster (TSM_API) is not loaded."
     end
-    local source = FGA.db.priceSource or "DBMinBuyout"
+    local source = (FGA.db and FGA.db.priceSource) or "DBMinBuyout"
     for _, item in ipairs(FGA.FARM_ITEMS) do
         local price = FGA.GetPrice(item.id, source)
         local market = FGA.GetPrice(item.id, "DBMarket")
