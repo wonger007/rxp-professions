@@ -100,6 +100,18 @@ local function ApplyAHCut(copper)
     return copper
 end
 
+-- Reagent cost: the cheaper of the AH price and the vendor price, so vendor-only
+-- reagents (vials, threads, flux, spices) are costed and AH bait listings don't
+-- inflate them; DBMarket is the last resort.
+local function GetReagentPrice(reagentLink, matSource)
+    local ahPrice = FGA.GetPrice(reagentLink, matSource)
+    local vendorPrice = FGA.GetPrice(reagentLink, "VendorBuy")
+    if ahPrice and vendorPrice then
+        return math.min(ahPrice, vendorPrice)
+    end
+    return ahPrice or vendorPrice or FGA.GetPrice(reagentLink, "DBMarket")
+end
+
 -- Scan currently open TradeSkill (or Craft for Classic Enchanting) window.
 function FGA.ScanOpenProfessions()
     local results = {}
@@ -130,7 +142,7 @@ function FGA.ScanOpenProfessions()
                             local _, _, reqCount = GetTradeSkillReagentInfo(i, r)
                             local rLink = GetTradeSkillReagentItemLink(i, r)
                             if rLink and reqCount and reqCount > 0 then
-                                local rPrice = FGA.GetPrice(rLink, matSource)
+                                local rPrice = GetReagentPrice(rLink, matSource)
                                 if rPrice then
                                     matCost = matCost + (rPrice * reqCount)
                                 else
@@ -179,7 +191,7 @@ function FGA.ScanOpenProfessions()
                             local _, _, reqCount = GetCraftReagentInfo(i, r)
                             local rLink = GetCraftReagentItemLink and GetCraftReagentItemLink(i, r)
                             if rLink and reqCount and reqCount > 0 then
-                                local rPrice = FGA.GetPrice(rLink, matSource)
+                                local rPrice = GetReagentPrice(rLink, matSource)
                                 if rPrice then
                                     matCost = matCost + (rPrice * reqCount)
                                 else
