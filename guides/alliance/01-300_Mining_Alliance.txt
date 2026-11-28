@@ -1,0 +1,90 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Mining
+#guideKind profession
+<< Alliance
+#name 1-300 Mining (A)
+#displayname 1-300 Mining
+
+step
+    .goto Stormwind City,59.4,37.8,-1
+    .goto Ironforge,50.4,26.0,-1
+    >>Talk to |cRXP_FRIENDLY_Gelman Stonehand|r (Stormwind City) or |cRXP_FRIENDLY_Geofram Bouldertoe|r (Ironforge) (Darnassus has no Mining trainer — use Kurdram Stonehammer in Auberdine, Darkshore)
+    *Buy a Mining Pick (2901) from the Mining Supplier near your trainer — keep it in your bags
+    *Skyborne tip: pick Mining for Dummies (247840) from Harvesting Windstones (93552) in Thendal Village, Zephras Isle
+    *Turn on Find Minerals from the Professions window and drag it to your action bar
+    *Fast Smelting shortcut (1-175): 140 Copper Ore (to 65), 70 Tin Ore (to 75), 70 Bronze (to 105), 43 Silver Ore (to 120), mine 120-125, 20 Iron Ore (to 138), mine 138-155, 25 Gold Ore (to 175)
+    .buy 2901,1 >>Buy a Mining Pick
+    .collect 2901,1 >>Have a Mining Pick
+    .maxskill mining,75 >>Learn Apprentice Mining
+    .target Gelman Stonehand
+    .target Geofram Bouldertoe
+    .skill mining,65,1
+step
+    .goto Elwynn Forest,48.0,62.0,-1
+    .goto Dun Morogh,48.0,46.0,-1
+    .goto Teldrassil,56.0,58.0,-1
+    .goto 2521,45.0,45.0,-1
+    >>Mine Copper Veins in Elwynn Forest (recommended), Dun Morogh, Teldrassil, or Zephras Isle (and smelt Copper Ore at a forge) until Mining reaches 65
+    .skill mining,65 >>Level Mining to 65
+step
+    .goto Stormwind City,59.4,37.8,-1
+    .goto Ironforge,50.4,26.0,-1
+    >>Visit a capital Mining trainer (starting-zone junior trainers only teach up to 75) and smelt any Copper/Tin into Bronze Bars (up to ~105)
+    .maxskill mining,150 >>Learn Journeyman Mining (requires Mining 50)
+    .target Gelman Stonehand
+    .target Geofram Bouldertoe
+    .skill mining,125,1
+step
+    .goto Wetlands,46.0,46.0,-1
+    .goto Westfall,48.0,48.0,-1
+    .goto Ashenvale,52.0,56.0,-1
+    >>Mine Tin (65+) and Silver (75+) in Wetlands (best if you outlevel the cave mobs), Westfall, or Ashenvale until Mining reaches 125
+    .skill mining,125 >>Level Mining to 125
+step
+    .goto Stormwind City,59.4,37.8,-1
+    .goto Ironforge,50.4,26.0,-1
+    >>Visit a capital Mining trainer to learn Expert Mining (and Smelt Iron / Smelt Gold at 155)
+    .maxskill mining,225 >>Learn Expert Mining (requires Mining 125)
+    .target Gelman Stonehand
+    .target Geofram Bouldertoe
+    .skill mining,175,1
+step
+    .goto Thousand Needles,45.0,48.0,-1
+    .goto Arathi Highlands,54.0,55.0,-1
+    .goto Desolace,52.0,48.0,-1
+    >>Mine Iron Deposits (125+) and Gold Veins (155+) in Thousand Needles (safest around level 30), Riverglades (best for high level/mount), Arathi Highlands, or Desolace until Mining reaches 175
+    *Optional shortcut: smelt 20 Iron Ore (125-138) and 25 Gold Ore (155-175)
+    .skill mining,175 >>Level Mining to 175
+step
+    .goto The Hinterlands,48.0,52.0,-1
+    .goto Tanaris,48.0,38.0,-1
+    >>Mine Mithril Deposits (175+) in The Hinterlands or Tanaris until Mining reaches 200, then learn Artisan Mining
+    .skill mining,200 >>Level Mining to 200
+step
+    .goto Stormwind City,59.4,37.8,-1
+    .goto Ironforge,50.4,26.0,-1
+    >>Visit a capital Mining trainer to learn Artisan Mining (requires Mining 200)
+    .maxskill mining,300 >>Learn Artisan Mining
+    .target Gelman Stonehand
+    .target Geofram Bouldertoe
+    .skill mining,245,1
+step
+    .goto The Hinterlands,48.0,52.0,-1
+    .goto Tanaris,48.0,38.0,-1
+    >>Continue mining Mithril and Truesilver (230+) in The Hinterlands or Tanaris until Mining reaches 245
+    .skill mining,245 >>Level Mining to 245
+step
+    .goto Un'Goro Crater,50.0,48.0,-1
+    .goto Blasted Lands,52.0,42.0,-1
+    .goto Felwood,48.0,52.0,-1
+    >>Mine Small Thorium Veins (245+), Mithril, and Truesilver in Un'Goro Crater, Blasted Lands, or Felwood until Mining reaches 275
+    .skill mining,275 >>Level Mining to 275
+step
+    .goto Un'Goro Crater,50.0,48.0,-1
+    .goto Eastern Plaguelands,52.0,50.0,-1
+    .goto Winterspring,56.0,48.0,-1
+    .goto Burning Steppes,52.0,44.0,-1
+    >>Mine Rich Thorium Veins (275+) and Small Thorium Veins in Un'Goro Crater, Eastern Plaguelands, Winterspring, or Burning Steppes until Mining reaches 300
+    .skill mining,300 >>Level Mining to 300

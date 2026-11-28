@@ -1,0 +1,94 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Fishing
+#guideKind profession
+<< Horde
+#name 1-300 Fishing (H)
+#displayname 1-300 Fishing (Standalone)
+
+step
+    .goto Mulgore,44.2,63.8,-1
+    .goto Durotar,53.2,81.6,-1
+    .goto Tirisfal Glades,67.2,51.0,-1
+    .goto 2521,45.0,48.4,-1
+    >>Learn Apprentice Fishing from a starting-zone trainer (Uthan Stillwater in Mulgore, Lau'Tiki in Durotar, Clyde Kellen in Tirisfal Glades, or Fenn Fairweather / Baelann Swiftcurrent on Zephras Isle)
+    *Buy a Fishing Pole (6256) and Shiny Baubles (6529) from the nearby Fishing Supply vendor
+    .buy 6256,1 >>Buy a Fishing Pole
+    .buy 6529,2 >>Buy Shiny Baubles
+    .collect 6256,1 >>Have a Fishing Pole
+    .maxskill fishing,75 >>Learn Apprentice Fishing
+    .skill fishing,75,1
+step
+    .goto Mulgore,44.6,60.6,-1
+    .goto Durotar,53.2,81.6,-1
+    .goto Tirisfal Glades,67.2,51.0,-1
+    .goto 2521,45.0,48.4,-1
+    >>Equip your Fishing Pole, attach a |cRXP_LOOT_Shiny Bauble|r, and fish in any starting zone (NOT a capital city) until Fishing reaches 75
+    .use 6529
+    .skill fishing,75 >>Level Fishing to 75 in a starting zone
+step
+    .goto Orgrimmar,68.8,41.6,-1
+    .goto Thunder Bluff,55.5,77.0,-1
+    .goto Undercity,81.0,30.0,-1
+    >>Learn Journeyman Fishing (requires level 10 and Fishing 50) from |cRXP_FRIENDLY_Lumak|r (Orgrimmar), |cRXP_FRIENDLY_Kah Mistrunner|r (Thunder Bluff), or |cRXP_FRIENDLY_Armand Cromwell|r (Undercity)
+    .maxskill fishing,150 >>Learn Journeyman Fishing
+    .target Lumak
+    .target Kah Mistrunner
+    .target Armand Cromwell
+    .skill fishing,150,1
+step
+    .goto Orgrimmar,68.8,41.6,-1
+    .goto Thunder Bluff,55.5,77.0,-1
+    .goto Undercity,81.0,30.0,-1
+    >>Fish in any Horde capital city (or The Barrens / Silverpine Forest) until Fishing reaches 150 (use Nightcrawlers if fish get away)
+    .skill fishing,150 >>Level Fishing to 150
+step
+    .goto Stranglethorn Vale,27.4,77.2
+    >>Talk to |cRXP_FRIENDLY_Old Man Heming|r in Booty Bay, buy/read |cRXP_LOOT_Expert Fishing - The Bass and You|r (requires level 20 and Fishing 125), and buy plenty of |cRXP_LOOT_Bright Baubles|r
+    .buy 16083,1 >>Buy Expert Fishing - The Bass and You
+    .buy 6532,10 >>Buy Bright Baubles
+    .use 16083
+    .maxskill fishing,225 >>Learn Expert Fishing (cap 225)
+    .target Old Man Heming
+    .skill fishing,225,1
+step
+    .goto Dustwallow Marsh,46.0,45.0
+    >>Apply |cRXP_LOOT_Bright Baubles|r and fish in Dustwallow Marsh until Fishing reaches 225
+    .use 6532
+    .skill fishing,225 >>Level Fishing to 225 in Dustwallow Marsh
+step
+    .goto Dustwallow Marsh,58.5,59.9
+    >>Talk to |cRXP_FRIENDLY_Nat Pagle|r at Tidefury Cove (requires level 35 and Fishing 225)
+    .accept 6607 >>Accept Nat Pagle, Angler Extreme
+    .target Nat Pagle
+step
+    .goto Stranglethorn Vale,26.0,55.0
+    >>Catch |cRXP_LOOT_Savage Coast Blue Sailfin|r along the west coast of Stranglethorn Vale
+    .collect 16969,1,6607,1 >>Catch Savage Coast Blue Sailfin
+step
+    .goto Desolace,24.0,71.0
+    >>Catch |cRXP_LOOT_Sar'theris Striker|r along the coast at Shadowprey Village in Desolace
+    .collect 16968,1,6607,1 >>Catch Sar'theris Striker
+step
+    .goto Swamp of Sorrows,90.4,73.5
+    >>Catch |cRXP_LOOT_Misty Reed Mahi Mahi|r along the east coast of Swamp of Sorrows (Misty Reed Strand)
+    .collect 16970,1,6607,1 >>Catch Misty Reed Mahi Mahi
+step
+    .goto Feralas,62.8,51.5
+    >>Use |cRXP_LOOT_Bright Baubles|r and catch |cRXP_LOOT_Feralas Ahi|r in the Verdantis River, Feralas (west of the main road bridge)
+    .use 6532
+    .collect 16967,1,6607,1 >>Catch Feralas Ahi
+step
+    .goto Dustwallow Marsh,58.5,59.9
+    >>Return to |cRXP_FRIENDLY_Nat Pagle|r in Dustwallow Marsh
+    .turnin 6607 >>Turn in Nat Pagle, Angler Extreme (unlocks Artisan Fishing, cap 300)
+    .target Nat Pagle
+step
+    .goto Feralas,62.8,51.5,-1
+    .goto Tanaris,68.0,40.0,-1
+    .goto The Hinterlands,80.0,60.0,-1
+    .goto Felwood,48.0,52.0,-1
+    >>Use |cRXP_LOOT_Bright Baubles|r and fish in Feralas, Felwood, The Hinterlands, Tanaris, Un'Goro Crater, or Western Plaguelands until Fishing reaches 300
+    .use 6532
+    .skill fishing,300 >>Level Fishing to 300

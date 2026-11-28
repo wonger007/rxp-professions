@@ -1,0 +1,10 @@
+## Interface: 11509, 16001
+## Interface-Classic: 11509
+## Title: RestedXP Guides - Forever Professions
+## Notes: WoW: Forever 1-300 profession, Lockpicking, and Camping guides for RestedXP
+## Author: wonger007
+## Version: 1.1.0
+## Dependencies: RXPGuides
+
+Guides_Horde.lua
+Guides_Alliance.lua

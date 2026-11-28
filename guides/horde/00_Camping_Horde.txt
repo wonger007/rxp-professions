@@ -1,0 +1,45 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Camping
+#guideKind profession
+<< Horde
+#name Camping & Camp Items (H)
+#displayname Camping & Campfire Kits
+
+step
+    .goto Orgrimmar,57.4,54.0,-1
+    .goto Thunder Bluff,50.7,53.1,-1
+    .goto Undercity,62.1,44.9,-1
+    >>Learn Apprentice Cooking from any Cooking trainer — it teaches |cRXP_LOOT_Basic Campfire Kit|r (holds 3 camp items) at skill 1
+    *Buy Simple Wood (4470) and Flint and Tinder (4471) from the nearby Cooking/Trade Supply vendor (Xen'to / Naal Mistrunner / Ronald Burch)
+    *Tip: craft a stack of Basic Campfire Kits (279981) and leave Flint and Tinder in your bank
+    .buy 4470,5 >>Buy Simple Wood
+    .buy 4471,1 >>Buy Flint and Tinder
+    .maxskill cooking,75 >>Learn Apprentice Cooking (unlocks Basic Campfire Kit)
+step
+    .goto The Barrens,46.0,36.0
+    >>Upgrade Campfire Kits (optional):
+    *Journeyman Campfire Kit (Cooking 90, holds 5 items): Blueprint: Journeyman Campfire (273087) drops from Lord Serpentis in Wailing Caverns
+    *Expert Campfire Kit (learn at Cooking 200, use at 220, holds 10 items): Blueprint: Expert Campfire (273101) drops from Slavecrusher Grox in Krol'dok Stronghold
+    *How Camping works: place a campfire, place your profession's camp item (1h cooldown), and /sit for 1 minute to gain 1h Camp Benefits
+    .clicknext >>Click Next once you've reviewed Campfire Kit upgrades
+step
+    .goto Orgrimmar,57.4,54.0
+    >>Tier 1 Camp Items (learned from your profession trainer at skill 20):
+    *Alchemy: Mana Well (MP5) | Blacksmithing: Sharpening Wheel (Str) | Enchanting: Enchanted Lute (Armor/Stats/Res)
+    *Engineering: Reagent Bot (vendor) | Leatherworking: Camp Tent (5% rested XP/hr) | Tailoring: Faction Banner (Spirit)
+    *Herbalism: Incense Candle (Int) | Mining: Lodestone (Melee AP) | Skinning: Camp Chair (+2% crit)
+    *First Aid: First Aid Kit (Stamina) | Fishing: Fish Bowl (+8% all stats)
+    .clicknext >>Click Next for Tier 2 & Tier 3 Crafting Station blueprints
+step
+    .goto Orgrimmar,57.4,54.0
+    >>Key Crafting Station Blueprints (can also buy stations on the AH or use another player's camp):
+    *Alchemy: Fermenter (140, Rath'mael, Ruins of Lordaeron) / Alchemy Lab (300, Ras Frostwhisper, Scholomance)
+    *Blacksmithing: Anvil (140, Gilnid, Deadmines) / Master Forge (300, Golem Lord Argelmach, BRD)
+    *Enchanting: Arcane Salvager (140, Shade of the Archmage, Dalaran) / Arcane Forge (300, Nanaya, Shaper's Terrace)
+    *Engineering: Repair Bot (140, Sneed, Deadmines) / Anarchist's Workbench (300, Ezra Grimm, Stratholme)
+    *Leatherworking: Tanning Rack (125, Razorclaw, SFK) / Sewing Machine (300, Vectus, Scholomance)
+    *Tailoring: Spinning Wheel (140, Unstable Sentinel, Dalaran) / Loom (300, Baroness Anastari, Stratholme)
+    *Mining: Molten Foundry (300, Ambassador Flamelash, BRD) | Cooking: Iron Oven (300, Quartermaster Zigris, LBRS)
+    .clicknext >>Finish Camping reference

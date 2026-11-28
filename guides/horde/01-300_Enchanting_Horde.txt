@@ -1,0 +1,122 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Enchanting
+#guideKind profession
+<< Horde
+#name 1-300 Enchanting (H)
+#displayname 1-300 Enchanting
+
+step
+    .goto Orgrimmar,53.8,38.4,-1
+    .goto Undercity,61.6,61.6,-1
+    .goto Thunder Bluff,45.2,38.0,-1
+    >>Talk to |cRXP_FRIENDLY_Jhag|r (Orgrimmar), |cRXP_FRIENDLY_Malcomb Wynn|r (Undercity), or |cRXP_FRIENDLY_Mot Dawnstrider|r (Thunder Bluff)
+    *Buy 1 Copper Rod (6217) and 20 Mote of Magic (247786) from the nearby Enchanting Supply vendor
+    *Shopping list (1-150): 256 Strange Dust (or 292 Lesser Magic Essence + 23 Simple Wood), 1 Silver Rod, 1 Shadowgem, 4 Lesser Magic Essence, 3 Strange Dust
+    .buy 6217,1 >>Buy Copper Rod
+    .buy 247786,20 >>Buy 20 Mote of Magic
+    .maxskill enchanting,75 >>Learn Apprentice Enchanting
+    .target Jhag
+    .target Malcomb Wynn
+    .target Mot Dawnstrider
+    .skill enchanting,70,1
+step
+    .goto Orgrimmar,53.8,38.4,-1
+    .goto Undercity,61.6,61.6,-1
+    .goto Thunder Bluff,45.2,38.0,-1
+    >>Craft Apprentice Enchanting recipes (disenchant any spare green gear first for free skillups up to 60):
+    *1-2: 1x Runed Copper Rod (1 Copper Rod, 1 Mote of Magic)
+    *2-21: 19x Enchant Bracer - Inferior Stamina (19 Mote of Magic)
+    *21-70: 49x Enchant Chest - Inferior Stamina (49 Strange Dust) OR 49x Enchant Bracer - Minor Deflect (49 Lesser Magic Essence)
+    .skill enchanting,70 >>Level Enchanting to 70
+step
+    .goto Orgrimmar,53.8,38.4,-1
+    .goto Undercity,61.6,61.6,-1
+    .goto Thunder Bluff,45.2,38.0,-1
+    >>Talk to |cRXP_FRIENDLY_Godan|r (Orgrimmar), |cRXP_FRIENDLY_Lavinia Crowe|r (Undercity), or |cRXP_FRIENDLY_Teg Dawnstrider|r (Thunder Bluff) (requires level 10, 5s)
+    *Also buy Formula: Minor Mana Oil (20752) and Formula: Lesser Wizard Oil (20753) from the Enchanting Supplies vendor before leaving
+    .buy 20752,1 >>Buy Formula: Minor Mana Oil
+    .buy 20753,1 >>Buy Formula: Lesser Wizard Oil
+    .maxskill enchanting,150 >>Learn Journeyman Enchanting
+    .target Godan
+    .target Lavinia Crowe
+    .target Teg Dawnstrider
+    .skill enchanting,150,1
+step
+    .goto Orgrimmar,53.8,38.4,-1
+    .goto Undercity,61.6,61.6,-1
+    .goto Thunder Bluff,45.2,38.0,-1
+    >>Craft Journeyman Enchanting (Strange Dust path — or Lesser Magic Essence path):
+    *70-85: 21x Enchant Chest - Inferior Stamina (21 Strange Dust)
+    *85-100: 15x Enchant Bracer - Minor Stamina (30 Strange Dust)
+    *100-109: 9x Enchant Cloak - Minor Protection (18 Strange Dust)
+    *109-110: 1x Runed Silver Rod (1 Silver Rod, 3 Strange Dust, 4 Lesser Magic Essence, 1 Shadowgem)
+    *110-130: 29x Enchant Cloak - Minor Protection (58 Strange Dust)
+    *130-150: 20x Enchant Boots - Minor Stamina (80 Strange Dust) — alt: 20x Enchant Bracer - Lesser Stamina (20 Soul Dust)
+    .skill enchanting,150 >>Level Enchanting to 150
+step
+    .goto Stonetalon Mountains,49.2,57.2
+    >>Talk to |cRXP_FRIENDLY_Hgarth|r in Sun Rock Retreat, Stonetalon Mountains (or Vanessa Sellers in Dalaran / Melanie Sable in Riverglades) (requires level 20, 50s)
+    *Buy 32 Maple Seed (17034) + 50 Stranglethorn Seed (17035) from Jeeda and 45 Leaded Vial (3372) from Kulwia in Sun Rock Retreat
+    .maxskill enchanting,225 >>Learn Expert Enchanting
+    .target Hgarth
+    .skill enchanting,225,1
+step
+    .goto Stonetalon Mountains,49.2,57.2
+    >>Craft Expert Enchanting recipes:
+    *150-151: 1x Runed Golden Rod (1 Golden Rod, 1 Iridescent Pearl, 1 Greater Astral Essence, 1 Soul Dust)
+    *151-165: 16x Minor Mana Oil (16 Soul Dust, 32 Maple Seed, 16 Leaded Vial)
+    *165-200: 44x Enchant Boots - Lesser Agility (44 Soul Dust) — alt at 185: 15x Enchant Bracer - Strength (15 Vision Dust)
+    *200-201: 1x Runed Truesilver Rod (1 Truesilver Rod, 1 Black Pearl, 1 Greater Mystic Essence, 1 Vision Dust)
+    *201-220: 25x Lesser Wizard Oil (25 Vision Dust, 50 Stranglethorn Seed, 25 Leaded Vial)
+    *220-225: 5x Enchant Cloak - Greater Defense (5 Vision Dust)
+    .use 20752
+    .use 20753
+    .skill enchanting,225 >>Level Enchanting to 225
+step
+    .goto Badlands,65.5,43.8
+    >>Enter Uldaman (back entrance in Badlands, bring a group or level 60 helper, ~12g, and ~50 Vision Dust) and clear the mobs in |cRXP_FRIENDLY_Annora|r's room so she spawns (requires level 35)
+    *|cRXP_WARN_Learn Artisan Enchanting AND craft to 250 inside Uldaman|r so you can learn all her 230-250 recipes before leaving!
+    *225-250: 37x Enchant Gloves - Agility (37 Vision Dust)
+    .maxskill enchanting,300 >>Learn Artisan Enchanting from Annora in Uldaman
+    .skill enchanting,250 >>Level Enchanting to 250 next to Annora
+    .target Annora
+step
+    .goto Silithus,52.0,39.0
+    >>Talk to |cRXP_FRIENDLY_Kania|r (upstairs in the Cenarion Hold inn, Silithus) and buy both oil formulas; buy Crystal Vials (8925) from Mishta
+    .buy 20754,1 >>Buy Formula: Lesser Mana Oil
+    .buy 20755,1 >>Buy Formula: Wizard Oil
+    .collect 20754,1 >>Have Formula: Lesser Mana Oil
+    .collect 20755,1 >>Have Formula: Wizard Oil
+    .use 20754
+    .use 20755
+    .target Kania
+    .skill enchanting,270,1
+step
+    .goto Silithus,52.0,39.0
+    >>Craft 26x Lesser Mana Oil (26 Dream Dust, 26 Purple Lotus, 26 Crystal Vial) — alt: 23x Enchant Bracer - Greater Strength
+    .skill enchanting,270 >>Level Enchanting to 270
+step
+    .goto Undercity,64.2,38.0
+    >>Talk to |cRXP_FRIENDLY_Daniel Bartlett|r in Undercity and buy |cRXP_LOOT_Formula: Enchant Shield - Greater Stamina|r (BoP)
+    .buy 16217,1 >>Buy Formula: Enchant Shield - Greater Stamina
+    .collect 16217,1 >>Have Formula: Enchant Shield - Greater Stamina
+    .use 16217
+    .target Daniel Bartlett
+    .skill enchanting,299,1
+step
+    .goto Undercity,64.2,38.0
+    >>Craft from 270 to 299:
+    *270-275: 5x Enchant Shield - Greater Stamina (30 Dream Dust)
+    *275-295: 26x Wizard Oil (78 Illusion Dust, 52 Firebloom, 26 Crystal Vial) — alt: 23x Enchant Shield - Greater Stamina
+    *295-299: 8x Enchant Shield - Greater Stamina (48 Dream Dust)
+    .skill enchanting,299 >>Level Enchanting to 299
+step
+    .goto Moonglade,48.3,40.1
+    >>Talk to |cRXP_FRIENDLY_Lorelae Wintersong|r in Nighthaven, Moonglade and buy |cRXP_LOOT_Formula: Runed Arcanite Rod|r (BoP), then craft 1x Runed Arcanite Rod (1 Arcanite Rod, 1 Golden Pearl, 10 Illusion Dust, 4 Greater Eternal Essence, 4 Small Brilliant Shard, 2 Large Brilliant Shard)
+    *Or craft 1 more Enchant Shield - Greater Stamina for 300 and make the rod later
+    .buy 16243,1 >>Buy Formula: Runed Arcanite Rod
+    .use 16243
+    .target Lorelae Wintersong
+    .skill enchanting,300 >>Level Enchanting to 300

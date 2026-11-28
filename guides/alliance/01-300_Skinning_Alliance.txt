@@ -1,0 +1,90 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Skinning
+#guideKind profession
+<< Alliance
+#name 1-300 Skinning (A)
+#displayname 1-300 Skinning
+
+step
+    .goto Stormwind City,72.2,62.2,-1
+    .goto Ironforge,39.8,32.6,-1
+    .goto Darnassus,64.4,21.0,-1
+    >>Talk to |cRXP_FRIENDLY_Maris Granger|r (Stormwind City), |cRXP_FRIENDLY_Balthus Stoneflayer|r (Ironforge), or |cRXP_FRIENDLY_Eladriel|r (Darnassus)
+    *Buy a Skinning Knife (7005) from the Leatherworking Supply / General Goods vendor — keep it in your bags
+    *Skyborne tip: pick Pelt Collecting for Beginners (247846) from Harvesting Windstones (93552) in Thendal Village, Zephras Isle
+    .buy 7005,1 >>Buy a Skinning Knife
+    .collect 7005,1 >>Have a Skinning Knife
+    .maxskill skinning,75 >>Learn Apprentice Skinning
+    .target Maris Granger
+    .target Balthus Stoneflayer
+    .target Eladriel
+    .skill skinning,75,1
+step
+    .goto Elwynn Forest,48.0,40.0
+    >>Skin Young Wolves and Timber Wolves in Northshire Valley, Elwynn Forest (or any starting zone beasts — in Forever, starting-area mobs give skillups all the way to 75)
+    .mob Young Wolf
+    .mob Timber Wolf
+    .skill skinning,75 >>Level Skinning to 75
+step
+    .goto Ironforge,39.8,32.6,-1
+    .goto Stormwind City,72.2,62.2,-1
+    >>Learn Journeyman Skinning from |cRXP_FRIENDLY_Balthus Stoneflayer|r (Ironforge) or |cRXP_FRIENDLY_Maris Granger|r (Stormwind City) (requires Skinning 50)
+    .maxskill skinning,150 >>Learn Journeyman Skinning
+    .target Balthus Stoneflayer
+    .target Maris Granger
+    .skill skinning,130,1
+step
+    .goto Loch Modan,44.0,54.0
+    >>Kill and skin Elder Mountain Boars, Black Bear Patriarchs, and Loch Crocolisks in Loch Modan until Skinning reaches 130 (train Expert Skinning at 125)
+    .mob Elder Mountain Boar
+    .mob Black Bear Patriarch
+    .mob Loch Crocolisk
+    .skill skinning,130 >>Level Skinning to 130 in Loch Modan
+step
+    .goto Ironforge,39.8,32.6,-1
+    .goto Stormwind City,72.2,62.2,-1
+    >>Visit a capital Skinning trainer to learn Expert Skinning (requires Skinning 125)
+    .maxskill skinning,225 >>Learn Expert Skinning
+    .target Balthus Stoneflayer
+    .target Maris Granger
+    .skill skinning,150,1
+step
+    .goto Wetlands,34.0,48.0
+    >>Kill and skin Mottled Scytheclaws and Mottled Razormaws at Whelgar's Excavation Site in Wetlands until Skinning reaches 150
+    .mob Mottled Scytheclaw
+    .mob Mottled Razormaw
+    .skill skinning,150 >>Level Skinning to 150 in Wetlands
+step
+    .goto Duskwood,64.0,70.0,-1
+    .goto Hillsbrad Foothills,46.0,31.0,-1
+    >>Kill and skin Nightbane Worgen / Shadow Weavers / Dark Runners around Roland's Doom & Rotting Orchard in Duskwood (or Cave Yetis in Foothill Caverns, Hillsbrad Foothills after 160) until Skinning reaches 225
+    .mob Nightbane Worgen
+    .mob Nightbane Shadow Weaver
+    .mob Nightbane Dark Runner
+    .skill skinning,225 >>Level Skinning to 225
+step
+    .goto Stormwind City,72.2,62.2,-1
+    .goto Ironforge,39.8,32.6,-1
+    .goto Darnassus,64.4,21.0,-1
+    >>Visit a capital Skinning trainer to learn Artisan Skinning (requires Skinning 200)
+    .maxskill skinning,300 >>Learn Artisan Skinning
+    .target Maris Granger
+    .target Balthus Stoneflayer
+    .target Eladriel
+step
+    .goto Feralas,55.0,56.0
+    >>Ride from Feathermoon Stronghold to the yeti cave at Feral Scar Vale in southern Feralas and kill/skin Feral Scar Yetis, Enraged Feral Scars, and (at 230+) Hulking Feral Scars until Skinning reaches 280
+    .mob Feral Scar Yeti
+    .mob Enraged Feral Scar
+    .mob Hulking Feral Scar
+    .skill skinning,280 >>Level Skinning to 280 in Feral Scar Vale
+step
+    .goto Un'Goro Crater,32.0,45.0
+    >>Fly to Marshal's Refuge and kill/skin Diemetradons, Pterrordaxes, Elder Diemetradons, and Frenzied Pterrordaxes in western Un'Goro Crater until Skinning reaches 300
+    .mob Diemetradon
+    .mob Pterrordax
+    .mob Elder Diemetradon
+    .mob Frenzied Pterrordax
+    .skill skinning,300 >>Level Skinning to 300 in Un'Goro Crater

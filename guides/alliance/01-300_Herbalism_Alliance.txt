@@ -1,0 +1,90 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Herbalism
+#guideKind profession
+<< Alliance
+#name 1-300 Herbalism (A)
+#displayname 1-300 Herbalism
+
+step
+    .goto Stormwind City,45.2,78.4,-1
+    .goto Ironforge,55.6,58.6,-1
+    .goto Darnassus,48.6,68.4,-1
+    >>Talk to |cRXP_FRIENDLY_Tannysa|r (Stormwind City), |cRXP_FRIENDLY_Reyna Stonebranch|r (Ironforge), or |cRXP_FRIENDLY_Firodren Mooncaller|r (Darnassus)
+    *Skyborne tip: pick Wild Harvest (247841) from Harvesting Windstones (93552) in Thendal Village, Zephras Isle
+    *Turn on Find Herbs from the Professions window and drag it to your action bar (it resets when you die)
+    .maxskill herbalism,75 >>Learn Apprentice Herbalism
+    .target Tannysa
+    .target Reyna Stonebranch
+    .target Firodren Mooncaller
+    .skill herbalism,70,1
+step
+    .goto Elwynn Forest,48.0,62.0,-1
+    .goto Dun Morogh,48.0,46.0,-1
+    .goto Teldrassil,56.0,58.0,-1
+    .goto 2521,45.0,45.0,-1
+    >>Gather Peacebloom, Silverleaf, and Earthroot (requires 15) in Elwynn Forest, Dun Morogh, Teldrassil, or Zephras Isle until Herbalism reaches 70
+    .skill herbalism,70 >>Level Herbalism to 70 in a starting zone
+step
+    .goto Stormwind City,45.2,78.4,-1
+    .goto Ironforge,55.6,58.6,-1
+    .goto Darnassus,48.6,68.4,-1
+    >>Visit a capital Herbalism trainer (starting-zone junior trainers only teach up to 75)
+    .maxskill herbalism,150 >>Learn Journeyman Herbalism (requires Herbalism 50)
+    .target Tannysa
+    .target Reyna Stonebranch
+    .target Firodren Mooncaller
+    .skill herbalism,115,1
+step
+    .goto Darkshore,42.0,58.0,-1
+    .goto Loch Modan,44.0,54.0,-1
+    >>Gather Mageroyal, Briarthorn, and Stranglekelp (85+) in Darkshore (recommended) or Loch Modan until Herbalism reaches 115
+    .skill herbalism,115 >>Level Herbalism to 115 in Darkshore or Loch Modan
+step
+    .goto Hillsbrad Foothills,48.0,44.0,-1
+    .goto Stonetalon Mountains,55.0,62.0,-1
+    >>Gather Bruiseweed, Wild Steelbloom, Stranglekelp, Kingsblood (125+), and Liferoot (150+) in Hillsbrad Foothills or Stonetalon Mountains until 125, then train Expert Herbalism
+    .skill herbalism,125 >>Level Herbalism to 125
+step
+    .goto Stormwind City,45.2,78.4,-1
+    .goto Ironforge,55.6,58.6,-1
+    .goto Darnassus,48.6,68.4,-1
+    >>Visit a capital Herbalism trainer to learn Expert Herbalism (requires Herbalism 125)
+    .maxskill herbalism,225 >>Learn Expert Herbalism
+    .target Tannysa
+    .target Reyna Stonebranch
+    .target Firodren Mooncaller
+    .skill herbalism,170,1
+step
+    .goto Hillsbrad Foothills,48.0,44.0,-1
+    .goto Stonetalon Mountains,55.0,62.0,-1
+    >>Continue gathering in Hillsbrad Foothills or Stonetalon Mountains until Herbalism reaches 170
+    .skill herbalism,170 >>Level Herbalism to 170
+step
+    .goto Stranglethorn Vale,36.0,32.0,-1
+    .goto Arathi Highlands,54.0,55.0,-1
+    >>Gather Kingsblood, Liferoot, Fadeleaf, Goldthorn, and Khadgar's Whisker (185+) in Stranglethorn Vale or Arathi Highlands until Herbalism reaches 205
+    .skill herbalism,205 >>Level Herbalism to 205
+step
+    .goto Stormwind City,45.2,78.4,-1
+    .goto Ironforge,55.6,58.6,-1
+    .goto Darnassus,48.6,68.4,-1
+    >>Visit a capital Herbalism trainer BEFORE heading to Tanaris or Searing Gorge (neither zone has a trainer)
+    .maxskill herbalism,300 >>Learn Artisan Herbalism (requires Herbalism 200)
+    .target Tannysa
+    .target Reyna Stonebranch
+    .target Firodren Mooncaller
+step
+    .goto Tanaris,48.0,38.0,-1
+    .goto Searing Gorge,48.0,50.0,-1
+    >>Gather Purple Lotus and Firebloom in Tanaris or Searing Gorge until Herbalism reaches 230
+    .skill herbalism,230 >>Level Herbalism to 230
+step
+    .goto The Hinterlands,48.0,52.0
+    >>Gather Sungrass, Purple Lotus, Ghost Mushroom (245+, inside caves), and Golden Sansam in The Hinterlands until Herbalism reaches 270
+    .skill herbalism,270 >>Level Herbalism to 270 in The Hinterlands
+step
+    .goto Felwood,48.0,52.0
+    >>Gather Sungrass, Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage, and Plaguebloom in Felwood until Herbalism reaches 300
+    .skill herbalism,300 >>Level Herbalism to 300 in Felwood

@@ -1,0 +1,112 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Alchemy
+#guideKind profession
+<< Horde
+#name 1-300 Alchemy (H)
+#displayname 1-300 Alchemy
+
+step
+    .goto Orgrimmar,56.6,33.4,-1
+    .goto Undercity,47.8,73.4,-1
+    .goto Thunder Bluff,46.8,33.6,-1
+    >>Talk to |cRXP_FRIENDLY_Whuut|r (Orgrimmar), |cRXP_FRIENDLY_Doctor Martin Felben|r (Undercity), or |cRXP_FRIENDLY_Kray|r (Thunder Bluff)
+    *Shopping list (1-150): 82 Peacebloom, 55 Silverleaf, 50 Mageroyal, 54 Earthroot, 60 Briarthorn, 10 Stranglekelp, 40 Firefin Snapper, 155 Empty Vial
+    .maxskill alchemy,75 >>Learn Apprentice Alchemy
+    .target Whuut
+    .target Doctor Martin Felben
+    .target Kray
+    .skill alchemy,66,1
+step
+    .goto Orgrimmar,56.6,33.4,-1
+    .goto Undercity,47.8,73.4,-1
+    .goto Thunder Bluff,46.8,33.6,-1
+    >>Buy |cRXP_LOOT_Empty Vials|r from the nearby Alchemy Supply vendor and craft:
+    *1-11: 10x Elixir of Minor Force (10 Silverleaf, 10 Empty Vial)
+    *11-56: 45x Elixir of Minor Defense (45 Silverleaf, 45 Peacebloom, 45 Empty Vial)
+    *56-66: 10x Minor Mana Potion (10 Mageroyal, 10 Peacebloom, 10 Empty Vial)
+    .skill alchemy,66 >>Level Alchemy to 66
+step
+    .goto Orgrimmar,56.6,33.4,-1
+    .goto Undercity,47.8,73.4,-1
+    .goto Thunder Bluff,46.8,33.6,-1
+    >>Talk to |cRXP_FRIENDLY_Yelmak|r (Orgrimmar), |cRXP_FRIENDLY_Doctor Marsh|r (Undercity), or |cRXP_FRIENDLY_Bena Winterhoof|r (Thunder Bluff) (requires level 10, 5s)
+    .maxskill alchemy,150 >>Learn Journeyman Alchemy
+    .target Yelmak
+    .target Doctor Marsh
+    .target Bena Winterhoof
+    .skill alchemy,150,1
+step
+    .goto Orgrimmar,56.6,33.4,-1
+    .goto Undercity,47.8,73.4,-1
+    .goto Thunder Bluff,46.8,33.6,-1
+    >>Craft through Journeyman Alchemy:
+    *66-90: 27x Elixir of Minor Fortitude (54 Earthroot, 27 Peacebloom, 27 Empty Vial) — or 24x Rage Potion if cheaper
+    *90-120: 30x Elixir of Wisdom (30 Mageroyal, 60 Briarthorn, 30 Empty Vial)
+    *120-130: 10x Lesser Mana Potion (10 Mageroyal, 10 Stranglekelp, 10 Empty Vial)
+    *130-150: 20x Fire Oil (40 Firefin Snapper, 20 Empty Vial) — keep 32 Fire Oil for 150-166
+    .skill alchemy,150 >>Level Alchemy to 150
+step
+    .goto Undercity,47.8,73.4,-1
+    .goto Felwood,44.0,55.0,-1
+    >>Talk to |cRXP_FRIENDLY_Doctor Herbert Halsey|r in Undercity (or |cRXP_FRIENDLY_Master Mycologist Shurome|r in Felwood, who teaches both Expert & Artisan) (requires level 20, 50s)
+    *Shopping list (150-225): 71 Stranglekelp, 51 Kingsblood, 36 Liferoot, 90 Leaded Vial
+    .maxskill alchemy,225 >>Learn Expert Alchemy
+    .target Doctor Herbert Halsey
+    .target Master Mycologist Shurome
+    .skill alchemy,195,1
+step
+    .goto Undercity,47.8,73.4,-1
+    .goto Felwood,44.0,55.0,-1
+    >>Craft Expert Alchemy recipes:
+    *150-166: 16x Elixir of Fire Power (32 Fire Oil, 16 Kingsblood, 16 Leaded Vial)
+    *166-195: 35x Mana Potion (35 Stranglekelp, 35 Kingsblood, 35 Leaded Vial)
+    .skill alchemy,195 >>Level Alchemy to 195
+step
+    .goto Tanaris,50.8,27.0,-1
+    .goto Stranglethorn Vale,28.1,76.3,-1
+    .goto Feralas,76.1,43.3,-1
+    >>Talk to |cRXP_FRIENDLY_Alchemist Pestlezugg|r in Gadgetzan, Tanaris (or |cRXP_FRIENDLY_Glyx Brewright|r in Booty Bay / |cRXP_FRIENDLY_Bronk|r in Camp Mojache if under level 35)
+    *At Pestlezugg (level 35+): also buy Recipe: Philosopher's Stone (9303) and Recipe: Transmute Arcanite (12958, learn at 275)
+    .buy 6057,1 >>Buy Recipe: Nature Protection Potion (BoP)
+    .collect 6057,1 >>Have Recipe: Nature Protection Potion
+    .use 6057
+    .target Alchemist Pestlezugg
+    .target Glyx Brewright
+    .target Bronk
+    .skill alchemy,225,1
+step
+    .goto Tanaris,50.8,27.0
+    >>Craft 36x Nature Protection Potion (36 Liferoot, 36 Stranglekelp, 36 Leaded Vial)
+    .skill alchemy,225 >>Level Alchemy to 225
+step
+    .goto Swamp of Sorrows,48.5,55.8,-1
+    .goto Felwood,44.0,55.0,-1
+    >>Talk to |cRXP_FRIENDLY_Rogvar|r in Stonard, Swamp of Sorrows (or |cRXP_FRIENDLY_Master Mycologist Shurome|r in Felwood) (requires level 35, 5g)
+    *Shopping list (225-300): 26 Liferoot, 26 Stranglekelp, 25 Khadgar's Whisker, 44 Sungrass, 25 Blindweed, 47 Stonescale Eel, 75 Leaded Vial, 70 Crystal Vial
+    .maxskill alchemy,300 >>Learn Artisan Alchemy
+    .target Rogvar
+    .target Master Mycologist Shurome
+step
+    .goto Swamp of Sorrows,48.5,55.8,-1
+    .goto Felwood,44.0,55.0,-1
+    >>Craft through Artisan Alchemy:
+    *225-235: 26x Nature Protection Potion (26 Liferoot, 26 Stranglekelp, 26 Leaded Vial) — optional: craft Philosopher's Stone for transmutes
+    *235-250: 15x Elixir of Greater Intellect (15 Blindweed, 15 Khadgar's Whisker, 15 Crystal Vial)
+    *250-260: 47x Stonescale Oil (47 Stonescale Eel, 47 Leaded Vial) — keep all 94 oils (or skip and make 21 more Elixirs of Greater Intellect)
+    *260-265: 10x Elixir of Greater Intellect (10 Blindweed, 10 Khadgar's Whisker, 10 Crystal Vial)
+    .skill alchemy,265 >>Level Alchemy to 265
+step
+    .goto Orgrimmar,56.1,34.4
+    >>Talk to |cRXP_FRIENDLY_Kor'geld|r in Orgrimmar and buy |cRXP_LOOT_Recipe: Elixir of Superior Defense|r (teaches Elixir of Greater Defense)
+    *Alternative if you skipped Stonescale Oil: buy Recipe: Superior Mana Potion (13477) from Algernon in Undercity
+    .buy 13478,1 >>Buy Recipe: Elixir of Superior Defense
+    .collect 13478,1 >>Have Recipe: Elixir of Superior Defense
+    .use 13478
+    .target Kor'geld
+    .skill alchemy,300,1
+step
+    .goto Orgrimmar,56.1,34.4
+    >>Craft 44x Elixir of Greater Defense (88 Stonescale Oil, 44 Sungrass, 44 Crystal Vial) — learn |cRXP_LOOT_Recipe: Transmute Arcanite|r at 275 if you bought it
+    .skill alchemy,300 >>Level Alchemy to 300

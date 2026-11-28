@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate plain-text RestedXP (#forever) guide files in guides/."""
+"""Validate plain-text RestedXP (#forever) guide files and RXPGuides_ForeverProfessions plugin."""
 
 from __future__ import annotations
 
@@ -7,10 +7,12 @@ import pathlib
 import re
 import sys
 
+sys.dont_write_bytecode = True
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GUIDES_DIR = ROOT / "guides"
-ADDON_DIR = ROOT / "RXPGuides_CookingFishing"
-TOC_FILE = ADDON_DIR / "RXPGuides_CookingFishing.toc"
+ADDON_DIR = ROOT / "RXPGuides_ForeverProfessions"
+TOC_FILE = ADDON_DIR / "RXPGuides_ForeverProfessions.toc"
 
 VALID_ZONES = {
     "Mulgore",
@@ -24,19 +26,56 @@ VALID_ZONES = {
     "Orgrimmar",
     "Undercity",
     "Stormwind City",
+    "Ironforge",
     "The Barrens",
-    "Stranglethorn Vale",
+    "Silverpine Forest",
+    "Westfall",
+    "Loch Modan",
+    "Darkshore",
+    "Redridge Mountains",
+    "Duskwood",
+    "Wetlands",
+    "Hillsbrad Foothills",
     "Stonetalon Mountains",
-    "Desolace",
     "Ashenvale",
+    "Thousand Needles",
+    "Desolace",
+    "Arathi Highlands",
+    "Stranglethorn Vale",
     "Dustwallow Marsh",
+    "Badlands",
     "Swamp of Sorrows",
     "Tanaris",
     "Feralas",
+    "The Hinterlands",
+    "Searing Gorge",
+    "Blasted Lands",
+    "Un'Goro Crater",
+    "Felwood",
+    "Burning Steppes",
+    "Western Plaguelands",
+    "Eastern Plaguelands",
+    "Winterspring",
+    "Silithus",
+    "Moonglade",
     "2521",  # Zephras Isle (WoW: Forever)
 }
 
-VALID_SKILLS = {"fishing", "cooking"}
+VALID_SKILLS = {
+    "alchemy",
+    "blacksmithing",
+    "enchanting",
+    "engineering",
+    "leatherworking",
+    "tailoring",
+    "herbalism",
+    "mining",
+    "skinning",
+    "firstaid",
+    "cooking",
+    "fishing",
+    "lockpicking",
+}
 
 AUTOCOMPLETE_CMDS = (
     ".skill ",
@@ -50,7 +89,19 @@ AUTOCOMPLETE_CMDS = (
     ".home",
     ".hs",
     ".train ",
+    ".clicknext",
 )
+
+
+def extract_faction(tag: str | None) -> str | None:
+    if not tag:
+        return None
+    tokens = tag.split()
+    if "Horde" in tokens:
+        return "Horde"
+    if "Alliance" in tokens:
+        return "Alliance"
+    return None
 
 
 def parse_guide(path: pathlib.Path) -> tuple[dict[str, str], list[str]]:
@@ -72,7 +123,6 @@ def parse_guide(path: pathlib.Path) -> tuple[dict[str, str], list[str]]:
             if not s or s.startswith("--"):
                 continue
 
-            # Check balanced |cRXP_...|r color codes
             opens = len(re.findall(r"\|c[A-Za-z0-9_]+", s))
             closes = len(re.findall(r"\|r", s))
             if opens != closes:
@@ -158,7 +208,7 @@ def parse_guide(path: pathlib.Path) -> tuple[dict[str, str], list[str]]:
                 parts = s[1:].split(" ", 1)
                 meta[parts[0]] = parts[1].strip() if len(parts) > 1 else "true"
             elif s.startswith("<<"):
-                meta["faction"] = s[2:].strip()
+                meta["faction_tag"] = s[2:].strip()
         else:
             step_lines.append((lineno, raw))
 
@@ -168,13 +218,15 @@ def parse_guide(path: pathlib.Path) -> tuple[dict[str, str], list[str]]:
     if step_idx == 0:
         errors.append(f"{path}: guide contains no steps")
 
+    faction = extract_faction(meta.get("faction_tag"))
+    if faction:
+        meta["faction"] = faction
+
     for req in ("forever", "version", "group", "name", "faction"):
         if req not in meta:
             errors.append(f"{path}: missing required header '{req}'")
     if "version" in meta and not meta["version"].isdigit():
         errors.append(f"{path}: #version must be an integer, got '{meta['version']}'")
-    if meta.get("faction") not in ("Horde", "Alliance"):
-        errors.append(f"{path}: faction must be Horde or Alliance, got '{meta.get('faction')}'")
 
     return meta, errors
 
@@ -213,7 +265,6 @@ def main() -> int:
                     f"{f}: #next target '{nxt}' not found among {faction} guides"
                 )
 
-    # Verify standalone plugin TOC and generated Lua files stay in sync with guides/
     if not TOC_FILE.is_file():
         all_errors.append(f"missing addon TOC: {TOC_FILE}")
     else:
@@ -251,7 +302,7 @@ def main() -> int:
 
     print(
         f"OK: validated {len(files)} guides (Horde: {len(guides_by_faction['Horde'])}, "
-        f"Alliance: {len(guides_by_faction['Alliance'])}) and RXPGuides_CookingFishing plugin."
+        f"Alliance: {len(guides_by_faction['Alliance'])}) and RXPGuides_ForeverProfessions plugin."
     )
     return 0
 

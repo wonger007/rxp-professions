@@ -1,0 +1,103 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Tailoring
+#guideKind profession
+<< Horde
+#name 1-300 Tailoring (H)
+#displayname 1-300 Tailoring
+
+step
+    .goto Orgrimmar,63.2,49.8,-1
+    .goto Undercity,70.2,29.8,-1
+    .goto Thunder Bluff,44.6,45.2,-1
+    >>Talk to |cRXP_FRIENDLY_Snang|r (Orgrimmar), |cRXP_FRIENDLY_Victor Ward|r (Undercity), or |cRXP_FRIENDLY_Vhan|r (Thunder Bluff)
+    *Shopping list (1-150): 60 Linen Cloth, 111 Wool Cloth, 220 Silk Cloth, 30 Heavy Leather, 115 Mageweave Cloth, 28 Coarse Thread, 82 Fine Thread, 10 Blue Dye
+    .maxskill tailoring,75 >>Learn Apprentice Tailoring
+    .target Snang
+    .target Victor Ward
+    .target Vhan
+    .skill tailoring,55,1
+step
+    .goto Orgrimmar,63.2,49.8,-1
+    .goto Undercity,70.2,29.8,-1
+    .goto Thunder Bluff,44.6,45.2,-1
+    >>Craft Apprentice Tailoring recipes (buy 28 Coarse Thread from Tailoring Supply vendor):
+    *1-30: 30x Bolt of Linen Cloth (60 Linen Cloth) — keep all
+    *30-55: 28x Linen Belt (28 Bolt of Linen Cloth, 28 Coarse Thread)
+    .skill tailoring,55 >>Level Tailoring to 55
+step
+    .goto Orgrimmar,63.2,49.8,-1
+    .goto Undercity,70.2,29.8,-1
+    .goto Thunder Bluff,44.6,45.2,-1
+    >>Talk to |cRXP_FRIENDLY_Magar|r (Orgrimmar), |cRXP_FRIENDLY_Rhiannon Davis|r (Undercity), or |cRXP_FRIENDLY_Tepa|r (Thunder Bluff) (requires level 10, 5s)
+    .maxskill tailoring,150 >>Learn Journeyman Tailoring
+    .target Magar
+    .target Rhiannon Davis
+    .target Tepa
+    .skill tailoring,140,1
+step
+    .goto Orgrimmar,63.2,49.8,-1
+    .goto Undercity,70.2,29.8,-1
+    .goto Thunder Bluff,44.6,45.2,-1
+    >>Craft Journeyman Tailoring recipes (buy 82 Fine Thread, 10 Blue Dye):
+    *55-80: 37x Bolt of Woolen Cloth (111 Wool Cloth) — keep all
+    *80-95: 22x Woolen Cape (22 Bolt of Woolen Cloth, 22 Fine Thread)
+    *95-100: 5x Double-stitched Woolen Shoulders (15 Bolt of Woolen Cloth, 10 Fine Thread)
+    *100-120: 55x Bolt of Silk Cloth (220 Silk Cloth) — keep all (you need 203 total by 185)
+    *120-125: 5x Azure Silk Hood (10 Bolt of Silk Cloth, 10 Blue Dye, 5 Fine Thread)
+    *125-140: 15x Small Silk Pack (45 Bolt of Silk Cloth, 30 Heavy Leather, 45 Fine Thread)
+    .skill tailoring,140 >>Level Tailoring to 140
+step
+    .goto Undercity,70.2,29.8
+    >>Talk to |cRXP_FRIENDLY_Josef Gregorian|r in Undercity (requires level 20, 50s)
+    *Shopping list (150-225): 592 Silk Cloth, 605 Mageweave Cloth, 115 Runecloth, 42 Fine Thread, 74 Red Dye, 98 Silken Thread
+    .maxskill tailoring,225 >>Learn Expert Tailoring
+    .target Josef Gregorian
+    .skill tailoring,200,1
+step
+    .goto Undercity,70.2,29.8
+    >>Craft Expert Tailoring recipes:
+    *140-150: 23x Bolt of Mageweave (115 Mageweave Cloth) — keep all (144 total needed by 225)
+    *150-171: 21x Crimson Silk Vest (84 Bolt of Silk Cloth, 42 Red Dye, 42 Fine Thread)
+    *171-185: 16x Crimson Silk Pantaloons (64 Bolt of Silk Cloth, 32 Red Dye, 32 Silken Thread)
+    *185-200: 22x Black Mageweave Leggings (44 Bolt of Mageweave, 66 Silken Thread)
+    .skill tailoring,200 >>Level Tailoring to 200
+step
+    .goto Hillsbrad Foothills,63.7,20.8
+    >>Talk to |cRXP_FRIENDLY_Daryl Stack|r in Tarren Mill, Hillsbrad Foothills (requires level 35, 5g)
+    *Vendor materials (200-300): 44 Heavy Silken Thread, 34 Red Dye, 132 Rune Thread
+    .maxskill tailoring,300 >>Learn Artisan Tailoring
+    .target Daryl Stack
+step
+    .goto Hillsbrad Foothills,63.7,20.8
+    >>Craft Artisan Tailoring recipes:
+    *200-205: 5x Black Mageweave Shoulders (15 Bolt of Mageweave, 10 Heavy Silken Thread)
+    *205-215: 23x Bolt of Runecloth (115 Runecloth) — keep all (311 total needed by 280)
+    *215-225: 17x Red Mageweave Bag (85 Bolt of Mageweave, 34 Red Dye, 34 Heavy Silken Thread) — alt: 10x Runecloth Belt
+    *225-240: 24x Runecloth Belt (72 Bolt of Runecloth, 24 Rune Thread)
+    .skill tailoring,240 >>Level Tailoring to 240
+step
+    .goto Winterspring,61.2,37.2
+    >>Talk to |cRXP_FRIENDLY_Qia|r inside the bank building in Everlook, Winterspring and buy |cRXP_LOOT_Pattern: Runecloth Gloves|r (BoP)
+    .buy 14481,1 >>Buy Pattern: Runecloth Gloves
+    .collect 14481,1 >>Have Pattern: Runecloth Gloves
+    .use 14481
+    .target Qia
+    .skill tailoring,250,1
+step
+    .goto Winterspring,61.2,37.2
+    >>Craft 11x Runecloth Gloves (44 Bolt of Runecloth, 44 Rugged Leather, 11 Rune Thread) from 240 to 250
+    .skill tailoring,250 >>Level Tailoring to 250
+step
+    .goto Winterspring,61.2,37.2
+    >>Obtain |cRXP_LOOT_Pattern: Runecloth Cuffs|r (BoP) in Mount Hyjal (quest Threading a Solution 95769 from Kal'tinzan::265788 in Elderwild, or bought from Pexmit) and craft 39x Runecloth Cuffs (195 Bolt of Runecloth, 39 Ironweb Spider Silk, 39 Rune Thread)
+    *Alt without Cuffs pattern: Runecloth Gloves to 260, then Pattern: Runecloth Shoulders (AH) to 280
+    .use 254124
+    .skill tailoring,280 >>Level Tailoring to 280
+step
+    .goto Winterspring,61.2,37.2
+    >>Craft from 280 to 300 using whichever pattern you have:
+    *58x Runecloth Shoulders (406 Bolt of Runecloth, 116 Ironweb Spider Silk, 232 Rugged Leather, 58 Rune Thread — AH pattern)
+    *Alt: 58x Wizardweave Turban (AH pattern) or Cenarion Circle patterns from Mishta in Silithus (requires a Loom)
+    .skill tailoring,300 >>Level Tailoring to 300

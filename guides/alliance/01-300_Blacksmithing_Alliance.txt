@@ -1,0 +1,95 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Blacksmithing
+#guideKind profession
+<< Alliance
+#name 1-300 Blacksmithing (A)
+#displayname 1-300 Blacksmithing
+
+step
+    .goto Ironforge,51.6,42.8,-1
+    .goto Stormwind City,63.5,37.2,-1
+    >>Talk to |cRXP_FRIENDLY_Groum Stonebeard|r (Ironforge) or |cRXP_FRIENDLY_Dane Lindgren|r (Stormwind City)
+    *Buy a Blacksmith Hammer (5956) from the nearby Blacksmithing Supply vendor (Thurgrum Deepforge / Kaita Deepforge)
+    *Shopping list (1-150): 198 Rough Stone, 14 Silver Bar, 120 Coarse Stone, 258 Bronze Bar, 90 Heavy Stone, 60 Iron Bar, 10 Green Dye
+    .buy 5956,1 >>Buy a Blacksmith Hammer
+    .collect 5956,1 >>Have a Blacksmith Hammer
+    .maxskill blacksmithing,75 >>Learn Apprentice Blacksmithing
+    .target Groum Stonebeard
+    .target Dane Lindgren
+    .skill blacksmithing,75,1
+step
+    .goto Ironforge,51.6,42.8,-1
+    .goto Stormwind City,63.5,37.2,-1
+    >>Craft Apprentice Blacksmithing recipes:
+    *1-25: 30x Rough Sharpening Stone (30 Rough Stone)
+    *25-75: 84x Rough Grinding Stone (168 Rough Stone)
+    .skill blacksmithing,75 >>Level Blacksmithing to 75
+step
+    .goto Ironforge,51.6,42.8,-1
+    .goto Stormwind City,63.5,37.2,-1
+    >>Talk to |cRXP_FRIENDLY_Rotgath Stonebeard|r (Ironforge) or |cRXP_FRIENDLY_Therum Deepforge|r (Stormwind City) (requires level 10, 5s)
+    .maxskill blacksmithing,150 >>Learn Journeyman Blacksmithing
+    .target Rotgath Stonebeard
+    .target Therum Deepforge
+    .skill blacksmithing,140,1
+step
+    .goto Ironforge,51.6,42.8,-1
+    .goto Stormwind City,63.5,37.2,-1
+    >>Craft Journeyman Blacksmithing recipes:
+    *75-84: 60x Coarse Grinding Stone (120 Coarse Stone) — keep all 60
+    *84-95: 11x Rough Bronze Leggings (66 Bronze Bar)
+    *95-100: 5x Patterned Bronze Bracers (25 Bronze Bar, 10 Coarse Grinding Stone)
+    *100-115: 30x Heavy Grinding Stone (90 Heavy Stone) — keep all 30 for 185
+    *115-126: 11x Patterned Bronze Bracers (55 Bronze Bar, 22 Coarse Grinding Stone)
+    *126-140: 14x Silvered Bronze Gauntlets (112 Bronze Bar, 14 Silver Bar, 28 Coarse Grinding Stone) — alt: 14x Bronze Warhammer
+    .skill blacksmithing,140 >>Level Blacksmithing to 140
+step
+    .goto Ironforge,52.6,40.8
+    >>Talk to |cRXP_FRIENDLY_Bengus Deepforge|r in Ironforge (requires level 20, 50s)
+    *Buy 40 Green Dye (2605) from Bombus Finespindle in Ironforge
+    *Shopping list (150-210): 180 Iron Bar, 30 Green Dye, 60 Solid Stone, 75 Steel Bar, 204 Mithril Bar
+    .maxskill blacksmithing,225 >>Learn Expert Blacksmithing
+    .target Bengus Deepforge
+    .skill blacksmithing,210,1
+step
+    .goto Ironforge,52.6,40.8
+    >>Craft Expert Blacksmithing recipes:
+    *140-175: 40x Green Iron Bracers (240 Iron Bar, 40 Green Dye)
+    *175-180: 8x Solid Grinding Stone (32 Solid Stone) — keep (if you have Plans: Mithril Spurs, craft 129 total to 185 and skip next)
+    *180-185: 28x Solid Sharpening Stone (28 Solid Stone)
+    *185-195: 15x Golden Scale Bracers (75 Steel Bar, 30 Heavy Grinding Stone) — Alliance: keep 6 if choosing Armorsmithing
+    *195-210: 17x Mithril Plate Pants (204 Mithril Bar)
+    .skill blacksmithing,210 >>Level Blacksmithing to 210
+step
+    .goto Stranglethorn Vale,29.0,75.5
+    >>Talk to |cRXP_FRIENDLY_Brikk Keencraft|r in Booty Bay, Stranglethorn Vale (requires level 35, 5g)
+    *Tip: Buy Plans: Mithril Spurs (7989) on the AH if affordable — saves ~130 Thorium Bar and ~150 Mithril Bar
+    .maxskill blacksmithing,300 >>Learn Artisan Blacksmithing
+    .target Brikk Keencraft
+step
+    .goto Stranglethorn Vale,29.0,75.5
+    >>Craft from 210 to 245 (with Plans: Mithril Spurs — or Heavy Mithril path):
+    *Mithril Spurs path: 210-225: 15x Mithril Spurs; 225-235: 16x Dense Sharpening Stone (16 Dense Stone); 235-245: 28x Mithril Spurs
+    *Heavy Mithril path: 210-215: 6x Heavy Mithril Axe; 215-225: 10x Mithril Coif; 225-235: 16x Dense Sharpening Stone; 235-240: 11x Heavy Mithril Boots; 240-245: 5x Imperial Plate Belt
+    .skill blacksmithing,245 >>Level Blacksmithing to 245
+step
+    .goto Tanaris,51.4,28.7
+    >>Talk to |cRXP_FRIENDLY_Derotain Mudsipper::14567|r in Gadgetzan, Tanaris (level 50+)
+    *Complete A Blue Light Bargain (7652) then Imperial Plate Bracer (7655, 20 Thorium Bar) — bring 40+ Thorium Bar if also getting Belt/Boots/Leggings
+    .accept 7652 >>Accept A Blue Light Bargain
+    .target Derotain Mudsipper::14567
+    .skill blacksmithing,270,1
+step
+    .goto Tanaris,51.4,28.7
+    >>Craft 27x Imperial Plate Bracers (540 Thorium Bar, 27 Star Ruby) from 245 to 270
+    *Alt: Thorium Belt (245-255) or dungeon-drop Officer's Gloves (250-255)
+    .skill blacksmithing,270 >>Level Blacksmithing to 270
+step
+    .goto Tanaris,51.4,28.7
+    >>Craft from 270 to 300 using whichever plans are cheapest on your realm:
+    *Option A (cheapest with AH plans): 22x Radiant Boots (270-290) + 10x Radiant Leggings (290-300) — 508 Thorium Bar, 128 Heart of Fire
+    *Option B (Thorium Leggings plan): 8-11x Imperial Plate Bracers (270-275) + 27x Thorium Leggings (275-300)
+    *Option C (no AH plans, quest recipes from Derotain Mudsipper): 20x Imperial Plate Boots (270-290) + 10x Imperial Plate Leggings (290-300)
+    .skill blacksmithing,300 >>Level Blacksmithing to 300

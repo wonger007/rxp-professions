@@ -1,0 +1,86 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup First Aid
+#guideKind profession
+<< Horde
+#name 1-300 First Aid (H)
+#displayname 1-300 First Aid
+
+step
+    .goto Orgrimmar,34.2,84.4,-1
+    .goto Undercity,73.4,55.2,-1
+    .goto Thunder Bluff,29.6,21.2,-1
+    >>Talk to |cRXP_FRIENDLY_Arnok|r (Orgrimmar), |cRXP_FRIENDLY_Mary Edras|r (Undercity), or |cRXP_FRIENDLY_Pand Stonebinder|r (Thunder Bluff)
+    *Shopping list (1-225): 180 Linen Cloth (or 86 Peacebloom + 32 Linen), 163 Wool Cloth (or 12 Wool + 54 Spider Ichor + 31 Bruiseweed), 141 Silk Cloth, 19 Mageweave Cloth
+    *Shopping list (225-300): 89 Mageweave Cloth, 71 Runecloth
+    .maxskill firstaid,75 >>Learn Apprentice First Aid
+    .target Arnok
+    .target Mary Edras
+    .target Pand Stonebinder
+    .skill firstaid,75,1
+step
+    .goto Orgrimmar,34.2,84.4,-1
+    .goto Undercity,73.4,55.2,-1
+    .goto Thunder Bluff,29.6,21.2,-1
+    >>Craft Apprentice First Aid (Bandages path — or 86x Minor Healing Potion with Peacebloom, Mild Spices, Empty Vial):
+    *1-40: 50x Linen Bandage (50 Linen Cloth)
+    *40-75: 49x Heavy Linen Bandage (98 Linen Cloth)
+    .skill firstaid,75 >>Level First Aid to 75
+step
+    .goto Orgrimmar,34.2,84.4,-1
+    .goto Undercity,73.4,55.2,-1
+    .goto Thunder Bluff,29.6,21.2,-1
+    >>Talk to your First Aid trainer to learn Journeyman First Aid (and learn Silk Bandage before you leave at 150)
+    .maxskill firstaid,150 >>Learn Journeyman First Aid
+    .target Arnok
+    .target Mary Edras
+    .target Pand Stonebinder
+    .skill firstaid,150,1
+step
+    .goto Orgrimmar,34.2,84.4,-1
+    .goto Undercity,73.4,55.2,-1
+    .goto Thunder Bluff,29.6,21.2,-1
+    >>Craft Journeyman First Aid (Bandages path — or 90-125 Simple Poultice + 125-150 Healing Potion if cheaper):
+    *75-80: 16x Heavy Linen Bandage (32 Linen Cloth)
+    *80-115: 55x Wool Bandage (55 Wool Cloth)
+    *115-150: 54x Heavy Wool Bandage (108 Wool Cloth)
+    *Learn Silk Bandage from your trainer before leaving
+    .skill firstaid,150 >>Level First Aid to 150
+step
+    .goto Dustwallow Marsh,36.5,30.4
+    >>Talk to |cRXP_FRIENDLY_Balai Lok'Wein|r in Brackenwall Village, Dustwallow Marsh (or buy all three on the AH) and read |cRXP_LOOT_Expert First Aid - Under Wraps|r (requires First Aid 125)
+    .buy 16084,1 >>Buy Expert First Aid - Under Wraps
+    .buy 16112,1 >>Buy Manual: Heavy Silk Bandage
+    .buy 16113,1 >>Buy Manual: Mageweave Bandage
+    .collect 16112,1 >>Have Manual: Heavy Silk Bandage
+    .collect 16113,1 >>Have Manual: Mageweave Bandage
+    .use 16084
+    .maxskill firstaid,225 >>Learn Expert First Aid (cap 225)
+    .target Balai Lok'Wein
+    .skill firstaid,225,1
+step
+    .goto Dustwallow Marsh,36.5,30.4
+    >>Craft Expert First Aid bandages:
+    *150-180: 47x Silk Bandage (47 Silk Cloth)
+    *180-210: Use Manual: Heavy Silk Bandage (16112) and craft 47x Heavy Silk Bandage (94 Silk Cloth)
+    *210-225: Use Manual: Mageweave Bandage (16113) and craft 19x Mageweave Bandage (19 Mageweave Cloth)
+    .use 16112
+    .use 16113
+    .skill firstaid,225 >>Level First Aid to 225
+step
+    .goto Arathi Highlands,73.4,36.9
+    >>Bring ~90 Mageweave Cloth and ~70 Runecloth to |cRXP_FRIENDLY_Doctor Gregory Victor|r in Hammerfall, Arathi Highlands (requires level 35 and First Aid 225)
+    *Put the Triage Bandages on your action bar, press CTRL+V for health bars, heal critically injured patients first, save 15, and turn in immediately
+    .accept 6622 >>Accept Triage
+    .turnin 6622 >>Turn in Triage (unlocks Artisan First Aid, cap 300)
+    .target Doctor Gregory Victor
+step
+    .goto Arathi Highlands,73.4,36.9
+    >>Learn each bandage from |cRXP_FRIENDLY_Doctor Gregory Victor|r and craft to 300:
+    *225-240: 29x Mageweave Bandage (29 Mageweave Cloth)
+    *240-260: 30x Heavy Mageweave Bandage (60 Mageweave Cloth)
+    *260-290: 47x Runecloth Bandage (47 Runecloth) — alt at 275: 30x Major Healing Potion (Manual 255729 from AH / Pexmit / Ortak Lomgok)
+    *290-300: 12x Heavy Runecloth Bandage (24 Runecloth)
+    .target Doctor Gregory Victor
+    .skill firstaid,300 >>Level First Aid to 300

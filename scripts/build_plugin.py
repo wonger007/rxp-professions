@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate RXPGuides_CookingFishing Lua guide files from guides/**/*.txt."""
+"""Generate RXPGuides_ForeverProfessions Lua guide files from guides/**/*.txt."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GUIDES_DIR = ROOT / "guides"
-ADDON_DIR = ROOT / "RXPGuides_CookingFishing"
+ADDON_DIR = ROOT / "RXPGuides_ForeverProfessions"
 
 
 def render_faction_lua(faction: str, folder: str) -> str:

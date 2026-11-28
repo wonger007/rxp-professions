@@ -1,0 +1,27 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Lockpicking
+#guideKind profession
+<< Alliance Rogue
+#name 1-300 Lockpicking (A)
+#displayname 1-300 Lockpicking
+
+step
+    .goto Redridge Mountains,52.0,44.5
+    >>Pick the fast-respawning |cRXP_LOOT_Practice Lockboxes|r north of Lake Everstill in Redridge Mountains until Lockpicking reaches 100 (requires character level 20)
+    .skill lockpicking,100 >>Level Lockpicking to 100 north of Lake Everstill
+step
+    .goto Ashenvale,12.5,26.0
+    >>Pick |cRXP_LOOT_Waterlogged Footlockers|r along the shore of Zoram Strand in Ashenvale until Lockpicking reaches 150 (requires character level 30)
+    *At 110+ you can also open the underwater Waterlogged Footlockers
+    .skill lockpicking,150 >>Level Lockpicking to 150 at Zoram Strand
+step
+    .goto Badlands,42.0,28.0
+    >>Go to Angor Fortress in Badlands: pick |cRXP_LOOT_Battered Footlockers|r upstairs (150-175), then |cRXP_LOOT_Dented Footlockers|r downstairs (175-225; requires character level 45)
+    .skill lockpicking,225 >>Level Lockpicking to 225 at Angor Fortress
+step
+    .goto Searing Gorge,44.0,52.0,-1
+    .goto Tanaris,73.0,47.0,-1
+    >>Pick |cRXP_LOOT_Dented Footlockers|r in The Slag Pit (Searing Gorge, recommended — lower part needs 200, upper part goes all the way to 300) OR Lost Rigger Cove (Tanaris east coast) until Lockpicking reaches 300 (requires character level 60)
+    .skill lockpicking,300 >>Level Lockpicking to 300 in The Slag Pit or Lost Rigger Cove

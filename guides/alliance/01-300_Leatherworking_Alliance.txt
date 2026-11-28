@@ -1,0 +1,103 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Leatherworking
+#guideKind profession
+<< Alliance
+#name 1-300 Leatherworking (A)
+#displayname 1-300 Leatherworking
+
+step
+    .goto Stormwind City,67.6,49.4,-1
+    .goto Ironforge,40.2,33.4,-1
+    .goto Darnassus,64.4,21.6,-1
+    >>Talk to |cRXP_FRIENDLY_Randal Worth|r (Stormwind City), |cRXP_FRIENDLY_Gretta Finespindle|r (Ironforge), or |cRXP_FRIENDLY_Darianna|r (Darnassus)
+    *Shopping list (1-150): 105 Ruined Leather Scraps, 247 Light Leather, 10 Light Hide, 152 Medium Leather, 20 Medium Hide, 25 Heavy Hide, 105 Salt, 124 Coarse Thread, 72 Fine Thread, 20 Gray Dye
+    .maxskill leatherworking,75 >>Learn Apprentice Leatherworking
+    .target Randal Worth
+    .target Gretta Finespindle
+    .target Darianna
+    .skill leatherworking,70,1
+step
+    .goto Stormwind City,67.6,49.4,-1
+    .goto Ironforge,40.2,33.4,-1
+    .goto Darnassus,64.4,21.6,-1
+    >>Craft Apprentice Leatherworking recipes (buy Salt and Coarse Thread from the nearby Leatherworking Supply vendor):
+    *1-30: 35x Light Leather (105 Ruined Leather Scraps)
+    *30-40: 10x Cured Light Hide (10 Light Hide, 10 Salt) — keep all 10 (alt: 14x Light Armor Kit)
+    *40-70: 30x Embossed Leather Gloves (90 Light Leather, 60 Coarse Thread)
+    .skill leatherworking,70 >>Level Leatherworking to 70
+step
+    .goto Stormwind City,67.6,49.4,-1
+    .goto Ironforge,40.2,33.4,-1
+    .goto Darnassus,64.4,21.6,-1
+    >>Talk to |cRXP_FRIENDLY_Simon Tanner|r (Stormwind City), |cRXP_FRIENDLY_Fimble Finespindle|r (Ironforge), or |cRXP_FRIENDLY_Faldron|r (Darnassus) (requires level 10, 5s)
+    .maxskill leatherworking,150 >>Learn Journeyman Leatherworking
+    .target Simon Tanner
+    .target Fimble Finespindle
+    .target Faldron
+    .skill leatherworking,150,1
+step
+    .goto Stormwind City,67.6,49.4,-1
+    .goto Ironforge,40.2,33.4,-1
+    .goto Darnassus,64.4,21.6,-1
+    >>Craft Journeyman Leatherworking recipes:
+    *70-80: 10x Embossed Leather Pants (10 Cured Light Hide, 60 Light Leather, 20 Coarse Thread)
+    *80-95: 20x Cured Medium Hide (20 Medium Hide, 20 Salt) — keep all 20
+    *95-105: 22x Fine Leather Belt (132 Light Leather, 44 Coarse Thread) — keep 20
+    *105-125: 20x Dark Leather Belt (20 Fine Leather Belt, 20 Cured Medium Hide, 40 Fine Thread, 20 Gray Dye)
+    *125-130: 8x Heavy Leather (40 Medium Leather) — keep
+    *130-143: 25x Cured Heavy Hide (25 Heavy Hide, 75 Salt) — keep all 25 for 150-175
+    *143-150: 8x Hillman's Leather Gloves (112 Medium Leather, 32 Fine Thread)
+    .skill leatherworking,150 >>Level Leatherworking to 150
+step
+    .goto Darnassus,64.4,21.6
+    >>Talk to |cRXP_FRIENDLY_Telonis|r in Darnassus (requires level 20, 50s)
+    *Shopping list (150-225): 292 Heavy Leather, 10 Iron Buckle, 390 Thick Leather, 50 Fine Thread, 134 Silken Thread
+    .maxskill leatherworking,225 >>Learn Expert Leatherworking
+    .target Telonis
+    .skill leatherworking,205,1
+step
+    .goto Darnassus,64.4,21.6
+    >>Craft Expert Leatherworking recipes:
+    *150-165: 15x Barbaric Shoulders (120 Heavy Leather, 15 Cured Heavy Hide, 30 Fine Thread) — alt without hides: Pattern: Barbaric Leggings from Lardan in Ashenvale
+    *165-175: 10x Guardian Gloves (40 Heavy Leather, 10 Cured Heavy Hide, 10 Silken Thread)
+    *175-185: 10x Barbaric Harness (140 Heavy Leather, 20 Fine Thread, 10 Iron Buckle) — alt: 10x Thick Armor Kit
+    *185-205: 22x Nightscape Headband (110 Thick Leather, 44 Silken Thread)
+    .skill leatherworking,205 >>Level Leatherworking to 205
+step
+    .goto The Hinterlands,13.4,43.4
+    >>Talk to |cRXP_FRIENDLY_Drakk Stonehand|r in Aerie Peak, The Hinterlands (requires level 35, 5g)
+    *Shopping list (225-265): 224 Thick Leather, 64 Silken Thread, 288 Rugged Leather, 36 Black Dye, 36 Rune Thread
+    .maxskill leatherworking,300 >>Learn Artisan Leatherworking
+    .target Drakk Stonehand
+step
+    .goto The Hinterlands,13.4,43.4
+    >>Craft 36x Nightscape Pants (504 Thick Leather, 144 Silken Thread) from 205 to 235
+    .skill leatherworking,235 >>Level Leatherworking to 235
+step
+    .goto Western Plaguelands,43.0,84.2
+    >>Talk to |cRXP_FRIENDLY_Leonard Porter|r at Chillwind Camp in Western Plaguelands and buy |cRXP_LOOT_Pattern: Wicked Leather Gauntlets|r (BoP)
+    .buy 15725,1 >>Buy Pattern: Wicked Leather Gauntlets
+    .collect 15725,1 >>Have Pattern: Wicked Leather Gauntlets
+    .use 15725
+    .target Leonard Porter
+    .skill leatherworking,265,1
+step
+    .goto Western Plaguelands,43.0,84.2
+    >>Craft 36x Wicked Leather Gauntlets (288 Rugged Leather, 36 Black Dye, 36 Rune Thread) from 235 to 265
+    *Alt if you have the pattern: Blue Suede Shoes, Wicked Leather Headband (255-265), or Charged Scorpid Bracers (255-265)
+    .skill leatherworking,265 >>Level Leatherworking to 265
+step
+    .goto Eastern Plaguelands,81.5,59.8
+    >>Talk to |cRXP_FRIENDLY_Jase Farlane|r at Light's Hope Chapel in Eastern Plaguelands and buy |cRXP_LOOT_Pattern: Runic Leather Headband|r (BoP)
+    .buy 15756,1 >>Buy Pattern: Runic Leather Headband
+    .collect 15756,1 >>Have Pattern: Runic Leather Headband
+    .use 15756
+    .target Jase Farlane
+    .skill leatherworking,300,1
+step
+    .goto Eastern Plaguelands,81.5,59.8
+    >>Craft 49x Runic Leather Headband (686 Rugged Leather, 490 Runecloth, 49 Rune Thread) from 265 to 300
+    *Cheaper AH pattern alternatives: Tooled Leather Bracers (270-300), Blue Suede Bracers (275-300), Blue Suede Shoulders (265-290), Wicked Leather Belt (295-300)
+    .skill leatherworking,300 >>Level Leatherworking to 300

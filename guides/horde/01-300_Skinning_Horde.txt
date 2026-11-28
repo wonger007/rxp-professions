@@ -1,0 +1,91 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Skinning
+#guideKind profession
+<< Horde
+#name 1-300 Skinning (H)
+#displayname 1-300 Skinning
+
+step
+    .goto Orgrimmar,63.2,45.2,-1
+    .goto Undercity,70.6,58.6,-1
+    .goto Thunder Bluff,44.4,43.2,-1
+    >>Talk to |cRXP_FRIENDLY_Thuwd|r (Orgrimmar), |cRXP_FRIENDLY_Killian Hagey|r (Undercity), or |cRXP_FRIENDLY_Mooranta|r (Thunder Bluff)
+    *Buy a Skinning Knife (7005) from the Leatherworking Supply / General Goods vendor — keep it in your bags
+    *Skyborne tip: pick Pelt Collecting for Beginners (247846) from Harvesting Windstones (93552) in Thendal Village, Zephras Isle
+    .buy 7005,1 >>Buy a Skinning Knife
+    .collect 7005,1 >>Have a Skinning Knife
+    .maxskill skinning,75 >>Learn Apprentice Skinning
+    .target Thuwd
+    .target Killian Hagey
+    .target Mooranta
+    .skill skinning,75,1
+step
+    .goto Durotar,44.0,62.0
+    >>Skin Mottled Boars in the Valley of Trials, Durotar (or any starting zone beasts — in Forever, starting-area mobs give skillups all the way to 75)
+    .mob Mottled Boar
+    .skill skinning,75 >>Level Skinning to 75
+step
+    .goto Orgrimmar,63.2,45.2,-1
+    .goto The Barrens,44.5,59.2,-1
+    .goto Thunder Bluff,44.4,43.2,-1
+    >>Learn Journeyman Skinning from |cRXP_FRIENDLY_Thuwd|r (Orgrimmar), |cRXP_FRIENDLY_Dranh|r (Camp Taurajo, The Barrens), or |cRXP_FRIENDLY_Mooranta|r (Thunder Bluff) (requires Skinning 50)
+    .maxskill skinning,150 >>Learn Journeyman Skinning
+    .target Thuwd
+    .target Dranh
+    .target Mooranta
+    .skill skinning,125,1
+step
+    .goto The Barrens,58.0,54.0
+    >>Kill and skin Sunscale Scytheclaws, Zhevra Chargers, and Ornery Plainstriders west of Northwatch Hold in The Barrens until Skinning reaches 125 (then train Expert Skinning)
+    .mob Sunscale Scytheclaw
+    .mob Zhevra Charger
+    .mob Ornery Plainstrider
+    .skill skinning,125 >>Level Skinning to 125 in The Barrens
+step
+    .goto The Barrens,44.5,59.2,-1
+    .goto Orgrimmar,63.2,45.2,-1
+    >>Visit |cRXP_FRIENDLY_Dranh|r in Camp Taurajo (or a capital trainer) to learn Expert Skinning (requires Skinning 125)
+    .maxskill skinning,225 >>Learn Expert Skinning
+    .target Dranh
+    .target Thuwd
+    .skill skinning,150,1
+step
+    .goto The Barrens,58.0,54.0
+    >>Finish skinning around the raptor camp west of Northwatch Hold until Skinning reaches 150
+    .skill skinning,150 >>Level Skinning to 150 in The Barrens
+step
+    .goto Hillsbrad Foothills,45.0,32.0
+    >>In Hillsbrad Foothills outside Foothill Caverns, kill and skin Vicious Gray Bears and Starving Mountain Lions until Skinning reaches 160 (or go to Duskwood Rotting Orchard)
+    .mob Vicious Gray Bear
+    .mob Starving Mountain Lion
+    .skill skinning,160 >>Level Skinning to 160 outside Foothill Caverns
+step
+    .goto Hillsbrad Foothills,46.0,31.0
+    >>Enter Foothill Caverns and kill/skin Cave Yetis and Ferocious Yetis until Skinning reaches 225
+    .mob Cave Yeti
+    .mob Ferocious Yeti
+    .skill skinning,225 >>Level Skinning to 225 in Foothill Caverns
+step
+    .goto Feralas,74.5,43.0,-1
+    .goto Orgrimmar,63.2,45.2,-1
+    >>Talk to |cRXP_FRIENDLY_Kulleg Stonehorn|r in Camp Mojache, Feralas (or a capital trainer) to learn Artisan Skinning (requires Skinning 200)
+    .maxskill skinning,300 >>Learn Artisan Skinning
+    .target Kulleg Stonehorn
+    .target Thuwd
+step
+    .goto Feralas,55.0,56.0
+    >>Ride to the yeti cave at Feral Scar Vale in southern Feralas and kill/skin Feral Scar Yetis, Enraged Feral Scars, and (at 230+) Hulking Feral Scars until Skinning reaches 280
+    .mob Feral Scar Yeti
+    .mob Enraged Feral Scar
+    .mob Hulking Feral Scar
+    .skill skinning,280 >>Level Skinning to 280 in Feral Scar Vale
+step
+    .goto Un'Goro Crater,32.0,45.0
+    >>Fly to Marshal's Refuge and kill/skin Diemetradons, Pterrordaxes, Elder Diemetradons, and Frenzied Pterrordaxes in western Un'Goro Crater until Skinning reaches 300
+    .mob Diemetradon
+    .mob Pterrordax
+    .mob Elder Diemetradon
+    .mob Frenzied Pterrordax
+    .skill skinning,300 >>Level Skinning to 300 in Un'Goro Crater

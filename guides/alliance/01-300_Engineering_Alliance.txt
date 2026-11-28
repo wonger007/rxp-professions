@@ -1,0 +1,100 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Engineering
+#guideKind profession
+<< Alliance
+#name 1-300 Engineering (A)
+#displayname 1-300 Engineering
+
+step
+    .goto Ironforge,68.6,43.8,-1
+    .goto Stormwind City,61.6,32.2,-1
+    >>Talk to |cRXP_FRIENDLY_Jemma Quikswitch|r (Ironforge, recommended — Expert trainer is here too) or |cRXP_FRIENDLY_Sprite Jumpsprocket|r (Stormwind City)
+    *Buy a Blacksmith Hammer (5956) from the nearby Engineering/Blacksmithing Supply vendor
+    *Shopping list (1-150): 56 Rough Stone, 62 Copper Bar, 45 Linen Cloth, 51 Coarse Stone, 5 Silver Bar (or 30 Light Leather + 10 Tigerseye), 80 Bronze Bar, 25 Weak Flux, 10 Moss Agate, 40 Heavy Stone, 15 Wool Cloth
+    .buy 5956,1 >>Buy a Blacksmith Hammer
+    .collect 5956,1 >>Have a Blacksmith Hammer
+    .maxskill engineering,75 >>Learn Apprentice Engineering
+    .target Jemma Quikswitch
+    .target Sprite Jumpsprocket
+    .skill engineering,56,1
+step
+    .goto Ironforge,68.6,43.8,-1
+    .goto Stormwind City,61.6,32.2,-1
+    >>Craft Apprentice Engineering recipes:
+    *1-35: 56x Rough Blasting Powder (56 Rough Stone) — keep all
+    *35-55: 28x Handful of Copper Bolts (28 Copper Bar) — keep all
+    *55-56: 1x Arclight Spanner (6 Copper Bar) — keep this tool
+    .skill engineering,56 >>Level Engineering to 56
+step
+    .goto Ironforge,68.6,43.8,-1
+    .goto Stormwind City,61.6,32.2,-1
+    >>Talk to |cRXP_FRIENDLY_Trixie Quikswitch|r (Ironforge) or |cRXP_FRIENDLY_Lilliam Sparkspindle|r (Stormwind City) (requires level 10, 5s)
+    .maxskill engineering,150 >>Learn Journeyman Engineering
+    .target Trixie Quikswitch
+    .target Lilliam Sparkspindle
+    .skill engineering,150,1
+step
+    .goto Ironforge,68.6,43.8,-1
+    .goto Stormwind City,61.6,32.2,-1
+    >>Craft Journeyman Engineering recipes (buy 25 Weak Flux from Engineering Supply vendor):
+    *56-75: 28x Rough Copper Bomb (28 Copper Bar, 28 Handful of Copper Bolts, 56 Rough Blasting Powder, 28 Linen Cloth)
+    *75-95: 51x Coarse Blasting Powder (51 Coarse Stone) — keep all
+    *95-100: 17x Coarse Dynamite (51 Coarse Blasting Powder, 17 Linen Cloth)
+    *100-105: 5x Silver Contact (5 Silver Bar) — alt: 5x Flying Tiger Goggles
+    *105-125: 25x Bronze Tube (50 Bronze Bar, 25 Weak Flux) — keep 10
+    *125-135: 10x Standard Scope (10 Bronze Tube, 10 Moss Agate)
+    *135-150: 40x Heavy Blasting Powder (40 Heavy Stone) THEN 15x Whirring Bronze Gizmo (30 Bronze Bar, 15 Wool Cloth) — keep both
+    .skill engineering,150 >>Level Engineering to 150
+step
+    .goto Ironforge,68.8,45.2
+    >>Talk to |cRXP_FRIENDLY_Springspindle Fizzlegear|r in Tinker Town, Ironforge (requires level 20, 50s)
+    *Shopping list (150-225): 30 Bronze Bar, 45 Wool Cloth, 15 Medium Leather, 4 Steel Bar, 122 Solid Stone, 75 Mithril Bar, 21 Mageweave Cloth, 3 Iron Bar, 3 Silk Cloth
+    .maxskill engineering,225 >>Learn Expert Engineering
+    .target Springspindle Fizzlegear
+    .skill engineering,200,1
+step
+    .goto Ironforge,68.8,45.2
+    >>Craft Expert Engineering recipes:
+    *150-160: 15x Bronze Framework (30 Bronze Bar, 15 Medium Leather, 15 Wool Cloth) — keep all
+    *160-175: 15x Explosive Sheep (30 Heavy Blasting Powder, 15 Whirring Bronze Gizmo, 15 Bronze Framework, 30 Wool Cloth) — keep 5 if choosing Goblin
+    *175-193: 61x Solid Blasting Powder (122 Solid Stone) — keep all
+    *193-195: 1x Gyromatic Micro-Adjustor (4 Steel Bar, keep tool), then up to 3x Iron Grenade if needed
+    *195-200: 6x Mithril Tube (18 Mithril Bar) — keep all 6 if choosing Gnomish
+    .skill engineering,200 >>Level Engineering to 200
+step
+    .goto Ironforge,68.0,43.0
+    >>Before leaving Ironforge, talk to |cRXP_FRIENDLY_Gearcutter Cogspinner|r and buy |cRXP_LOOT_Schematic: Thorium Widget|r (plus Schematic: Thorium Grenade 16041 if on a PvP ruleset)
+    .buy 16042,1 >>Buy Schematic: Thorium Widget
+    .collect 16042,1 >>Have Schematic: Thorium Widget
+    .target Gearcutter Cogspinner
+    .skill engineering,286,1
+step
+    .goto Tanaris,52.3,27.7
+    >>Talk to |cRXP_FRIENDLY_Buzzek Bracketswing|r outside the inn in Gadgetzan, Tanaris (or Kaylaena Springwhisper::249235 in Mount Hyjal) (requires level 35, 5g)
+    *Shopping list (225-300): 84 Mithril Bar, 88 Dense Stone, 174 Thorium Bar, 28 Runecloth
+    .maxskill engineering,300 >>Learn Artisan Engineering
+    .target Buzzek Bracketswing
+step
+    .goto Tanaris,52.3,27.7
+    >>Craft Artisan Engineering recipes:
+    *200-215: 21x Unstable Trigger (21 Mithril Bar, 21 Mageweave Cloth, 21 Solid Blasting Powder) — keep 20
+    *215-238: 40x Mithril Casing (120 Mithril Bar) — keep all 40
+    *238-250: 20x Hi-Explosive Bomb (40 Mithril Casing, 20 Unstable Trigger, 40 Solid Blasting Powder)
+    *250-260: 44x Dense Blasting Powder (88 Dense Stone)
+    *260-286: 28x Thorium Widget (84 Thorium Bar, 28 Runecloth) — learn Schematic: Thorium Widget at 260
+    .use 16042
+    .skill engineering,286 >>Level Engineering to 286
+step
+    .goto Winterspring,60.8,38.6
+    >>Talk to |cRXP_FRIENDLY_Xizzer Fizzbolt|r in Everlook, Winterspring (or Kor'gar in Riverglades) and buy |cRXP_LOOT_Schematic: Thorium Tube|r (BoP)
+    .buy 16047,1 >>Buy Schematic: Thorium Tube
+    .collect 16047,1 >>Have Schematic: Thorium Tube
+    .use 16047
+    .target Xizzer Fizzbolt
+    .skill engineering,300,1
+step
+    .goto Winterspring,60.8,38.6
+    >>Craft 15x Thorium Tube (90 Thorium Bar) — alt if you have the world-drop schematic: 14x Thorium Shells
+    .skill engineering,300 >>Level Engineering to 300

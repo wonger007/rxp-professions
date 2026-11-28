@@ -1,0 +1,92 @@
+#forever
+#version 1
+#group +Profession Leveling
+#subgroup Cooking
+#guideKind profession
+<< Horde
+#name 1-300 Cooking (H)
+#displayname 1-300 Cooking (Standalone)
+
+step
+    .goto Thunder Bluff,50.7,53.1,-1
+    .goto Undercity,62.1,44.9,-1
+    .goto Orgrimmar,57.4,54.0,-1
+    >>Talk to |cRXP_FRIENDLY_Aska Mistrunner|r (Thunder Bluff), |cRXP_FRIENDLY_Eunice Burch|r (Undercity), or |cRXP_FRIENDLY_Zamja|r (Orgrimmar)
+    *Shopping list (1-225): 55 Raw Brilliant Smallfish (or Slitherskin Mackerel), 55 Raw Longjaw Mud Snapper (or Rainbow Fin Albacore), 53 Raw Bristle Whisker Catfish, 28 Tangy Clam Meat, 55 Raptor Flesh (or Raw Mithril Head Trout)
+    *Shopping list (225-300): 12 Giant Egg, 10 Zesty Clam Meat, 20 Alterac Swiss, 72 Raw Spotted Yellowtail (or Raw Redgill), 18 Raw Nightfin Snapper, 18 Refreshing Spring Water
+    .maxskill cooking,75 >>Learn Apprentice Cooking
+    .target Aska Mistrunner
+    .target Eunice Burch
+    .target Zamja
+    .skill cooking,50,1
+step
+    .goto Thunder Bluff,51.0,52.5,-1
+    .goto Undercity,62.3,43.1,-1
+    >>Buy |cRXP_LOOT_Recipe: Brilliant Smallfish|r (6325, Sewa Mistrunner / Lizbeth Cromwell), |cRXP_LOOT_Recipe: Longjaw Mud Snapper|r (6328), and |cRXP_LOOT_Recipe: Bristle Whisker Catfish|r (6330, Naal Mistrunner / Ronald Burch)
+    *Cook 55x Brilliant Smallfish (55 Raw Brilliant Smallfish) — or 55x Slitherskin Mackerel — until Cooking reaches 50
+    .use 6325
+    .skill cooking,50 >>Level Cooking to 50
+step
+    .goto Thunder Bluff,50.7,53.1,-1
+    .goto Undercity,62.1,44.9,-1
+    .goto Orgrimmar,57.4,54.0,-1
+    >>Learn Journeyman Cooking (requires Cooking 50), then cook:
+    *50-100: 55x Longjaw Mud Snapper (or 55x Rainbow Fin Albacore)
+    *100-150: 53x Bristle Whisker Catfish (53 Raw Bristle Whisker Catfish)
+    *Learn Goblin Deviled Clams from your trainer before leaving
+    .maxskill cooking,150 >>Learn Journeyman Cooking
+    .use 6328
+    .use 6330
+    .skill cooking,150 >>Level Cooking to 150
+step
+    .goto Desolace,26.2,69.8
+    >>Talk to |cRXP_FRIENDLY_Wulan|r in Shadowprey Village, Desolace and buy/read |cRXP_LOOT_Expert Cookbook|r (requires Cooking 125)
+    *Also buy 20 Alterac Swiss (8932) from Innkeeper Sikewa (24.1, 68.2) for the Artisan Cooking quest
+    .buy 16072,1 >>Buy Expert Cookbook
+    .use 16072
+    .maxskill cooking,225 >>Learn Expert Cooking (cap 225)
+    .target Wulan
+    .skill cooking,175,1
+step
+    .goto Desolace,26.2,69.8
+    >>Cook 28x Goblin Deviled Clams (28 Tangy Clam Meat, 28 Hot Spices) until Cooking reaches 175
+    .skill cooking,175 >>Level Cooking to 175
+step
+    .goto Dustwallow Marsh,36.7,31.0,-1
+    .goto Arathi Highlands,74.0,32.6,-1
+    .goto Stranglethorn Vale,32.7,29.2,-1
+    >>Buy |cRXP_LOOT_Recipe: Roast Raptor|r (BoP) from |cRXP_FRIENDLY_Ogg'marr|r (Brackenwall Village), |cRXP_FRIENDLY_Keena|r (Hammerfall), or |cRXP_FRIENDLY_Nerrist|r (Grom'gol) — alt: Recipe: Mithril Head Trout
+    .buy 12228,1 >>Buy Recipe: Roast Raptor
+    .collect 12228,1 >>Have Recipe: Roast Raptor
+    .use 12228
+    .target Ogg'marr
+    .target Keena
+    .target Nerrist
+    .skill cooking,225,1
+step
+    .goto Dustwallow Marsh,36.7,31.0
+    >>Cook 55x Roast Raptor (55 Raptor Flesh, 55 Hot Spices) — or 55x Mithril Headed Trout — until Cooking reaches 225
+    .skill cooking,225 >>Level Cooking to 225
+step
+    .goto Tanaris,52.6,28.0
+    >>Bring 12 Giant Egg, 10 Zesty Clam Meat, and 20 Alterac Swiss to |cRXP_FRIENDLY_Dirge Quikcleave|r in Gadgetzan, Tanaris (requires level 35 and Cooking 225)
+    .accept 6610 >>Accept Clamlette Surprise
+    .turnin 6610 >>Turn in Clamlette Surprise (unlocks Artisan Cooking, cap 300)
+    .target Dirge Quikcleave
+step
+    .goto Tanaris,66.6,22.1
+    >>Before leaving Tanaris, talk to |cRXP_FRIENDLY_Gikkix|r in Steamwheedle Port and buy |cRXP_LOOT_Recipe: Spotted Yellowtail|r and |cRXP_LOOT_Recipe: Nightfin Soup|r
+    .buy 13939,1 >>Buy Recipe: Spotted Yellowtail
+    .buy 13945,1 >>Buy Recipe: Nightfin Soup
+    .collect 13939,1 >>Have Recipe: Spotted Yellowtail
+    .collect 13945,1 >>Have Recipe: Nightfin Soup
+    .use 13939
+    .use 13945
+    .target Gikkix
+    .skill cooking,300,1
+step
+    .goto Tanaris,66.6,22.1
+    >>Cook through Artisan Cooking:
+    *225-285: 72x Spotted Yellowtail (72 Raw Spotted Yellowtail) — alt: 72x Filet of Redgill
+    *285-300: 18x Nightfin Soup (18 Raw Nightfin Snapper, 18 Refreshing Spring Water) — alt: 69x Filet of Redgill
+    .skill cooking,300 >>Level Cooking to 300
