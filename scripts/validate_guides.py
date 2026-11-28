@@ -96,6 +96,23 @@ AUTOCOMPLETE_CMDS = (
 )
 
 
+def find_luac() -> str | None:
+    """Prefer a Lua 5.1 compiler: WoW runs Lua 5.1, and newer luac accepts syntax it rejects."""
+    for name in ("luac5.1", "luac"):
+        path = shutil.which(name)
+        if path:
+            return path
+    return None
+
+
+def luac_syntax_errors(luac_bin: str, lua_path: pathlib.Path) -> list[str]:
+    # One file per call: luac 5.4.4 crashes when given several files with -p.
+    res = subprocess.run([luac_bin, "-p", str(lua_path)], capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        return [f"{lua_path}: Lua syntax error: {res.stderr.strip()}"]
+    return []
+
+
 def extract_faction(tag: str | None) -> str | None:
     if not tag:
         return None
@@ -299,6 +316,8 @@ def main() -> int:
             if lua_name not in toc_text.splitlines():
                 all_errors.append(f"{TOC_FILE}: does not list {lua_name}")
 
+    luac_bin = find_luac()
+
     from build_plugin import render_faction_lua
 
     for faction, folder, lua_name in (
@@ -315,6 +334,8 @@ def main() -> int:
                 all_errors.append(
                     f"{lua_path}: out of sync with guides/{folder}/*.txt (run python3 scripts/build_plugin.py)"
                 )
+            if luac_bin:
+                all_errors.extend(luac_syntax_errors(luac_bin, lua_path))
 
     if not FGA_TOC.is_file():
         all_errors.append(f"missing ForeverGoldAssistant TOC: {FGA_TOC}")
@@ -322,7 +343,6 @@ def main() -> int:
         fga_toc_lines = FGA_TOC.read_text(encoding="utf-8").splitlines()
         if not any(re.match(r"^## Interface:\s*\d+", line) for line in fga_toc_lines):
             all_errors.append(f"{FGA_TOC}: missing valid '## Interface:' line")
-        luac_bin = shutil.which("luac")
         for lua_name in ("Data.lua", "Core.lua", "UI.lua"):
             if lua_name not in fga_toc_lines:
                 all_errors.append(f"{FGA_TOC}: does not list {lua_name}")
@@ -331,14 +351,7 @@ def main() -> int:
             if not fga_lua.is_file():
                 all_errors.append(f"missing ForeverGoldAssistant Lua file: {fga_lua}")
             elif luac_bin:
-                res = subprocess.run(
-                    [luac_bin, "-p", str(fga_lua)],
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                )
-                if res.returncode != 0:
-                    all_errors.append(f"{fga_lua}: Lua syntax error: {res.stderr.strip()}")
+                all_errors.extend(luac_syntax_errors(luac_bin, fga_lua))
 
     if all_errors:
         for err in all_errors:
@@ -346,9 +359,17 @@ def main() -> int:
         print(f"Validation failed with {len(all_errors)} error(s).", file=sys.stderr)
         return 1
 
+    if luac_bin:
+        version = subprocess.run([luac_bin, "-v"], capture_output=True, text=True, check=False)
+        lua_note = f"Lua syntax checked with {(version.stdout or version.stderr).split('  ')[0].strip() or luac_bin}"
+        if pathlib.Path(luac_bin).name != "luac5.1":
+            lua_note += " (WoW runs Lua 5.1: install luac5.1 for an exact check)"
+    else:
+        lua_note = "Lua syntax not checked (no luac5.1 or luac found)"
     print(
         f"OK: validated {len(files)} guides (Horde: {len(guides_by_faction['Horde'])}, "
-        f"Alliance: {len(guides_by_faction['Alliance'])}) and RXPGuides_ForeverProfessions plugin."
+        f"Alliance: {len(guides_by_faction['Alliance'])}), RXPGuides_ForeverProfessions and "
+        f"ForeverGoldAssistant. {lua_note}."
     )
     return 0
 

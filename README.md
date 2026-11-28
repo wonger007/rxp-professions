@@ -66,7 +66,7 @@ Because this is a standalone plugin (`## Dependencies: RXPGuides`), updating `RX
 
 ## Validation
 
-Validates all 40 `.txt` guide files (headers, `#next` chaining, zones/coordinates, autocompleting objectives, IDs, skills, color codes), checks `RXPGuides_ForeverProfessions.toc` and `ForeverGoldAssistant.toc` (including `luac -p` syntax checks when `luac` is installed), and verifies the generated `.lua` files match `guides/`:
+Validates all 40 `.txt` guide files (headers, `#next` chaining, zones/coordinates, autocompleting objectives, IDs, skills, color codes), checks `RXPGuides_ForeverProfessions.toc` and `ForeverGoldAssistant.toc`, verifies the generated `.lua` files match `guides/`, and runs `luac -p` on every addon `.lua` file. It prefers `luac5.1`, since WoW runs Lua 5.1; with a newer `luac` the output says so, because newer syntax would pass there and still fail in game:
 
 ```bash
 python3 scripts/validate_guides.py
