@@ -59,7 +59,10 @@ local function RenderRows()
     end
 
     if FGA.countText then
-        FGA.countText:SetText(string.format("Showing %d of %d", math.min(VISIBLE_ROWS, #filteredRows), #filteredRows))
+        local total = #filteredRows
+        local first = total > 0 and (scrollOffset + 1) or 0
+        local last = math.min(scrollOffset + VISIBLE_ROWS, total)
+        FGA.countText:SetText(string.format("Showing %d-%d of %d", first, last, total))
     end
 
     if FGA.emptyText then
