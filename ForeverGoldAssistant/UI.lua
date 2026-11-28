@@ -7,6 +7,7 @@ FGA.activeTab = "craft"
 local currentRows = {}
 local filteredRows = {}
 local scrollOffset = 0
+local lastError = nil
 
 local function FilterRows()
     filteredRows = {}
@@ -60,6 +61,18 @@ local function RenderRows()
     if FGA.countText then
         FGA.countText:SetText(string.format("Showing %d of %d", math.min(VISIBLE_ROWS, #filteredRows), #filteredRows))
     end
+
+    if FGA.emptyText then
+        if lastError and #currentRows == 0 then
+            FGA.emptyText:SetText(lastError)
+            FGA.emptyText:Show()
+        elseif #filteredRows == 0 then
+            FGA.emptyText:SetText("No matching items found.")
+            FGA.emptyText:Show()
+        else
+            FGA.emptyText:Hide()
+        end
+    end
 end
 
 function FGA.Refresh()
@@ -92,18 +105,9 @@ function FGA.Refresh()
     end
 
     currentRows = rows or {}
+    lastError = err
     FilterRows()
     RenderRows()
-
-    if err and #currentRows == 0 then
-        FGA.emptyText:SetText(err)
-        FGA.emptyText:Show()
-    elseif #filteredRows == 0 then
-        FGA.emptyText:SetText("No matching items found.")
-        FGA.emptyText:Show()
-    else
-        FGA.emptyText:Hide()
-    end
 end
 
 local function CreateUI()
