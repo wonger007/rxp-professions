@@ -24,7 +24,7 @@ step
     .buy 6326,1 >>Buy Recipe: Slitherskin Mackerel
     .collect 6256,1 >>Buy a Fishing Pole from Zansoa
     .collect 6529,1 >>Buy at least 1 Shiny Bauble from Zansoa
-    .collect 6326,1 >>Buy Recipe: Slitherskin Mackerel from Zansoa
+    +Buy (or already know) Recipe: Slitherskin Mackerel
     .target Zansoa
     .skill fishing,75,1
 step

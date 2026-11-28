@@ -67,7 +67,7 @@ step
     .goto Orgrimmar,75.6,25.2
     >>Before leaving Orgrimmar, talk to |cRXP_FRIENDLY_Sovik|r and buy |cRXP_LOOT_Schematic: Thorium Widget|r (plus Schematic: Thorium Grenade 16041 if on a PvP ruleset)
     .buy 16042,1 >>Buy Schematic: Thorium Widget
-    .collect 16042,1 >>Have Schematic: Thorium Widget
+    +Buy (or already know) Schematic: Thorium Widget
     .target Sovik
     .skill engineering,286,1
 step

@@ -25,8 +25,7 @@ step
     .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
     .collect 6256,1 >>Buy a Fishing Pole from Tharynn Bouden
     .collect 6529,1 >>Buy at least 1 Shiny Bauble from Tharynn Bouden
-    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Tharynn Bouden
-    .collect 6328,1 >>Buy Recipe: Longjaw Mud Snapper from Tharynn Bouden
+    +Buy (or already know) Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper
     .target Tharynn Bouden
     .skill fishing,75,1
 step

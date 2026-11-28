@@ -53,8 +53,7 @@ step
     .buy 16084,1 >>Buy Expert First Aid - Under Wraps
     .buy 16112,1 >>Buy Manual: Heavy Silk Bandage
     .buy 16113,1 >>Buy Manual: Mageweave Bandage
-    .collect 16112,1 >>Have Manual: Heavy Silk Bandage
-    .collect 16113,1 >>Have Manual: Mageweave Bandage
+    +Buy (or already know) Manual: Heavy Silk Bandage and Manual: Mageweave Bandage
     .use 16084
     .maxskill firstaid,225 >>Learn Expert First Aid (cap 225)
     .target Deneb Walker

@@ -96,8 +96,7 @@ step
     >>Talk to |cRXP_FRIENDLY_Kelsey Yance|r in Booty Bay
     .buy 17062,1 >>Buy Recipe: Mithril Head Trout
     .buy 13941,1 >>Buy Recipe: Filet of Redgill
-    .collect 17062,1 >>Buy Recipe: Mithril Head Trout from Kelsey Yance
-    .collect 13941,1 >>Buy Recipe: Filet of Redgill from Kelsey Yance
+    +Buy (or already know) Recipe: Mithril Head Trout and Recipe: Filet of Redgill
     .target Kelsey Yance
     .skill cooking,250,1
 step
@@ -118,7 +117,7 @@ step
     .goto Desolace,26.2,69.8
     >>Fly to Shadowprey Village in Desolace and talk to |cRXP_FRIENDLY_Wulan|r (top floor of the eastern-most building)
     .buy 16072,1 >>Buy Expert Cookbook
-    .collect 16072,1 >>Buy Expert Cookbook from Wulan
+    +Buy (or already know) Expert Cookbook
     .target Wulan
     .maxskill cooking,225,1
 step

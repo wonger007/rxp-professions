@@ -507,7 +507,14 @@ step
     .goto Undercity,62.3,43.1,-1
     >>Buy |cRXP_LOOT_Recipe: Brilliant Smallfish|r (6325, Sewa Mistrunner / Lizbeth Cromwell), |cRXP_LOOT_Recipe: Longjaw Mud Snapper|r (6328), and |cRXP_LOOT_Recipe: Bristle Whisker Catfish|r (6330, Naal Mistrunner / Ronald Burch)
     *Cook 55x Brilliant Smallfish (55 Raw Brilliant Smallfish) — or 55x Slitherskin Mackerel — until Cooking reaches 50
+    .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
+    .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
+    .buy 6330,1 >>Buy Recipe: Bristle Whisker Catfish
     .use 6325
+    .target Sewa Mistrunner
+    .target Naal Mistrunner
+    .target Lizbeth Cromwell
+    .target Ronald Burch
     .skill cooking,50 >>Level Cooking to 50
 step
     .goto Thunder Bluff,50.7,53.1,-1
@@ -770,7 +777,7 @@ step
     .goto Orgrimmar,75.6,25.2
     >>Before leaving Orgrimmar, talk to |cRXP_FRIENDLY_Sovik|r and buy |cRXP_LOOT_Schematic: Thorium Widget|r (plus Schematic: Thorium Grenade 16041 if on a PvP ruleset)
     .buy 16042,1 >>Buy Schematic: Thorium Widget
-    .collect 16042,1 >>Have Schematic: Thorium Widget
+    +Buy (or already know) Schematic: Thorium Widget
     .target Sovik
     .skill engineering,286,1
 step
@@ -860,8 +867,7 @@ step
     .buy 16084,1 >>Buy Expert First Aid - Under Wraps
     .buy 16112,1 >>Buy Manual: Heavy Silk Bandage
     .buy 16113,1 >>Buy Manual: Mageweave Bandage
-    .collect 16112,1 >>Have Manual: Heavy Silk Bandage
-    .collect 16113,1 >>Have Manual: Mageweave Bandage
+    +Buy (or already know) Manual: Heavy Silk Bandage and Manual: Mageweave Bandage
     .use 16084
     .maxskill firstaid,225 >>Learn Expert First Aid (cap 225)
     .target Balai Lok'Wein
@@ -1555,7 +1561,7 @@ step
     .buy 6326,1 >>Buy Recipe: Slitherskin Mackerel
     .collect 6256,1 >>Buy a Fishing Pole from Zansoa
     .collect 6529,1 >>Buy at least 1 Shiny Bauble from Zansoa
-    .collect 6326,1 >>Buy Recipe: Slitherskin Mackerel from Zansoa
+    +Buy (or already know) Recipe: Slitherskin Mackerel
     .target Zansoa
     .skill fishing,75,1
 step
@@ -1600,8 +1606,7 @@ step
     .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
     .collect 6256,1 >>Buy a Fishing Pole from Harn Longcast
     .collect 6529,1 >>Buy at least 1 Shiny Bauble from Harn Longcast
-    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Harn Longcast
-    .collect 6328,1 >>Buy Recipe: Longjaw Mud Snapper from Harn Longcast
+    +Buy (or already know) Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper
     .target Harn Longcast
     .skill fishing,75,1
 step
@@ -1645,7 +1650,7 @@ step
     .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
     .collect 6256,1 >>Buy a Fishing Pole from Martine Tramblay
     .collect 6529,1 >>Buy at least 1 Shiny Bauble from Martine Tramblay
-    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Martine Tramblay
+    +Buy (or already know) Recipe: Brilliant Smallfish
     .target Martine Tramblay
     .skill fishing,75,1
 step
@@ -1811,8 +1816,7 @@ step
     >>Talk to |cRXP_FRIENDLY_Kelsey Yance|r in Booty Bay
     .buy 17062,1 >>Buy Recipe: Mithril Head Trout
     .buy 13941,1 >>Buy Recipe: Filet of Redgill
-    .collect 17062,1 >>Buy Recipe: Mithril Head Trout from Kelsey Yance
-    .collect 13941,1 >>Buy Recipe: Filet of Redgill from Kelsey Yance
+    +Buy (or already know) Recipe: Mithril Head Trout and Recipe: Filet of Redgill
     .target Kelsey Yance
     .skill cooking,250,1
 step
@@ -1833,7 +1837,7 @@ step
     .goto Desolace,26.2,69.8
     >>Fly to Shadowprey Village in Desolace and talk to |cRXP_FRIENDLY_Wulan|r (top floor of the eastern-most building)
     .buy 16072,1 >>Buy Expert Cookbook
-    .collect 16072,1 >>Buy Expert Cookbook from Wulan
+    +Buy (or already know) Expert Cookbook
     .target Wulan
     .maxskill cooking,225,1
 step

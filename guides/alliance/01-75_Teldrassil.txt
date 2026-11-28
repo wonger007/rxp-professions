@@ -20,8 +20,7 @@ step
     >>Talk to |cRXP_FRIENDLY_Nyoma|r in Dolanaar
     .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
     .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
-    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Nyoma
-    .collect 6328,1 >>Buy Recipe: Longjaw Mud Snapper from Nyoma
+    +Buy (or already know) Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper
     .target Nyoma
     .skill fishing,75,1
 step

@@ -766,7 +766,7 @@ step
     .goto Ironforge,68.0,43.0
     >>Before leaving Ironforge, talk to |cRXP_FRIENDLY_Gearcutter Cogspinner|r and buy |cRXP_LOOT_Schematic: Thorium Widget|r (plus Schematic: Thorium Grenade 16041 if on a PvP ruleset)
     .buy 16042,1 >>Buy Schematic: Thorium Widget
-    .collect 16042,1 >>Have Schematic: Thorium Widget
+    +Buy (or already know) Schematic: Thorium Widget
     .target Gearcutter Cogspinner
     .skill engineering,286,1
 step
@@ -856,8 +856,7 @@ step
     .buy 16084,1 >>Buy Expert First Aid - Under Wraps
     .buy 16112,1 >>Buy Manual: Heavy Silk Bandage
     .buy 16113,1 >>Buy Manual: Mageweave Bandage
-    .collect 16112,1 >>Have Manual: Heavy Silk Bandage
-    .collect 16113,1 >>Have Manual: Mageweave Bandage
+    +Buy (or already know) Manual: Heavy Silk Bandage and Manual: Mageweave Bandage
     .use 16084
     .maxskill firstaid,225 >>Learn Expert First Aid (cap 225)
     .target Deneb Walker
@@ -1543,7 +1542,7 @@ step
     .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
     .collect 6256,1 >>Buy a Fishing Pole from Gretta Ganter
     .collect 6529,1 >>Buy at least 1 Shiny Bauble from Gretta Ganter
-    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Gretta Ganter
+    +Buy (or already know) Recipe: Brilliant Smallfish
     .target Gretta Ganter
     .skill fishing,75,1
 step
@@ -1588,8 +1587,7 @@ step
     .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
     .collect 6256,1 >>Buy a Fishing Pole from Tharynn Bouden
     .collect 6529,1 >>Buy at least 1 Shiny Bauble from Tharynn Bouden
-    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Tharynn Bouden
-    .collect 6328,1 >>Buy Recipe: Longjaw Mud Snapper from Tharynn Bouden
+    +Buy (or already know) Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper
     .target Tharynn Bouden
     .skill fishing,75,1
 step
@@ -1629,8 +1627,7 @@ step
     >>Talk to |cRXP_FRIENDLY_Nyoma|r in Dolanaar
     .buy 6325,1 >>Buy Recipe: Brilliant Smallfish
     .buy 6328,1 >>Buy Recipe: Longjaw Mud Snapper
-    .collect 6325,1 >>Buy Recipe: Brilliant Smallfish from Nyoma
-    .collect 6328,1 >>Buy Recipe: Longjaw Mud Snapper from Nyoma
+    +Buy (or already know) Recipe: Brilliant Smallfish and Recipe: Longjaw Mud Snapper
     .target Nyoma
     .skill fishing,75,1
 step
@@ -1790,17 +1787,20 @@ step
     >>Talk to |cRXP_FRIENDLY_Kelsey Yance|r in Booty Bay
     .buy 17062,1 >>Buy Recipe: Mithril Head Trout
     .buy 13941,1 >>Buy Recipe: Filet of Redgill
-    .collect 17062,1 >>Buy Recipe: Mithril Head Trout from Kelsey Yance
-    .collect 13941,1 >>Buy Recipe: Filet of Redgill from Kelsey Yance
+    +Buy (or already know) Recipe: Mithril Head Trout and Recipe: Filet of Redgill
     .target Kelsey Yance
     .skill cooking,250,1
 step
     .goto Ashenvale,50.5,67.2
-    >>Take the boat from Booty Bay to Ratchet, fly to Astranaar in Ashenvale, and ride south-east to Mystral Lake. Talk to |cRXP_FRIENDLY_Shandrina|r
-    *Buy Expert Cookbook and 7 Nightcrawlers (2 until Fishing 150, keep 5 for Dustwallow Marsh)
+    >>Take the boat from Booty Bay to Ratchet, fly to Astranaar in Ashenvale, and ride south-east to Mystral Lake. Talk to |cRXP_FRIENDLY_Shandrina|r and buy the |cRXP_LOOT_Expert Cookbook|r
     .buy 16072,1 >>Buy Expert Cookbook
+    +Buy (or already know) Expert Cookbook
+    .target Shandrina
+    .maxskill cooking,225,1
+step
+    .goto Ashenvale,50.5,67.2
+    >>At Mystral Lake in Ashenvale (boat Booty Bay to Ratchet, fly to Astranaar, ride south-east), buy 7 |cRXP_LOOT_Nightcrawlers|r from |cRXP_FRIENDLY_Shandrina|r (2 until Fishing 150, keep 5 for Dustwallow Marsh)
     .buy 6530,7 >>Buy 7 Nightcrawlers
-    .collect 16072,1 >>Buy Expert Cookbook from Shandrina
     .collect 6530,7 >>Buy 7 Nightcrawlers from Shandrina
     .target Shandrina
     .skill fishing,205,1
