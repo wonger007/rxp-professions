@@ -81,18 +81,18 @@ step
     .goto Winterspring,61.2,37.2
     >>Talk to |cRXP_FRIENDLY_Qia|r inside the bank building in Everlook, Winterspring and buy |cRXP_LOOT_Pattern: Runecloth Gloves|r (BoP)
     .buy 14481,1 >>Buy Pattern: Runecloth Gloves
-    .collect 14481,1 >>Have Pattern: Runecloth Gloves
-    .use 14481
+    +Buy (or already know) Pattern: Runecloth Gloves
     .target Qia
     .skill tailoring,250,1
 step
     .goto Winterspring,61.2,37.2
     >>Craft 11x Runecloth Gloves (44 Bolt of Runecloth, 44 Rugged Leather, 11 Rune Thread) from 240 to 250
+    .use 14481
     .skill tailoring,250 >>Level Tailoring to 250
 step
     .goto Winterspring,61.2,37.2
-    >>Obtain |cRXP_LOOT_Pattern: Runecloth Cuffs|r (BoP) in Mount Hyjal (quest Threading a Solution 95769 from Kal'tinzan::265788 in Elderwild, or bought from Pexmit) and craft 39x Runecloth Cuffs (195 Bolt of Runecloth, 39 Ironweb Spider Silk, 39 Rune Thread)
-    *Alt without Cuffs pattern: Runecloth Gloves to 260, then Pattern: Runecloth Shoulders (AH) to 280
+    >>Obtain |cRXP_LOOT_Pattern: Runecloth Cuffs|r (BoP) in Mount Hyjal (south of Winterspring; quest Threading a Solution 95769 from |cRXP_FRIENDLY_Kal'tinzan::265788|r in Elderwild, or bought from Pexmit) and craft 39x Runecloth Cuffs (195 Bolt of Runecloth, 39 Ironweb Spider Silk, 39 Rune Thread)
+    *Alt (stay in Everlook): craft Runecloth Gloves to 260, then Pattern: Runecloth Shoulders (AH) to 280
     .use 254124
     .skill tailoring,280 >>Level Tailoring to 280
 step

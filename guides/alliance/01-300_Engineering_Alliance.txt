@@ -72,7 +72,7 @@ step
     .skill engineering,286,1
 step
     .goto Tanaris,52.3,27.7
-    >>Talk to |cRXP_FRIENDLY_Buzzek Bracketswing|r outside the inn in Gadgetzan, Tanaris (or Kaylaena Springwhisper::249235 in Mount Hyjal) (requires level 35, 5g)
+    >>Talk to |cRXP_FRIENDLY_Buzzek Bracketswing|r outside the inn in Gadgetzan, Tanaris (or |cRXP_FRIENDLY_Kaylaena Springwhisper::249235|r in Mount Hyjal) (requires level 35, 5g)
     *Shopping list (225-300): 84 Mithril Bar, 88 Dense Stone, 174 Thorium Bar, 28 Runecloth
     .maxskill engineering,300 >>Learn Artisan Engineering
     .target Buzzek Bracketswing
@@ -90,11 +90,11 @@ step
     .goto Winterspring,60.8,38.6
     >>Talk to |cRXP_FRIENDLY_Xizzer Fizzbolt|r in Everlook, Winterspring (or Kor'gar in Riverglades) and buy |cRXP_LOOT_Schematic: Thorium Tube|r (BoP)
     .buy 16047,1 >>Buy Schematic: Thorium Tube
-    .collect 16047,1 >>Have Schematic: Thorium Tube
-    .use 16047
+    +Buy (or already know) Schematic: Thorium Tube
     .target Xizzer Fizzbolt
     .skill engineering,300,1
 step
     .goto Winterspring,60.8,38.6
     >>Craft 15x Thorium Tube (90 Thorium Bar) — alt if you have the world-drop schematic: 14x Thorium Shells
+    .use 16047
     .skill engineering,300 >>Level Engineering to 300

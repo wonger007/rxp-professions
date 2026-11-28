@@ -58,7 +58,7 @@ step
 step
     .goto Elwynn Forest,64.9,70.7
     >>Talk to |cRXP_FRIENDLY_Kitta Firewind|r at the Tower of Azora in Elwynn Forest (or Vanessa Sellers in Dalaran / Melanie Sable in Riverglades) (requires level 20, 50s)
-    *Buy 32 Maple Seed (17034), 50 Stranglethorn Seed (17035), and 45 Leaded Vial (3372) from Dawn Brightstar::958 in the Tower of Azora
+    *Buy 32 Maple Seed (17034), 50 Stranglethorn Seed (17035), and 45 Leaded Vial (3372) from |cRXP_FRIENDLY_Dawn Brightstar::958|r in the Tower of Azora
     .maxskill enchanting,225 >>Learn Expert Enchanting
     .target Kitta Firewind
     .skill enchanting,225,1
@@ -87,22 +87,19 @@ step
     >>Talk to |cRXP_FRIENDLY_Kania|r (upstairs in the Cenarion Hold inn, Silithus) and buy both oil formulas; buy Crystal Vials (8925) from Mishta
     .buy 20754,1 >>Buy Formula: Lesser Mana Oil
     .buy 20755,1 >>Buy Formula: Wizard Oil
-    .collect 20754,1 >>Have Formula: Lesser Mana Oil
-    .collect 20755,1 >>Have Formula: Wizard Oil
-    .use 20754
-    .use 20755
+    +Buy (or already know) Formula: Lesser Mana Oil and Formula: Wizard Oil
     .target Kania
     .skill enchanting,270,1
 step
     .goto Silithus,52.0,39.0
     >>Craft 26x Lesser Mana Oil (26 Dream Dust, 26 Purple Lotus, 26 Crystal Vial) — alt: 23x Enchant Bracer - Greater Strength
+    .use 20754
     .skill enchanting,270 >>Level Enchanting to 270
 step
     .goto Darnassus,61.0,18.6
     >>Talk to |cRXP_FRIENDLY_Mythrin'dir|r in Darnassus and buy |cRXP_LOOT_Formula: Enchant Shield - Greater Stamina|r (BoP)
     .buy 16217,1 >>Buy Formula: Enchant Shield - Greater Stamina
-    .collect 16217,1 >>Have Formula: Enchant Shield - Greater Stamina
-    .use 16217
+    +Buy (or already know) Formula: Enchant Shield - Greater Stamina
     .target Mythrin'dir
     .skill enchanting,299,1
 step
@@ -111,6 +108,8 @@ step
     *270-275: 5x Enchant Shield - Greater Stamina (30 Dream Dust)
     *275-295: 26x Wizard Oil (78 Illusion Dust, 52 Firebloom, 26 Crystal Vial) — alt: 23x Enchant Shield - Greater Stamina
     *295-299: 8x Enchant Shield - Greater Stamina (48 Dream Dust)
+    .use 16217
+    .use 20755
     .skill enchanting,299 >>Level Enchanting to 299
 step
     .goto Moonglade,48.3,40.1
