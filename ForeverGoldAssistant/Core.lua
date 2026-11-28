@@ -75,7 +75,8 @@ function FGA.FormatMoney(copper)
     if type(TSM_API) == "table" and type(TSM_API.FormatMoneyString) == "function" then
         local ok, formatted = pcall(TSM_API.FormatMoneyString, absCopper)
         if ok and formatted then
-            return (neg and "|cffff5555-" or "") .. formatted .. (neg and "|r" or "")
+            -- TSM's string carries its own colour codes, so close the red minus first.
+            return (neg and "|cffff5555-|r" or "") .. formatted
         end
     end
     local g = math.floor(absCopper / 10000)
