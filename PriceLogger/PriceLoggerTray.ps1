@@ -263,6 +263,29 @@ $changeButton.Add_Click({
         Start-Logger @('--inspect') $checkFile 'Checking'
     }
 })
+# The Start with Windows shortcut runs PowerShell through a headless console host:
+# Windows Terminal ignores -WindowStyle Hidden and would show a window all day.
+function Save-StartupLink {
+    $ps = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $conhost = Join-Path $env:WINDIR 'System32\conhost.exe'
+    $psArgs = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ' + (Quote $self) + ' -Minimized'
+    $shell = New-Object -ComObject WScript.Shell
+    $link = $shell.CreateShortcut($lnkPath)
+    if (Test-Path -LiteralPath $conhost) {
+        $link.TargetPath = $conhost
+        $link.Arguments = '--headless ' + (Quote $ps) + ' ' + $psArgs
+    } else {
+        $link.TargetPath = $ps
+        $link.Arguments = $psArgs
+    }
+    $link.WorkingDirectory = $here
+    $link.WindowStyle = 7
+    $link.Description = 'Forever Gold Assistant price logger'
+    $link.Save()
+}
+# A shortcut saved by an earlier version, or for a folder since moved, is brought up to date.
+if ((Test-Path -LiteralPath $lnkPath) -and -not $here.StartsWith('\\')) { try { Save-StartupLink } catch { } }
+
 $startupBox.Add_CheckedChanged({
     if ($startupBox.Checked -eq (Test-Path -LiteralPath $lnkPath)) { return }
     if ($startupBox.Checked) {
@@ -271,14 +294,7 @@ $startupBox.Add_CheckedChanged({
             $startupBox.Checked = $false
             return
         }
-        $shell = New-Object -ComObject WScript.Shell
-        $link = $shell.CreateShortcut($lnkPath)
-        $link.TargetPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
-        $link.Arguments = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ' + (Quote $self) + ' -Minimized'
-        $link.WorkingDirectory = $here
-        $link.WindowStyle = 7
-        $link.Description = 'Forever Gold Assistant price logger'
-        $link.Save()
+        Save-StartupLink
         $statusLabel.Text = "Starts with Windows, in the tray; first log $startupDelayMinutes minutes after you sign in."
     } else {
         Remove-Item -LiteralPath $lnkPath -ErrorAction SilentlyContinue

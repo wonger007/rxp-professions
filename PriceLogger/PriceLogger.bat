@@ -12,7 +12,11 @@ if not defined PY goto no_python
 if /i "%MODE%"=="check" goto console
 if /i "%MODE%"=="log" goto console
 if defined MODE goto usage
-start "" powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%HERE%PriceLoggerTray.ps1"
+rem Through a headless console host: Windows Terminal ignores -WindowStyle Hidden and
+rem would keep a powershell.exe window open for as long as the tray app runs.
+set "CONHOST=%SystemRoot%\System32\conhost.exe"
+if exist "%CONHOST%" start "" "%CONHOST%" --headless powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%HERE%PriceLoggerTray.ps1"
+if not exist "%CONHOST%" start "" powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%HERE%PriceLoggerTray.ps1"
 goto end
 
 :console
