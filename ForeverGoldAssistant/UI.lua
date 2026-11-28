@@ -359,6 +359,12 @@ local function CreateUI()
                 elseif FGA.activeTab == "level" then
                     GameTooltip:AddLine("Cost per skill-up = material cost minus what the result sells back for, divided by the expected points (Orange 1, Yellow about 0.5, Green about 0.25).", 1, 0.82, 0, true)
                 end
+                local item = self.data.id or self.data.link
+                if item and FGA.TimingLines and FGA.activeTab ~= "level" then
+                    for _, line in ipairs(FGA.TimingLines(item)) do
+                        GameTooltip:AddLine(line, 0.6, 0.8, 1, true)
+                    end
+                end
                 GameTooltip:Show()
             end
         end)

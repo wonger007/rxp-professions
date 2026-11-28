@@ -1,12 +1,13 @@
 ## Interface: 11509, 16001
 ## Interface-Classic: 11509
 ## Title: Forever Gold Assistant
-## Notes: Live TradeSkillMaster advice: what to do next, cheapest skill-ups, craft profits, farms and deals (/fga, /fga help)
+## Notes: Live TradeSkillMaster advice: what to do next, cheapest skill-ups, craft profits, farms, deals and the best times to buy and sell (/fga, /fga help)
 ## Author: wonger007
-## Version: 1.1.0
+## Version: 1.2.0
 ## OptionalDeps: TradeSkillMaster, TradeSkillMaster_AppHelper
 ## SavedVariables: ForeverGoldAssistantDB
 
 Data.lua
+History.lua
 Core.lua
 UI.lua

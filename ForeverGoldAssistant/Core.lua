@@ -647,10 +647,314 @@ function FGA.BuildPlan()
     if not professionOpen then
         table.insert(rows, 1, { note = true, name = "Open a profession window to add level-up and crafting steps." })
     end
+    local now = FGA.TimingNow and FGA.TimingNow()
+    if now and step > 0 then
+        table.insert(rows, 1, { note = true, name = now })
+    end
     if step == 0 then
         return {}, string.format("Nothing worth doing under %s right now. Try another strategy, or visit the Auction House so TSM has fresh prices.", strategy.name)
     end
     return rows, nil
+end
+
+-- Price timing: TSM only knows current and average prices, so the Gold Assistant
+-- keeps its own history. Each snapshot stores, per item, the cheapest listing as a
+-- ratio of its market value (DBMinBuyout / DBMarket), added to a bucket for the
+-- local weekday and 4-hour block. Comparing buckets shows when an item is usually
+-- cheap or pricey. The PriceLogger companion fills the same shape from the TSM
+-- Desktop App's downloads into FGA.IMPORTED_HISTORY (History.lua).
+FGA.DAY_NAMES = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" }
+FGA.TIME_BLOCKS = { "at night (0-4)", "early morning (4-8)", "in the morning (8-12)", "in the afternoon (12-16)", "in the evening (16-20)", "late evening (20-24)" }
+FGA.TIMING_MIN_SAMPLES = 14 -- snapshots of an item before timing is shown
+FGA.TIMING_MIN_DAYS = 7     -- days between its first and last snapshot
+local TIMING_MIN_BUCKET = 2 -- snapshots in a bucket before it counts
+local TIMING_MIN_PCT = 3    -- smaller differences are noise
+local SNAPSHOT_GAP = 20 * 60
+local MAX_WATCH = 300
+
+local function Now()
+    return FGA.clock and FGA.clock() or time()
+end
+
+local function TimeBucket(t)
+    local d = date("*t", t)
+    return d.wday, math.floor(d.hour / 4) + 1
+end
+
+local function ItemId(linkOrId)
+    if type(linkOrId) == "number" then return linkOrId end
+    if type(linkOrId) == "string" then
+        return tonumber(linkOrId:match("item:(%d+)") or linkOrId:match("^i:(%d+)$"))
+    end
+    return nil
+end
+
+local function RealmKey()
+    local realm = GetRealmName and GetRealmName() or "Unknown"
+    local faction = UnitFactionGroup and UnitFactionGroup("player")
+    return faction and (realm .. "-" .. faction) or realm, realm
+end
+
+local function HistoryStore()
+    local db = FGA.db
+    if not db then return nil end
+    if type(db.history) ~= "table" then db.history = {} end
+    local h = db.history
+    h.realms = h.realms or {}
+    h.watch = h.watch or {}
+    local key = RealmKey()
+    h.realms[key] = h.realms[key] or { items = {}, samples = 0, last = 0 }
+    return h.realms[key], h
+end
+
+-- The companion's history for this realm: TSM names realms "Realm-Faction" or "Realm".
+local function ImportedRealm()
+    local imported = FGA.IMPORTED_HISTORY
+    if type(imported) ~= "table" or type(imported.realms) ~= "table" then return nil end
+    local key, realm = RealmKey()
+    if imported.realms[key] then return imported.realms[key] end
+    if imported.realms[realm] then return imported.realms[realm] end
+    for name, data in pairs(imported.realms) do
+        if name:sub(1, #realm + 1) == realm .. "-" then return data end
+    end
+    return nil
+end
+
+local function NewRecord(t)
+    return { n = 0, f = t, l = t, ds = { 0, 0, 0, 0, 0, 0, 0 }, dn = { 0, 0, 0, 0, 0, 0, 0 }, ts = { 0, 0, 0, 0, 0, 0 }, tn = { 0, 0, 0, 0, 0, 0 } }
+end
+
+-- Remember the open profession's products and reagents, so their timing is learned too.
+function FGA.WatchOpenProfession()
+    local _, h = HistoryStore()
+    local api = OpenWindowApi()
+    if not (h and api) then return 0 end
+    local count = 0
+    for _ in pairs(h.watch) do count = count + 1 end
+    local added = 0
+    local function watch(link)
+        local id = ItemId(link)
+        if id and not h.watch[id] and count < MAX_WATCH then
+            h.watch[id] = true
+            count = count + 1
+            added = added + 1
+        end
+    end
+    for i = 1, api.count do
+        local name, kind = api.info(i)
+        if name and kind ~= "header" then
+            watch(api.itemLink and api.itemLink(i))
+            for r = 1, (api.numReagents and api.numReagents(i) or 0) do
+                watch(api.reagentLink and api.reagentLink(i, r))
+            end
+        end
+    end
+    return added
+end
+
+local function WatchedIds()
+    local ids, seen = {}, {}
+    local function add(id)
+        if id and not seen[id] then seen[id] = true; table.insert(ids, id) end
+    end
+    for _, list in ipairs({ FGA.FARM_ITEMS or {}, FGA.POPULAR_ITEMS or {} }) do
+        for _, item in ipairs(list) do add(item.id) end
+    end
+    local _, h = HistoryStore()
+    if h then
+        local extra = {}
+        for id in pairs(h.watch) do table.insert(extra, id) end
+        table.sort(extra)
+        for _, id in ipairs(extra) do add(id) end
+    end
+    return ids
+end
+
+-- Save one snapshot of the watched items' prices. Skipped when TSM's data is the
+-- same as last time (it only changes after a Desktop App sync and /reload, or an
+-- Auction House scan), so stale data isn't counted again under a new hour.
+function FGA.RecordSnapshot(reason)
+    if not FGA.IsTSMReady() then return false, "TSM not loaded" end
+    local store = HistoryStore()
+    if not store then return false, "not loaded yet" end
+    local t = Now()
+    if t - (store.last or 0) < SNAPSHOT_GAP then return false, "too soon" end
+    if reason == "login" and ImportedRealm() then
+        -- At login TSM holds the Desktop App's data, which the companion already logged at its real time.
+        return false, "logged by the companion"
+    end
+    local prices, sum = {}, 0
+    for _, id in ipairs(WatchedIds()) do
+        local minBuy = FGA.GetPrice(id, "DBMinBuyout")
+        local market = FGA.GetPrice(id, "DBMarket")
+        if minBuy and market and minBuy > 0 and market > 0 then
+            table.insert(prices, { id, minBuy / market })
+            sum = sum + minBuy
+        end
+    end
+    if #prices == 0 then return false, "no prices" end
+    local fingerprint = #prices .. ":" .. sum
+    if fingerprint == store.print then return false, "unchanged" end
+    local wday, block = TimeBucket(t)
+    for _, p in ipairs(prices) do
+        local rec = store.items[p[1]] or NewRecord(t)
+        store.items[p[1]] = rec
+        rec.n = rec.n + 1
+        rec.l = t
+        rec.ds[wday] = rec.ds[wday] + p[2]
+        rec.dn[wday] = rec.dn[wday] + 1
+        rec.ts[block] = rec.ts[block] + p[2]
+        rec.tn[block] = rec.tn[block] + 1
+    end
+    store.samples = (store.samples or 0) + 1
+    store.last = t
+    store.print = fingerprint
+    return true, #prices
+end
+
+function FGA.ResetTiming()
+    local _, h = HistoryStore()
+    if h then h.realms[RealmKey()] = nil end
+end
+
+-- In-game and companion records for one item, added together.
+local function MergedRecord(id)
+    local recs = {}
+    local store = HistoryStore()
+    if store and store.items[id] then table.insert(recs, store.items[id]) end
+    local imported = ImportedRealm()
+    if imported and imported.items and imported.items[id] then table.insert(recs, imported.items[id]) end
+    if #recs == 0 then return nil end
+    if #recs == 1 then return recs[1] end
+    local m = NewRecord(math.min(recs[1].f, recs[2].f))
+    m.l = math.max(recs[1].l, recs[2].l)
+    for _, r in ipairs(recs) do
+        m.n = m.n + r.n
+        for i = 1, 7 do m.ds[i] = m.ds[i] + r.ds[i]; m.dn[i] = m.dn[i] + r.dn[i] end
+        for i = 1, 6 do m.ts[i] = m.ts[i] + r.ts[i]; m.tn[i] = m.tn[i] + r.tn[i] end
+    end
+    return m
+end
+
+-- Each bucket's average as % over or under the overall average; nil without 3 usable buckets.
+local function Profile(sums, counts)
+    local s, n = 0, 0
+    for i = 1, #sums do s = s + sums[i]; n = n + counts[i] end
+    if n == 0 or s <= 0 then return nil end
+    local mean = s / n
+    local p = { pcts = {} }
+    local used = 0
+    for i = 1, #sums do
+        if counts[i] >= TIMING_MIN_BUCKET then
+            used = used + 1
+            local pct = ((sums[i] / counts[i]) / mean - 1) * 100
+            p.pcts[i] = pct
+            if not p.low or pct < p.lowPct then p.low, p.lowPct = i, pct end
+            if not p.high or pct > p.highPct then p.high, p.highPct = i, pct end
+        end
+    end
+    if used < 3 then return nil end
+    return p
+end
+
+local function Progress(rec)
+    local n = rec and rec.n or 0
+    local days = rec and math.floor((rec.l - rec.f) / 86400) or 0
+    return { samples = n, days = days }
+end
+
+local function Enough(rec)
+    return rec and rec.n >= FGA.TIMING_MIN_SAMPLES and (rec.l - rec.f) >= (FGA.TIMING_MIN_DAYS - 1) * 86400
+end
+
+-- Timing for one item: { day = profile, time = profile }, or nil and progress so far.
+function FGA.GetTiming(linkOrId)
+    local id = ItemId(linkOrId)
+    local rec = id and MergedRecord(id)
+    if not Enough(rec) then return nil, Progress(rec) end
+    local day, block = Profile(rec.ds, rec.dn), Profile(rec.ts, rec.tn)
+    if not (day or block) then return nil, Progress(rec) end
+    return { day = day, time = block }
+end
+
+-- Market-wide timing: every item with enough history, compared with its own average.
+function FGA.GetMarketTiming()
+    local ids = {}
+    local store = HistoryStore()
+    if store then for id in pairs(store.items) do ids[id] = true end end
+    local imported = ImportedRealm()
+    if imported and imported.items then for id in pairs(imported.items) do ids[id] = true end end
+    local ds, dn, ts, tn = { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }
+    local items, best = 0, nil
+    for id in pairs(ids) do
+        local rec = MergedRecord(id)
+        if Enough(rec) then
+            items = items + 1
+            local mean = 0
+            for i = 1, 7 do mean = mean + rec.ds[i] end
+            mean = mean / rec.n
+            if mean > 0 then
+                -- Divide by the item's own average so cheap and dear items count alike.
+                for i = 1, 7 do ds[i] = ds[i] + rec.ds[i] / mean; dn[i] = dn[i] + rec.dn[i] end
+                for i = 1, 6 do ts[i] = ts[i] + rec.ts[i] / mean; tn[i] = tn[i] + rec.tn[i] end
+            end
+        elseif rec and (not best or rec.n > best.n) then
+            best = rec
+        end
+    end
+    local day, block = Profile(ds, dn), Profile(ts, tn)
+    if items == 0 or not (day or block) then return nil, Progress(best) end
+    return { day = day, time = block, items = items }
+end
+
+local function Pct(p)
+    return string.format("%+.0f%%", p)
+end
+
+local function Extremes(timing, low)
+    local parts = {}
+    local field, pctField = low and "low" or "high", low and "lowPct" or "highPct"
+    if timing.day and math.abs(timing.day[pctField]) >= TIMING_MIN_PCT then
+        table.insert(parts, string.format("%s (%s)", FGA.DAY_NAMES[timing.day[field]], Pct(timing.day[pctField])))
+    end
+    if timing.time and math.abs(timing.time[pctField]) >= TIMING_MIN_PCT then
+        table.insert(parts, string.format("%s (%s)", FGA.TIME_BLOCKS[timing.time[field]], Pct(timing.time[pctField])))
+    end
+    return #parts > 0 and table.concat(parts, ", ") or nil
+end
+
+-- Tooltip lines for an item: when it is usually cheapest and priciest, or what is still needed.
+function FGA.TimingLines(linkOrId)
+    local timing, progress = FGA.GetTiming(linkOrId)
+    if not timing then
+        if not ItemId(linkOrId) then return {} end
+        return { string.format("Price timing: still learning (%d of %d snapshots over %d of %d days).",
+            math.min(progress.samples, FGA.TIMING_MIN_SAMPLES), FGA.TIMING_MIN_SAMPLES,
+            math.min(progress.days, FGA.TIMING_MIN_DAYS), FGA.TIMING_MIN_DAYS) }
+    end
+    local cheap, dear = Extremes(timing, true), Extremes(timing, false)
+    if not (cheap or dear) then
+        return { "Price timing: no clear pattern, the price is steady through the week." }
+    end
+    local lines = {}
+    if cheap then table.insert(lines, "Usually cheapest: " .. cheap .. ". Best time to buy.") end
+    if dear then table.insert(lines, "Usually priciest: " .. dear .. ". Best time to sell.") end
+    return lines
+end
+
+-- What usually happens to prices at the current weekday and time, market-wide.
+function FGA.TimingNow()
+    local timing = FGA.GetMarketTiming()
+    if not timing then return nil end
+    local wday, block = TimeBucket(Now())
+    local pct = (timing.day and timing.day.pcts[wday] or 0) + (timing.time and timing.time.pcts[block] or 0)
+    local when = FGA.DAY_NAMES[wday] .. " " .. FGA.TIME_BLOCKS[block]
+    if pct <= -TIMING_MIN_PCT then
+        return string.format("Right now (%s) listings usually run about %.0f%% under average: a good time to buy.", when, -pct), pct
+    elseif pct >= TIMING_MIN_PCT then
+        return string.format("Right now (%s) listings usually run about %.0f%% over average: a good time to sell.", when, pct), pct
+    end
+    return string.format("Right now (%s) prices are usually about average.", when), pct
 end
 
 -- Ask the client to cache the curated items at login, so names, links and vendor
@@ -672,7 +976,22 @@ eventFrame:RegisterEvent("TRADE_SKILL_CLOSE")
 eventFrame:RegisterEvent("CRAFT_CLOSE")
 eventFrame:RegisterEvent("TRADE_SKILL_UPDATE")
 eventFrame:RegisterEvent("CRAFT_UPDATE")
+eventFrame:RegisterEvent("PLAYER_LOGIN")
+eventFrame:RegisterEvent("AUCTION_HOUSE_CLOSED")
+local function After(seconds, fn)
+    if C_Timer and C_Timer.After then C_Timer.After(seconds, fn) else fn() end
+end
 eventFrame:SetScript("OnEvent", function(_, event, arg1)
+    if event == "PLAYER_LOGIN" then
+        -- Give TSM time to load its data first.
+        After(20, function() FGA.RecordSnapshot("login") end)
+        return
+    elseif event == "AUCTION_HOUSE_CLOSED" then
+        After(5, function() FGA.RecordSnapshot("auction") end)
+        return
+    elseif event == "TRADE_SKILL_SHOW" or event == "CRAFT_SHOW" then
+        After(1, FGA.WatchOpenProfession)
+    end
     if event == "TRADE_SKILL_SHOW" then
         FGA.openWindow = "trade"
     elseif event == "CRAFT_SHOW" then
@@ -706,7 +1025,8 @@ local HELP_LINES = {
     "  /fga: open the window. It starts on |cffffd100What to do|r, a numbered list of steps; hover a step for exactly what to do.",
     "  Open a profession window to add level-up and crafting steps. |cffffd100Level up|r ranks your recipes by cost per skill-up.",
     "  The |cffffd100Strategy|r button (top right) switches Steady profit / Quick flips / Long-term value; hover it for details.",
-    "  /fga level: top 3 skill-ups in chat.  /fga scan: top 5 crafts.  /fga strategy: switch strategy.  /fga help: this text.",
+    "  Price timing: it saves TSM's prices each time you log in or leave the Auction House, and after about a week says when items are usually cheapest and priciest (in tooltips and /fga timing).",
+    "  /fga level: top 3 skill-ups in chat.  /fga scan: top 5 crafts.  /fga strategy: switch strategy.  /fga timing: best times to buy and sell.  /fga help: this text.",
 }
 
 SLASH_FOREVERGOLDASSISTANT1 = "/fga"
@@ -738,6 +1058,23 @@ SlashCmdList["FOREVERGOLDASSISTANT"] = function(msg)
             local cost = r.perPoint <= 0 and ("gain " .. FGA.FormatMoney(-r.perPoint)) or FGA.FormatMoney(r.perPoint)
             print(string.format("  %d. %s (%s) - %s per skill-up", i, r.link or r.name, r.extra or "", cost))
         end
+        return
+    elseif cmd == "timing" then
+        local timing, progress = FGA.GetMarketTiming()
+        if not timing then
+            print(CHAT_PREFIX .. string.format("Still learning price timing: %d of %d snapshots over %d of %d days for the best-covered item. It saves one each time you log in or leave the Auction House with fresh TSM data; the PriceLogger companion saves them around the clock.",
+                math.min(progress.samples, FGA.TIMING_MIN_SAMPLES), FGA.TIMING_MIN_SAMPLES, math.min(progress.days, FGA.TIMING_MIN_DAYS), FGA.TIMING_MIN_DAYS))
+            return
+        end
+        print(CHAT_PREFIX .. string.format("Price timing across %d items (local time)", timing.items))
+        print("  Cheapest: " .. (Extremes(timing, true) or "no clear pattern"))
+        print("  Priciest: " .. (Extremes(timing, false) or "no clear pattern"))
+        print("  " .. FGA.TimingNow())
+        print("  Hover an item in the window for its own best times.")
+        return
+    elseif cmd == "timing reset" then
+        FGA.ResetTiming()
+        print(CHAT_PREFIX .. "Cleared the price timing saved in game for this realm. (History from the PriceLogger companion stays until it next runs.)")
         return
     elseif cmd == "scan" then
         local rows, err = FGA.ScanOpenProfessions()
