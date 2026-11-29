@@ -347,7 +347,7 @@ def main() -> int:
         fga_toc_lines = FGA_TOC.read_text(encoding="utf-8").splitlines()
         if not any(re.match(r"^## Interface:\s*\d+", line) for line in fga_toc_lines):
             all_errors.append(f"{FGA_TOC}: missing valid '## Interface:' line")
-        for lua_name in ("Data.lua", "Core.lua", "UI.lua"):
+        for lua_name in ("Data.lua", "History.lua", "Core.lua", "UI.lua"):
             if lua_name not in fga_toc_lines:
                 all_errors.append(f"{FGA_TOC}: does not list {lua_name}")
                 continue
