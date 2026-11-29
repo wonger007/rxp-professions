@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import glob
 import json
 import os
 import pathlib
@@ -304,12 +305,13 @@ def keep_backup(source: pathlib.Path, folder: pathlib.Path, prefix: str) -> None
     if not source.exists():
         return
     folder.mkdir(parents=True, exist_ok=True)
-    copies = sorted(folder.glob(prefix + "-*" + source.suffix))
+    pattern = glob.escape(prefix) + "-*" + source.suffix  # account names may hold [ or ]
+    copies = sorted(folder.glob(pattern))
     if copies and copies[-1].read_bytes() == source.read_bytes():
         return
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     shutil.copy2(source, folder / f"{prefix}-{stamp}{source.suffix}")
-    for old in sorted(folder.glob(prefix + "-*" + source.suffix))[:-KEEP_BACKUPS]:
+    for old in sorted(folder.glob(pattern))[:-KEEP_BACKUPS]:
         old.unlink()
 
 
@@ -414,7 +416,7 @@ def detect_wow(candidates=None) -> pathlib.Path | None:
 def file_printer(path: pathlib.Path, keep_lines: int = 2000):
     """An out() that appends timestamped lines to a log file, trimmed to its last keep_lines."""
     def out(line: str) -> None:
-        old = path.read_text(encoding="utf-8").splitlines()[-keep_lines:] if path.exists() else []
+        old = path.read_text(encoding="utf-8", errors="replace").splitlines()[-keep_lines:] if path.exists() else []
         old.append(dt.datetime.now().strftime("%Y-%m-%d %H:%M ") + line)
         write_atomic(path, "\n".join(old[-keep_lines:]) + "\n")
     return out

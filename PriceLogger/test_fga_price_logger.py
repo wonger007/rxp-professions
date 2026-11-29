@@ -200,6 +200,22 @@ class RunTest(unittest.TestCase):
             self.assertEqual(len(backups), 1)
             self.assertEqual(json.loads(backups[0].read_text()), old)
 
+    def test_backup_prefix_with_brackets_still_rotates(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, folder = pathlib.Path(d) / "x.lua", pathlib.Path(d) / "b"
+            for i in range(logger.KEEP_BACKUPS + 3):
+                src.write_text(str(i))
+                logger.keep_backup(src, folder, "ingame-[A]")
+            logger.keep_backup(src, folder, "ingame-[A]")  # unchanged: no new copy
+            self.assertEqual(len(list(folder.iterdir())), logger.KEEP_BACKUPS)
+
+    def test_log_with_bad_bytes_still_appends(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = pathlib.Path(d) / "run.log"
+            log.write_bytes(b"old \xff line\n")
+            logger.file_printer(log)("new line")
+            self.assertTrue(log.read_text(encoding="utf-8").rstrip().endswith("new line"))
+
     def test_backups_rotate_and_include_ingame_history(self):
         with tempfile.TemporaryDirectory() as d:
             root, flavor = self.setup_wow(d, 1700000000)
