@@ -4,7 +4,6 @@ rem (PriceLoggerTray.ps1); running it again restarts the tray app. In a Command 
 setlocal EnableExtensions
 set "HERE=%~dp0"
 set "SCRIPT=%HERE%fga_price_logger.py"
-set "WOWFILE=%USERPROFILE%\.fga_wow_path.txt"
 set "MODE=%~1"
 
 call :find_python
@@ -20,9 +19,13 @@ if not exist "%CONHOST%" start "" powershell.exe -NoProfile -WindowStyle Hidden 
 goto end
 
 :console
+rem With no folder given, the logger uses the one saved by the tray app, then looks for WoW.
 set "WOW=%~2"
-if not defined WOW if exist "%WOWFILE%" set /p WOW=<"%WOWFILE%"
-if defined WOW set "WOW=%WOW:"=%"
+if not defined WOW goto console_run
+set "WOW=%WOW:"=%"
+rem A trailing backslash would escape the closing quote below.
+if "%WOW:~-1%"=="\" set "WOW=%WOW%."
+:console_run
 set "EXTRA="
 if /i "%MODE%"=="check" set "EXTRA=--inspect"
 if defined WOW "%PY%" "%SCRIPT%" --wow "%WOW%" %EXTRA%

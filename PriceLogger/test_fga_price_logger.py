@@ -209,6 +209,23 @@ class RunTest(unittest.TestCase):
             logger.keep_backup(src, folder, "ingame-[A]")  # unchanged: no new copy
             self.assertEqual(len(list(folder.iterdir())), logger.KEEP_BACKUPS)
 
+    def test_run_log_holds_only_this_run_once_the_log_is_full(self):
+        with tempfile.TemporaryDirectory() as d:
+            log, run = pathlib.Path(d) / "all.log", pathlib.Path(d) / "run.txt"
+            log.write_text("".join(f"old {i}\n" for i in range(5)))
+            out = logger.file_printer(log, keep_lines=5, run_log=run)
+            out("first")
+            out("second")
+            self.assertEqual([l[17:] for l in run.read_text().splitlines()], ["first", "second"])
+            self.assertEqual(len(log.read_text().splitlines()), 5)
+
+    def test_saved_wow_folder_ignores_bom_and_quotes(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d) / "wow.txt"
+            f.write_bytes(b'\xef\xbb\xbf"D:\\World of Warcraft"\r\n')
+            self.assertEqual(logger.saved_wow(f), "D:\\World of Warcraft")
+            self.assertIsNone(logger.saved_wow(pathlib.Path(d) / "missing.txt"))
+
     def test_log_with_bad_bytes_still_appends(self):
         with tempfile.TemporaryDirectory() as d:
             log = pathlib.Path(d) / "run.log"

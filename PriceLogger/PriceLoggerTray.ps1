@@ -24,6 +24,7 @@ $loggerPy = Join-Path $here 'fga_price_logger.py'
 $wowFile = Join-Path $env:USERPROFILE '.fga_wow_path.txt'
 $logFile = Join-Path $env:USERPROFILE '.fga_price_logger.log'
 $checkFile = Join-Path $env:TEMP 'fga_price_logger_check.txt'
+$runFile = Join-Path $env:TEMP 'fga_price_logger_run.txt'
 $lnkPath = Join-Path ([Environment]::GetFolderPath('Startup')) 'FGA price logger.lnk'
 $intervalMinutes = 60
 $startupDelayMinutes = 5
@@ -79,12 +80,13 @@ if (-not $python) {
     exit
 }
 
-function Quote([string]$s) { return '"' + $s + '"' }
+# A trailing backslash is doubled, or Windows would read it as escaping the closing quote.
+function Quote([string]$s) { return '"' + ($s -replace '(\\+)$', '$1$1') + '"' }
 
 function Get-SavedWow {
     if (Test-Path -LiteralPath $wowFile) {
         $line = Get-Content -LiteralPath $wowFile -TotalCount 1
-        if ($line) { return $line.Trim().Trim('"') }
+        if ($line) { return $line.Trim().TrimStart([char]0xFEFF).Trim('"') }
     }
     return $null
 }
@@ -185,31 +187,41 @@ function Show-Window {
     $form.Activate()
 }
 
-function Start-Logger([string[]]$extra, [string]$outFile, [string]$what) {
-    if ($script:proc -and -not $script:proc.HasExited) { return }
+# Starts a run unless one is going; returns whether it started. viewFile gets this
+# run's messages alone (the shared log is trimmed, so it can't be diffed).
+function Start-Logger([string[]]$extra, [string]$outFile, [string]$viewFile, [string]$what) {
+    if ($script:proc -and -not $script:proc.HasExited) { return $false }
     $argList = @((Quote $loggerPy))
     $wow = Get-SavedWow
     if ($wow) { $argList += @('--wow', (Quote $wow)) }
     $argList += $extra + @('--log', (Quote $outFile))
+    if ($viewFile -ne $outFile) { $argList += @('--run-log', (Quote $viewFile)) }
+    Remove-Item -LiteralPath $viewFile -ErrorAction SilentlyContinue
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $python
     $psi.Arguments = $argList -join ' '
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
     $psi.WorkingDirectory = $here
-    $script:procOut = $outFile
+    $script:procView = $viewFile
     $script:procWhat = $what
-    $script:procLines = 0
-    if (Test-Path -LiteralPath $outFile) { $script:procLines = @(Get-Content -LiteralPath $outFile).Count }
     $statusLabel.Text = "$what..."
     $script:proc = [System.Diagnostics.Process]::Start($psi)
+    return $true
+}
+
+# A click while a run is going waits for it, instead of being lost.
+$script:pending = $null
+function Set-Pending([scriptblock]$action, [string]$what) {
+    $script:pending = $action
+    $statusLabel.Text = "$($script:procWhat)... $what will run when it finishes."
 }
 
 function Complete-Logger {
     $code = $script:proc.ExitCode
     $script:proc = $null
     $lines = @()
-    if (Test-Path -LiteralPath $script:procOut) { $lines = @(Get-Content -LiteralPath $script:procOut | Select-Object -Skip $script:procLines) }
+    if (Test-Path -LiteralPath $script:procView) { $lines = @(Get-Content -LiteralPath $script:procView) }
     if ($lines.Count -eq 0) { $lines = @('(no messages)') }
     $outputBox.Text = ($lines -join "`r`n")
     $when = (Get-Date).ToString('ddd HH:mm')
@@ -222,11 +234,25 @@ function Complete-Logger {
         }
     }
     $statusLabel.Text = $script:lastResult
+    if ($script:pending) {
+        $next = $script:pending
+        $script:pending = $null
+        & $next
+    }
 }
 
 function Start-Hourly {
-    $script:nextRun = (Get-Date).AddMinutes($intervalMinutes)
-    Start-Logger @() $logFile 'Logging'
+    if (Start-Logger @() $logFile $runFile 'Logging') {
+        $script:nextRun = (Get-Date).AddMinutes($intervalMinutes)
+    } else {
+        Set-Pending { Start-Hourly } 'Log now'
+    }
+}
+
+function Start-Check {
+    if (-not (Start-Logger @('--inspect') $checkFile $checkFile 'Checking')) {
+        Set-Pending { Start-Check } 'Check'
+    }
 }
 
 $timer = New-Object System.Windows.Forms.Timer
@@ -243,10 +269,7 @@ $timer.Add_Tick({
 # --- Events ---------------------------------------------------------------------------
 $logNowButton.Add_Click({ Start-Hourly })
 $logItem.Add_Click({ Start-Hourly })
-$checkButton.Add_Click({
-    Remove-Item -LiteralPath $checkFile -ErrorAction SilentlyContinue
-    Start-Logger @('--inspect') $checkFile 'Checking'
-})
+$checkButton.Add_Click({ Start-Check })
 $openLogButton.Add_Click({
     if (Test-Path -LiteralPath $logFile) { Start-Process notepad.exe -ArgumentList (Quote $logFile) }
     else { [void][System.Windows.Forms.MessageBox]::Show('Nothing logged yet.', 'FGA price logger') }
@@ -257,10 +280,10 @@ $changeButton.Add_Click({
     $saved = Get-SavedWow
     if ($saved -and (Test-Path -LiteralPath $saved)) { $dialog.SelectedPath = $saved }
     if ($dialog.ShowDialog($form) -eq 'OK') {
-        Set-Content -LiteralPath $wowFile -Value $dialog.SelectedPath -Encoding UTF8
+        # No byte-order mark: Set-Content -Encoding UTF8 writes one in Windows PowerShell 5.1.
+        [System.IO.File]::WriteAllText($wowFile, $dialog.SelectedPath, (New-Object System.Text.UTF8Encoding($false)))
         $wowLabel.Text = 'WoW folder: ' + $dialog.SelectedPath
-        Remove-Item -LiteralPath $checkFile -ErrorAction SilentlyContinue
-        Start-Logger @('--inspect') $checkFile 'Checking'
+        Start-Check
     }
 })
 # The Start with Windows shortcut runs PowerShell through a headless console host:

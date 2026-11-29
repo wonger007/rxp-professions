@@ -405,20 +405,45 @@ def registry_wow_paths() -> list[str]:
     return found
 
 
+# The folder chosen with the tray app's Change... button.
+SAVED_WOW_FILE = pathlib.Path.home() / ".fga_wow_path.txt"
+
+
+def saved_wow(path: pathlib.Path = SAVED_WOW_FILE) -> str | None:
+    """The saved WoW folder; utf-8-sig drops the byte-order mark Windows PowerShell 5.1 writes."""
+    try:
+        lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    except OSError:
+        return None
+    line = lines[0].strip().strip('"') if lines else ""
+    return line or None
+
+
 def detect_wow(candidates=None) -> pathlib.Path | None:
-    for c in (candidates if candidates is not None else registry_wow_paths() + COMMON_WOW_PATHS):
+    if candidates is None:
+        saved = saved_wow()
+        candidates = ([saved] if saved else []) + registry_wow_paths() + COMMON_WOW_PATHS
+    for c in candidates:
         p = pathlib.Path(c)
         if p.is_dir() and find_flavors(p):
             return p
     return None
 
 
-def file_printer(path: pathlib.Path, keep_lines: int = 2000):
-    """An out() that appends timestamped lines to a log file, trimmed to its last keep_lines."""
+def file_printer(path: pathlib.Path, keep_lines: int = 2000, run_log: pathlib.Path | None = None):
+    """An out() that appends timestamped lines to a log file, trimmed to its last keep_lines.
+    run_log, when given, holds only this run's lines (the tray app shows it)."""
+    if run_log is not None:
+        write_atomic(run_log, "")
+
     def out(line: str) -> None:
+        stamped = dt.datetime.now().strftime("%Y-%m-%d %H:%M ") + line
         old = path.read_text(encoding="utf-8", errors="replace").splitlines()[-keep_lines:] if path.exists() else []
-        old.append(dt.datetime.now().strftime("%Y-%m-%d %H:%M ") + line)
+        old.append(stamped)
         write_atomic(path, "\n".join(old[-keep_lines:]) + "\n")
+        if run_log is not None:
+            with open(run_log, "a", encoding="utf-8", newline="\n") as f:
+                f.write(stamped + "\n")
     return out
 
 
@@ -483,6 +508,7 @@ def main(argv=None) -> int:
     parser.add_argument("--inspect", action="store_true", help="show the realms, times and fields found; change nothing")
     parser.add_argument("--all", action="store_true", help="export every item, not just the addon's list and your professions' items")
     parser.add_argument("--log", type=pathlib.Path, metavar="FILE", help="write messages to FILE instead of the screen (for scheduled runs)")
+    parser.add_argument("--run-log", type=pathlib.Path, metavar="FILE", help="with --log, also write this run's messages alone to FILE")
     parser.add_argument("--find-wow", action="store_true", help="print the World of Warcraft folder it would use, and stop")
     args = parser.parse_args(argv)
     if args.find_wow:
@@ -490,7 +516,7 @@ def main(argv=None) -> int:
         if found:
             print(found)
         return 0 if found else 1
-    out = file_printer(args.log) if args.log else print
+    out = file_printer(args.log, run_log=args.run_log) if args.log else print
     wow = args.wow or detect_wow()
     if wow is None:
         out("Couldn't find World of Warcraft with TSM's AppHelper data. Run again with --wow and your WoW folder, "
