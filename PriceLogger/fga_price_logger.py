@@ -38,6 +38,8 @@ MARKET_FIELDS = ("marketValue", "marketValueRecent", "marketvalue")
 DEFAULT_STATE = pathlib.Path.home() / ".fga_price_history.json"
 STATE_VERSION = 1  # a later version upgrades older files in load_state, never drops them
 KEEP_BACKUPS = 10
+# History.lua's format, checked by the addon (FGA.IMPORTED_VERSION): a newer file is ignored, never misread.
+HISTORY_LUA_VERSION = 1
 LOAD_DATA_RE = re.compile(r'LoadData\(\s*"([^"]+)"\s*,\s*"([^"]*)"\s*,\s*\[(=*)\[(.*?)\]\3\]\s*\)', re.S)
 
 
@@ -347,6 +349,7 @@ def history_lua(state: dict, ids: set[int] | None) -> str:
         "",
         "-- Written by PriceLogger/fga_price_logger.py; it is overwritten on its next run.",
         "FGA.IMPORTED_HISTORY = {",
+        f"    version = {HISTORY_LUA_VERSION},",
         f"    generated = {int(time.time())},",
         "    realms = {",
     ]

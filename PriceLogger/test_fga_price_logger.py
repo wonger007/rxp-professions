@@ -149,6 +149,7 @@ class RunTest(unittest.TestCase):
             out = []
             self.assertEqual(logger.run_once(root, state_path, False, False, out.append), 0)
             history = (addon / "History.lua").read_text()
+            self.assertIn(f"version = {logger.HISTORY_LUA_VERSION},", history)
             self.assertIn('["Whitemane-Horde"] = { samples = 1', history)
             self.assertIn("[13468] = { n = 1", history)
             self.assertIn("[14047] = { n = 1", history)

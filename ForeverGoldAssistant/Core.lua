@@ -851,9 +851,18 @@ local function FindRealm(realms, realm, faction)
 end
 
 -- The companion's history for this realm, under TSM's name for it, then the realm's own.
+-- The History.lua format this version reads; the PriceLogger writes it (HISTORY_LUA_VERSION).
+-- A newer file is ignored rather than misread, until the addon is updated.
+FGA.IMPORTED_VERSION = 1
+local function ImportedNewer()
+    local imported = FGA.IMPORTED_HISTORY
+    return type(imported) == "table" and type(imported.version) == "number" and imported.version > FGA.IMPORTED_VERSION
+end
+FGA.ImportedNewer = ImportedNewer
+
 local function ImportedRealm()
     local imported = FGA.IMPORTED_HISTORY
-    if type(imported) ~= "table" or type(imported.realms) ~= "table" then return nil end
+    if type(imported) ~= "table" or type(imported.realms) ~= "table" or ImportedNewer() then return nil end
     local faction = UnitFactionGroup and UnitFactionGroup("player")
     local tsmName = TsmRealmName()
     local found = FindRealm(imported.realms, tsmName, faction)
@@ -1182,6 +1191,9 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2)
         FGA.historyNewer = not RepairHistory(FGA.db)
         if FGA.historyNewer then
             print(CHAT_PREFIX .. "Your saved price timing comes from a newer version of this addon. It is kept unchanged, and nothing new is saved until you update.")
+        end
+        if ImportedNewer() then
+            print(CHAT_PREFIX .. "History.lua was written by a newer PriceLogger, so its price timing isn't used. Update Forever Gold Assistant to use it.")
         end
         RequestItemData()
     elseif FGA.frame and FGA.frame:IsShown() and FGA.Refresh and FGA.TabUsesProfession and FGA.TabUsesProfession() then
