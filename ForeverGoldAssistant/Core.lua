@@ -1064,15 +1064,14 @@ end
 local CHAT_PREFIX = "|cffffd100Forever Gold Assistant:|r "
 
 local eventFrame = CreateFrame("Frame")
-eventFrame:RegisterEvent("ADDON_LOADED")
-eventFrame:RegisterEvent("TRADE_SKILL_SHOW")
-eventFrame:RegisterEvent("CRAFT_SHOW")
-eventFrame:RegisterEvent("TRADE_SKILL_CLOSE")
-eventFrame:RegisterEvent("CRAFT_CLOSE")
-eventFrame:RegisterEvent("TRADE_SKILL_UPDATE")
-eventFrame:RegisterEvent("CRAFT_UPDATE")
-eventFrame:RegisterEvent("PLAYER_LOGIN")
-eventFrame:RegisterEvent("AUCTION_HOUSE_CLOSED")
+-- Clients differ in their events: WoW: Forever has no CRAFT_* events (the old craft
+-- window), and registering an unknown event raises an error that would stop this file
+-- before /fga exists. Skip the ones this client doesn't know.
+for _, event in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "AUCTION_HOUSE_CLOSED",
+        "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_UPDATE",
+        "CRAFT_SHOW", "CRAFT_CLOSE", "CRAFT_UPDATE" }) do
+    pcall(eventFrame.RegisterEvent, eventFrame, event)
+end
 local function After(seconds, fn)
     if C_Timer and C_Timer.After then C_Timer.After(seconds, fn) else fn() end
 end
