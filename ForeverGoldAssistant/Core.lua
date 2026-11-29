@@ -1000,14 +1000,26 @@ local function Profile(sums, counts)
     return p
 end
 
+local function Enough(rec)
+    return rec and rec.n >= FGA.TIMING_MIN_SAMPLES and (rec.l - rec.f) >= (FGA.TIMING_MIN_DAYS - 1) * 86400
+end
+
+-- How far a record is; spread is set when it has enough snapshots but they all fall
+-- on fewer than 3 weekdays and 3 times of day, so no pattern can be told yet.
 local function Progress(rec)
     local n = rec and rec.n or 0
     local days = rec and math.floor((rec.l - rec.f) / 86400) or 0
-    return { samples = n, days = days }
+    return { samples = n, days = days, spread = Enough(rec) and true or false }
 end
 
-local function Enough(rec)
-    return rec and rec.n >= FGA.TIMING_MIN_SAMPLES and (rec.l - rec.f) >= (FGA.TIMING_MIN_DAYS - 1) * 86400
+-- "still learning" text for a Progress.
+local function ProgressText(progress)
+    if progress.spread then
+        return "enough snapshots, but they fall on too few different weekdays and times of day; it needs some at other times"
+    end
+    return string.format("%d of %d snapshots over %d of %d days",
+        math.min(progress.samples, FGA.TIMING_MIN_SAMPLES), FGA.TIMING_MIN_SAMPLES,
+        math.min(progress.days, FGA.TIMING_MIN_DAYS), FGA.TIMING_MIN_DAYS)
 end
 
 -- Timing for one item: { day = profile, time = profile }, or nil and progress so far.
@@ -1041,9 +1053,8 @@ function FGA.GetMarketTiming()
                 for i = 1, 7 do ds[i] = ds[i] + rec.ds[i] / mean; dn[i] = dn[i] + rec.dn[i] end
                 for i = 1, 6 do ts[i] = ts[i] + rec.ts[i] / mean; tn[i] = tn[i] + rec.tn[i] end
             end
-        elseif rec and (not best or rec.n > best.n) then
-            best = rec
         end
+        if rec and (not best or rec.n > best.n) then best = rec end
     end
     local day, block = Profile(ds, dn), Profile(ts, tn)
     if items == 0 or not (day or block) then return nil, Progress(best) end
@@ -1071,9 +1082,7 @@ function FGA.TimingLines(linkOrId)
     local timing, progress = FGA.GetTiming(linkOrId)
     if not timing then
         if not ItemId(linkOrId) then return {} end
-        return { string.format("Price timing: still learning (%d of %d snapshots over %d of %d days).",
-            math.min(progress.samples, FGA.TIMING_MIN_SAMPLES), FGA.TIMING_MIN_SAMPLES,
-            math.min(progress.days, FGA.TIMING_MIN_DAYS), FGA.TIMING_MIN_DAYS) }
+        return { "Price timing: still learning (" .. ProgressText(progress) .. ")." }
     end
     local cheap, dear = Extremes(timing, true), Extremes(timing, false)
     if not (cheap or dear) then
@@ -1086,8 +1095,8 @@ function FGA.TimingLines(linkOrId)
 end
 
 -- What usually happens to prices at the current weekday and time, market-wide.
-function FGA.TimingNow()
-    local timing = FGA.GetMarketTiming()
+function FGA.TimingNow(timing)
+    timing = timing or FGA.GetMarketTiming()
     if not timing then return nil end
     local wday, block = TimeBucket(Now())
     local pct = (timing.day and timing.day.pcts[wday] or 0) + (timing.time and timing.time.pcts[block] or 0)
@@ -1217,14 +1226,13 @@ SlashCmdList["FOREVERGOLDASSISTANT"] = function(msg)
     elseif cmd == "timing" then
         local timing, progress = FGA.GetMarketTiming()
         if not timing then
-            print(CHAT_PREFIX .. string.format("Still learning price timing: %d of %d snapshots over %d of %d days for the best-covered item. It saves one each time you log in or leave the Auction House with fresh TSM data; the PriceLogger companion saves them around the clock.",
-                math.min(progress.samples, FGA.TIMING_MIN_SAMPLES), FGA.TIMING_MIN_SAMPLES, math.min(progress.days, FGA.TIMING_MIN_DAYS), FGA.TIMING_MIN_DAYS))
+            print(CHAT_PREFIX .. "Still learning price timing: " .. ProgressText(progress) .. " for the best-covered item. It saves one each time you log in or leave the Auction House with fresh TSM data; the PriceLogger companion saves them around the clock.")
             return
         end
         print(CHAT_PREFIX .. string.format("Price timing across %d items (local time)", timing.items))
         print("  Cheapest: " .. (Extremes(timing, true) or "no clear pattern"))
         print("  Priciest: " .. (Extremes(timing, false) or "no clear pattern"))
-        print("  " .. FGA.TimingNow())
+        print("  " .. FGA.TimingNow(timing))
         print("  Hover an item in the window for its own best times.")
         return
     elseif cmd == "timing reset" then
