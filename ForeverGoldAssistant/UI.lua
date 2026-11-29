@@ -52,6 +52,8 @@ local function RenderRows()
         local data = filteredRows[i + scrollOffset]
         if data and (data.header or data.note) then
             rowFrame.data = data
+            -- Headers and notes are sentences: give them the whole row, not the item column.
+            rowFrame.nameText:SetWidth(660)
             rowFrame.nameText:SetText(data.header and ("|cffffd100" .. data.name .. "|r") or ("|cff9d9d9d" .. data.name .. "|r"))
             rowFrame.costText:SetText("")
             rowFrame.sellText:SetText("")
@@ -60,6 +62,7 @@ local function RenderRows()
             rowFrame:Show()
         elseif data then
             rowFrame.data = data
+            rowFrame.nameText:SetWidth(230)
             local nameText = data.link or data.name or "Unknown"
             if FGA.activeTab == "craft" and data.extra and data.extra ~= "" then
                 nameText = nameText .. " |cff888888" .. data.extra .. "|r"
@@ -345,7 +348,14 @@ local function CreateUI()
         row.marginText = MakeCell(602, 64, "RIGHT")
 
         row:SetScript("OnEnter", function(self)
-            if self.data and not (self.data.header or self.data.note) then
+            if self.data and (self.data.header or self.data.note) then
+                -- A sentence too long for the row is shown in full on hover.
+                if self.nameText.IsTruncated and self.nameText:IsTruncated() then
+                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                    GameTooltip:SetText(self.data.name or "", 1, 1, 1, 1, true)
+                    GameTooltip:Show()
+                end
+            elseif self.data then
                 GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                 if self.data.link then
                     GameTooltip:SetHyperlink(self.data.link)
@@ -383,6 +393,9 @@ local function CreateUI()
 
     local emptyText = listFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     emptyText:SetPoint("CENTER", listFrame, "CENTER", 0, 0)
+    emptyText:SetWidth(640)
+    emptyText:SetJustifyH("CENTER")
+    emptyText:SetWordWrap(true)
     emptyText:Hide()
     FGA.emptyText = emptyText
 
