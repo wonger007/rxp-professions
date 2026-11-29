@@ -743,6 +743,20 @@ local function RepairRecord(rec)
     return rec
 end
 
+-- Whether a record has the fields timing reads, without changing it: history saved by
+-- a newer version is read-only and may be shaped differently.
+local function NumberList(list, size)
+    if type(list) ~= "table" then return false end
+    for i = 1, size do
+        if type(list[i]) ~= "number" then return false end
+    end
+    return true
+end
+local function UsableRecord(rec)
+    return type(rec) == "table" and type(rec.n) == "number" and type(rec.f) == "number" and type(rec.l) == "number"
+        and NumberList(rec.ds, 7) and NumberList(rec.dn, 7) and NumberList(rec.ts, 6) and NumberList(rec.tn, 6)
+end
+
 -- Run once at load. Returns false when the history was saved by a newer version.
 local function RepairHistory(db)
     if type(db.history) ~= "table" then
@@ -964,7 +978,7 @@ end
 local function MergedRecord(id)
     local recs = {}
     local store = ReadableStore()
-    if store and type(store.items) == "table" and type(store.items[id]) == "table" then table.insert(recs, store.items[id]) end
+    if store and type(store.items) == "table" and UsableRecord(store.items[id]) then table.insert(recs, store.items[id]) end
     local imported = ImportedRealm()
     if imported and type(imported.items) == "table" and RepairRecord(imported.items[id]) then table.insert(recs, imported.items[id]) end
     if #recs == 0 then return nil end
