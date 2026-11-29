@@ -881,18 +881,8 @@ end
 -- Save one snapshot of the watched items' prices. Skipped when TSM's data is the
 -- same as last time (it only changes after a Desktop App sync and /reload, or an
 -- Auction House scan), so stale data isn't counted again under a new hour.
-function FGA.RecordSnapshot(reason)
-    if not FGA.IsTSMReady() then return false, "TSM not loaded" end
-    local store = HistoryStore()
-    if not store then
-        return false, FGA.historyNewer and "saved by a newer version" or "not loaded yet"
-    end
-    local t = Now()
-    if t - (store.last or 0) < SNAPSHOT_GAP then return false, "too soon" end
-    if reason == "login" and ImportedRealm() then
-        -- At login TSM holds the Desktop App's data, which the companion already logged at its real time.
-        return false, "logged by the companion"
-    end
+-- The watched items' current price ratios, and a fingerprint of TSM's data to spot repeats.
+local function CurrentPrices()
     local prices, sum = {}, 0
     for _, id in ipairs(WatchedIds()) do
         local minBuy = FGA.GetPrice(id, "DBMinBuyout")
@@ -902,8 +892,28 @@ function FGA.RecordSnapshot(reason)
             sum = sum + minBuy
         end
     end
-    if #prices == 0 then return false, "no prices" end
-    local fingerprint = #prices .. ":" .. sum
+    if #prices == 0 then return nil end
+    return prices, #prices .. ":" .. sum
+end
+
+function FGA.RecordSnapshot(reason)
+    if not FGA.IsTSMReady() then return false, "TSM not loaded" end
+    local store = HistoryStore()
+    if not store then
+        return false, FGA.historyNewer and "saved by a newer version" or "not loaded yet"
+    end
+    if reason == "login" and ImportedRealm() then
+        -- At login (and /reload) TSM holds the Desktop App's data, which the companion already
+        -- logged at its real time. Remember its fingerprint, so leaving the Auction House without
+        -- a scan doesn't log the same download again.
+        local _, fingerprint = CurrentPrices()
+        if fingerprint then store.print = fingerprint end
+        return false, "logged by the companion"
+    end
+    local t = Now()
+    if t - (store.last or 0) < SNAPSHOT_GAP then return false, "too soon" end
+    local prices, fingerprint = CurrentPrices()
+    if not prices then return false, "no prices" end
     if fingerprint == store.print then return false, "unchanged" end
     local wday, block = TimeBucket(t)
     for _, p in ipairs(prices) do
@@ -1087,7 +1097,7 @@ local eventFrame = CreateFrame("Frame")
 -- Clients differ in their events: WoW: Forever has no CRAFT_* events (the old craft
 -- window), and registering an unknown event raises an error that would stop this file
 -- before /fga exists. Skip the ones this client doesn't know.
-for _, event in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "AUCTION_HOUSE_CLOSED",
+for _, event in ipairs({ "ADDON_LOADED", "PLAYER_ENTERING_WORLD", "AUCTION_HOUSE_CLOSED",
         "TRADE_SKILL_SHOW", "TRADE_SKILL_CLOSE", "TRADE_SKILL_UPDATE",
         "CRAFT_SHOW", "CRAFT_CLOSE", "CRAFT_UPDATE" }) do
     pcall(eventFrame.RegisterEvent, eventFrame, event)
@@ -1095,10 +1105,14 @@ end
 local function After(seconds, fn)
     if C_Timer and C_Timer.After then C_Timer.After(seconds, fn) else fn() end
 end
-eventFrame:SetScript("OnEvent", function(_, event, arg1)
-    if event == "PLAYER_LOGIN" then
-        -- Give TSM time to load its data first.
-        After(20, function() FGA.RecordSnapshot("login") end)
+eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2)
+    if event == "PLAYER_ENTERING_WORLD" then
+        -- Login or /reload (both reload TSM's data), not zoning. A client that doesn't pass
+        -- these flags counts every time; the snapshot gap and fingerprint stop repeats.
+        if arg1 or arg2 or (arg1 == nil and arg2 == nil) then
+            -- Give TSM time to load its data first.
+            After(20, function() FGA.RecordSnapshot("login") end)
+        end
         return
     elseif event == "AUCTION_HOUSE_CLOSED" then
         After(5, function() FGA.RecordSnapshot("auction") end)
