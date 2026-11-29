@@ -1727,7 +1727,7 @@ step
 -- Source: guides/horde/75-300_Fishing_and_Cooking_Horde.txt
 RXPGuides.RegisterGuide([[
 #forever
-#version 3
+#version 4
 #group Forever Professions
 #subgroup Fishing & Cooking (H)
 #guideKind profession
@@ -1744,7 +1744,6 @@ step
     .goto Orgrimmar,68.8,41.6,-1
     .goto Undercity,81.0,30.0,-1
     >>Fish in your closest Horde capital city until Fishing reaches 130:
-    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open this profession. The Level up tab shows the cheapest skill-up right now; What to do lists what to craft and sell.
     *Thunder Bluff (recommended): pond near the Auction House
     *Orgrimmar: pond in the Valley of Honor by the Fishing trainer
     *Undercity: canals (more junk, fewer fish)
@@ -1769,6 +1768,7 @@ step
     .goto Orgrimmar,57.4,54.0,-1
     >>Talk to |cRXP_FRIENDLY_Aska Mistrunner|r (Thunder Bluff), |cRXP_FRIENDLY_Eunice Burch|r (Undercity), or |cRXP_FRIENDLY_Zamja|r (Orgrimmar)
     .maxskill cooking,75 >>Learn Apprentice Cooking
+    *Live prices: with TradeSkillMaster and Forever Gold Assistant installed, type /fga and open Cooking. The Level up tab shows the cheapest skill-up right now; What to do lists what to cook and sell.
     .target Aska Mistrunner
     .target Eunice Burch
     .target Zamja
