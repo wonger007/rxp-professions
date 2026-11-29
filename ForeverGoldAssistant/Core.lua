@@ -173,9 +173,18 @@ local function GetReagentPrice(reagentLink, matSource)
     return ahPrice or vendorPrice or FGA.GetPrice(reagentLink, "DBMarket")
 end
 
+-- The game keeps a closed profession window's recipe count, so whether each window is
+-- open comes from its SHOW and CLOSE events (TSM's own crafting window fires them too).
+local function TradeCount()
+    return FGA.tradeOpen and GetNumTradeSkills and GetNumTradeSkills() or 0
+end
+local function CraftCount()
+    return FGA.craftOpen and GetNumCrafts and GetNumCrafts() or 0
+end
+
 local function ScanTradeSkillWindow(sellSource, matSource)
     local results = {}
-    local numTradeSkills = GetNumTradeSkills and GetNumTradeSkills() or 0
+    local numTradeSkills = TradeCount()
     if numTradeSkills > 0 then
         for i = 1, numTradeSkills do
             local name, skillType = GetTradeSkillInfo(i)
@@ -236,7 +245,7 @@ end
 -- Classic Enchanting uses the CraftFrame instead of the TradeSkill window.
 local function ScanCraftWindow(sellSource, matSource)
     local results = {}
-    local numCrafts = GetNumCrafts and GetNumCrafts() or 0
+    local numCrafts = CraftCount()
     local madeItems = false
     if numCrafts > 0 then
         for i = 1, numCrafts do
@@ -350,8 +359,8 @@ local function PriceReagents(index, numReagents, reagentInfo, reagentLink, matSo
 end
 
 local function OpenWindowApi()
-    local numTrade = GetNumTradeSkills and GetNumTradeSkills() or 0
-    local numCraft = GetNumCrafts and GetNumCrafts() or 0
+    local numTrade = TradeCount()
+    local numCraft = CraftCount()
     local trade = numTrade > 0 and {
         count = numTrade,
         info = function(i) local name, kind, available = GetTradeSkillInfo(i); return name, kind, available end,
@@ -1122,9 +1131,14 @@ eventFrame:SetScript("OnEvent", function(_, event, arg1, arg2)
     end
     if event == "TRADE_SKILL_SHOW" then
         FGA.openWindow = "trade"
+        FGA.tradeOpen = true
     elseif event == "CRAFT_SHOW" then
         FGA.openWindow = "craft"
-    elseif (event == "TRADE_SKILL_CLOSE" and FGA.openWindow == "trade")
+        FGA.craftOpen = true
+    end
+    if event == "TRADE_SKILL_CLOSE" then FGA.tradeOpen = false end
+    if event == "CRAFT_CLOSE" then FGA.craftOpen = false end
+    if (event == "TRADE_SKILL_CLOSE" and FGA.openWindow == "trade")
         or (event == "CRAFT_CLOSE" and FGA.openWindow == "craft") then
         FGA.openWindow = nil
     end
