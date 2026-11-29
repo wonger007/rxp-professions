@@ -182,15 +182,24 @@ local function CraftCount()
     return FGA.craftOpen and GetNumCrafts and GetNumCrafts() or 0
 end
 
+local GEAR_ENCHANTS_ONLY = "Enchants on gear can't be sold, so there is nothing to price here. Oils and rods do show up once you know them; or try Top Farms."
+
 local function ScanTradeSkillWindow(sellSource, matSource)
     local results = {}
     local numTradeSkills = TradeCount()
+    local madeItems = false
     if numTradeSkills > 0 then
         for i = 1, numTradeSkills do
             local name, skillType = GetTradeSkillInfo(i)
             if name and skillType ~= "header" then
                 local itemLink = GetTradeSkillItemLink(i)
+                -- Enchants on gear return an enchant link, not an item, and can't be sold
+                -- (WoW: Forever has Enchanting in this window, with no separate craft window).
+                if itemLink and not itemLink:find("item:", 1, true) then
+                    itemLink = nil
+                end
                 if itemLink then
+                    madeItems = true
                     local minMade, maxMade = GetTradeSkillNumMade(i)
                     minMade = (minMade and minMade >= 1) and minMade or 1
                     maxMade = (maxMade and maxMade >= minMade) and maxMade or minMade
@@ -234,7 +243,9 @@ local function ScanTradeSkillWindow(sellSource, matSource)
             end
         end
         table.sort(results, function(a, b) return a.profit > b.profit end)
-        if #results == 0 then
+        if not madeItems then
+            return results, GEAR_ENCHANTS_ONLY
+        elseif #results == 0 then
             return results, "TSM has no prices yet for what this profession makes. Visit the Auction House or sync the TSM Desktop App, then Scan again."
         end
         return results, nil
@@ -297,7 +308,7 @@ local function ScanCraftWindow(sellSource, matSource)
         end
         table.sort(results, function(a, b) return a.profit > b.profit end)
         if not madeItems then
-            return results, "Enchants on gear can't be sold, so there is nothing to price here. Oils and rods do show up once you know them; or try Top Farms."
+            return results, GEAR_ENCHANTS_ONLY
         elseif #results == 0 then
             return results, "TSM has no prices yet for what this profession makes. Visit the Auction House or sync the TSM Desktop App, then Scan again."
         end
