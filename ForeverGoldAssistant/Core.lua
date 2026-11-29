@@ -773,39 +773,59 @@ local function ReadableStore()
     return type(realms) == "table" and type(realms[RealmKey()]) == "table" and realms[RealmKey()] or nil
 end
 
+-- WoW: Forever, detected the way TSM does (LibTSMCore: WOW_PROJECT_ID == WOW_PROJECT_CAMELOT).
+local function IsForever()
+    return WOW_PROJECT_CAMELOT ~= nil and WOW_PROJECT_ID == WOW_PROJECT_CAMELOT
+end
+
+local function GameRuleActive(name)
+    local id = Enum and Enum.GameRule and Enum.GameRule[name]
+    if id == nil or not (C_GameRules and C_GameRules.IsGameRuleActive) then return false end
+    local ok, active = pcall(C_GameRules.IsGameRuleActive, id)
+    return ok and active and true or false
+end
+
 -- The realm name TSM's Desktop App uses. On WoW: Forever that is the realm's ruleset
 -- (as TSM's SessionInfo works it out), not GetRealmName(); elsewhere it is the realm.
 local function TsmRealmName()
-    local rules, enum = C_GameRules, Enum and Enum.GameRule
-    if rules and rules.IsGameRuleActive and enum and enum.HardcoreRuleset then
-        local isRP = rules.IsGameRuleActive(enum.RPRuleset)
-        local isPvP = rules.IsGameRuleActive(enum.PvPRuleset)
-        if rules.IsGameRuleActive(enum.HardcoreRuleset) then return "Hardcore" end
-        if isRP and isPvP then return "Roleplay PvP" end
-        if isRP then return "Roleplay" end
-        if isPvP then return "PvP" end
-        return "Normal"
-    end
-    return GetRealmName and GetRealmName() or "Unknown"
+    local realm = GetRealmName and GetRealmName() or "Unknown"
+    if not IsForever() then return realm end
+    local isRP, isPvP = GameRuleActive("RPRuleset"), GameRuleActive("PvPRuleset")
+    if GameRuleActive("HardcoreRuleset") then return "Hardcore" end
+    if isRP and isPvP then return "Roleplay PvP" end
+    if isRP then return "Roleplay" end
+    if isPvP then return "PvP" end
+    return "Normal"
 end
 FGA.TsmRealmName = TsmRealmName
 
--- The companion's history for this realm: TSM names realms "Realm-Faction" or "Realm",
--- and matches them ignoring case.
+-- One realm's entry: "Realm-Faction", else a factionless "Realm" (and, with no faction
+-- known, any "Realm-..."), ignoring case as TSM does. Never the other faction's data.
+local function FindRealm(realms, realm, faction)
+    local lowRealm = realm:lower()
+    local lowKey = faction and (lowRealm .. "-" .. faction:lower())
+    for name, data in pairs(realms) do
+        if type(name) == "string" and type(data) == "table" and name:lower() == lowKey then return data end
+    end
+    for name, data in pairs(realms) do
+        if type(name) == "string" and type(data) == "table" then
+            local low = name:lower()
+            if low == lowRealm or (not faction and low:sub(1, #lowRealm + 1) == lowRealm .. "-") then return data end
+        end
+    end
+    return nil
+end
+
+-- The companion's history for this realm, under TSM's name for it, then the realm's own.
 local function ImportedRealm()
     local imported = FGA.IMPORTED_HISTORY
     if type(imported) ~= "table" or type(imported.realms) ~= "table" then return nil end
-    local realm = TsmRealmName()
     local faction = UnitFactionGroup and UnitFactionGroup("player")
-    local key = faction and (realm .. "-" .. faction) or realm
-    local lowKey, lowRealm = key:lower(), realm:lower()
-    for name, data in pairs(imported.realms) do
-        if type(name) == "string" and name:lower() == lowKey then return data end
-    end
-    for name, data in pairs(imported.realms) do
-        if type(name) == "string" and (name:lower() == lowRealm or name:lower():sub(1, #lowRealm + 1) == lowRealm .. "-") then return data end
-    end
-    return nil
+    local tsmName = TsmRealmName()
+    local found = FindRealm(imported.realms, tsmName, faction)
+    local own = GetRealmName and GetRealmName()
+    if not found and own and own ~= tsmName then found = FindRealm(imported.realms, own, faction) end
+    return found
 end
 
 local function NewRecord(t)
